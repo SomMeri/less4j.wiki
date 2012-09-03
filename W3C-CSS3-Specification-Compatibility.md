@@ -1,5 +1,5 @@
 ## Media
-Less4j correctly translates all media declarations confirming to css3 specification. 
+Less4j correctly translates all media queries conforming to css3 specification. 
 
 Test Case:
 - W3CMediaTests
