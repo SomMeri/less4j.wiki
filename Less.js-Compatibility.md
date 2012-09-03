@@ -1,0 +1,9 @@
+Less4j translates whitespaces inside the :nth-xxxx(an+b) pseudo-classes differently than less.js. Less4j strips them out while less.js does not. 
+
+Example:
+- Input: `:nth-child( 3n + 1 ) :nth-child( +3n - 2 ) :nth-child( -n+ 6) :nth-child( +6 ) :nth-child( -6 ) { 
+  padding: 2; 
+}`
+- Less.js output: `:nth-child( 3n + 1 ):nth-child( +3n - 2 ):nth-child( -n+ 6) :nth-child( +6 ) :nth-child( -6 ) { padding: 2 };`
+- Our output: `:nth-child(3n+1) :nth-child(+3n-2) :nth-child(-n+6) :nth-child(+6) :nth-child(-6) { padding: 2; }`
+
