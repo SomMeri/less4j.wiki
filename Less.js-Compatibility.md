@@ -1,3 +1,5 @@
+# Colors
+
 # Whitespaces
 ## nth-xxxxx(an+b) Pseudo-classes 
 Less4j translates whitespaces inside the :nth-xxxxx(an+b) pseudo-classes differently than less.js. Less4j strips them out while less.js does not. 
