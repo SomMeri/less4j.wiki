@@ -1,4 +1,4 @@
-# Colors
+## Colors
 If the input in contains a color name (red, blue, ...), then we place the color name into the output.
 
 Less.js behavior is bit more complicated:
@@ -26,8 +26,8 @@ p {
 &nbsp;&nbsp;background-color: lime;
 }</pre></code>
 
-# Whitespaces
-## nth-xxxxx(an+b) Pseudo-classes 
+## Whitespaces
+### nth-xxxxx(an+b) Pseudo-classes 
 Less4j translates whitespaces inside the :nth-xxxxx(an+b) pseudo-classes differently than less.js. Less4j strips them out while less.js does not. 
 
 Example:
