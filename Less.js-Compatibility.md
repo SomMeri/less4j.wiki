@@ -1,3 +1,11 @@
+## Percentage as a Class Name
+Less.js does not accept percentage as a class name. We do accept it.
+
+Illegal in less.js but legal in Less4j:
+<pre><code>.12% {
+&nbsp;&nbsp;...
+}</pre></code>
+
 ## !important Keyword
 Less.js prints the !important keyword as it was in the input. E.g., if the input contained "! important", less.js prints it as "! important" . If the input contained "!important", less.js leaves it that way. Less.js also puts an empty space before the important keyword only if it was there in the input. 
 
