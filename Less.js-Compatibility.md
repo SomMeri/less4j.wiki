@@ -104,3 +104,55 @@ Example:
 &nbsp;&nbsp;padding: 2; 
 }</code></pre>
 
+### Media Font Declaration
+If the "serif" part of font declaration does not have a leading space, less.js will not give it one. For some weird reason, sans-serif works differently. Less4j always places a space after comma ",".
+
+
+
+Example:
+- Input: <pre><code>@media screen {
+&nbsp;&nbsp;p.test {font-family:verdana,sans-serif;font-size:14px;}
+}
+@media print {
+&nbsp;&nbsp;p.test {font-family:times, serif;font-size:10px;}
+}
+@media print {
+&nbsp;&nbsp;p.test {font-family:times,serif;font-size:10px;}
+}
+</code></pre>
+- Less.js output: <pre><code>@media screen {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: verdana, sans-serif;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 14px;
+&nbsp;&nbsp;}
+}
+@media print {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: times, serif;
+&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;}
+}
+@media print {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: times,serif;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;}
+}</code></pre>
+- Les4j output: <pre><code>@media screen {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: verdana, sans-serif;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 14px;
+&nbsp;&nbsp;}
+}
+@media print {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: times, serif;
+&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;}
+}
+@media print {
+&nbsp;&nbsp;p.test {
+&nbsp;&nbsp;&nbsp;&nbsp;font-family: times, serif;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;}
+}</code></pre>
