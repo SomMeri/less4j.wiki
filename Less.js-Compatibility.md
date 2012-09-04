@@ -46,6 +46,9 @@ p {
 }</pre></code>
 
 ## Whitespaces
+### Whitespaces After Comments
+If a comment is located inside an expression, Less4j always puts a space after it. Less.js puts it there only if original file had it.
+
 ### Comments After Declarations
 If the comment after ruleset is not preceded by an empty line, less.js does not put new line before it. We handle comments differently, a comment is preceded by a new line if it was preceded by it in the input.  
 
