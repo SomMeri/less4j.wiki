@@ -1,9 +1,8 @@
 ## Percentage as a Class Name
-Less.js does not accept percentage as a class name. We do accept it.
+Less.js does not accept percentage as a class name. Less4j accepts it.
 
-Illegal in less.js but legal in Less4j:
-<pre><code>.12% {
-&nbsp;&nbsp;...
+Illegal in less.js but legal in Less4j:<pre><code>.12% {
+&nbsp;&nbsp;
 }</pre></code>
 
 ## !important Keyword
