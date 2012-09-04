@@ -1,4 +1,30 @@
 # Colors
+If the input in contains a color name (red, blue, ...), then we place the color name into the output.
+
+Less.js behavior is bit more complicated:
+- if the color name is followed by ;, the less.js preserves the name 
+- if the color name is NOT followed by ;, the less.js translates color into the code.
+
+Example:
+- Input: <pre><code>li,p { background-color : lime }
+li,p { background-color : lime; }</pre></code>
+- Less.js output:<pre><code>li,
+p {
+&nbsp;&nbsp;background-color: #00ff00;
+}
+li,
+p {
+&nbsp;&nbsp;background-color: lime;
+}
+</pre></code>
+- Less4j output:<pre><code>li,
+p {
+&nbsp;&nbsp;background-color: lime;
+}
+li,
+p {
+&nbsp;&nbsp;background-color: lime;
+}</pre></code>
 
 # Whitespaces
 ## nth-xxxxx(an+b) Pseudo-classes 
