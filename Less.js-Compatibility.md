@@ -129,7 +129,7 @@ Example:
 @media print {
 &nbsp;&nbsp;p.test {
 &nbsp;&nbsp;&nbsp;&nbsp;font-family: times, serif;
-&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 10px;
 &nbsp;&nbsp;}
 }
 @media print {
@@ -147,7 +147,7 @@ Example:
 @media print {
 &nbsp;&nbsp;p.test {
 &nbsp;&nbsp;&nbsp;&nbsp;font-family: times, serif;
-&nbsp;&nbsp;font-size: 10px;
+&nbsp;&nbsp;&nbsp;&nbsp;font-size: 10px;
 &nbsp;&nbsp;}
 }
 @media print {
