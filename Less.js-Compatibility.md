@@ -1,4 +1,4 @@
-## !important keyword
+## !important Keyword
 Less.js prints the !important keyword as it was in the input. E.g., if the input contained "! important", less.js prints it as "! important" . If the input contained "!important", less.js leaves it that way. Less.js also puts an empty space before the important keyword only if it was there in the input. 
 
 Less4j always puts a space before it and prints it as "!important".
