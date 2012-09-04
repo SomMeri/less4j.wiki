@@ -163,3 +163,26 @@ Example:
 &nbsp;&nbsp;&nbsp;&nbsp;font-size: 10px;
 &nbsp;&nbsp;}
 }</code></pre>
+
+### Whitespaces in Media Queries
+Less.js keeps whitespaces in media and Less4j is not.
+
+Example:
+- Input: <pre><code>@media screen , screen {
+&nbsp;&nbsp;...
+}
+@media media screen,print {
+&nbsp;&nbsp;...
+}</code></pre>
+- Less.js output: <pre><code>@media screen , screen {
+&nbsp;&nbsp;...
+}
+@media media screen,print {
+&nbsp;&nbsp;...
+}</code></pre>
+- Les4j output: <pre><code>@media screen, screen {
+&nbsp;&nbsp;...
+}
+@media media screen, print {
+&nbsp;&nbsp;...
+}</code></pre>
