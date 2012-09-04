@@ -1,0 +1,2 @@
+## Order of Media Statements
+Less.js reorders statements in @media. It prints declarations first and rulesets second. The last declaration does not have a new line, following ruleset starts at the same line.
