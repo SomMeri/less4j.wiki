@@ -7,3 +7,4 @@
 
 ### Report (Maybe)
 * Percentage as a Class Name - Less.js does not accept percentage as a class name. Less4j accepts it.
+* Less.js crashed on w3c selectors tests containing  :not(:nth-xxx-xxxx(an+b)) and :not(:lang(xxx)). Those cases can be found in less.js-incompatible directory.
