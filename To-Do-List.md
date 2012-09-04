@@ -6,5 +6,6 @@
 * Comments inside font-face, media and other less common elements can be lost during the translation. Review is needed.
 
 ### Report (Maybe)
+* Less.js does not support aspect-ratio in css3 media. E.g., this throws syntax error: `@media (aspect-ratio: 59/80) {}`.
 * Percentage as a Class Name - Less.js does not accept percentage as a class name. Less4j accepts it.
 * Less.js crashed on w3c selectors tests containing  :not(:nth-xxx-xxxx(an+b)) and :not(:lang(xxx)). Those cases can be found in less.js-incompatible directory.
