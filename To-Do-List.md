@@ -4,3 +4,5 @@
 * Import keyword.
 * Comments inside font-face, media and other less common elements can be lost during the translation. Review is needed.
 
+### Report (Maybe)
+* Percentage as a Class Name - Less.js does not accept percentage as a class name. Less4j accepts it.
