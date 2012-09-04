@@ -2,6 +2,7 @@
 * Css-3 namespaces - they are part css-3 selectors specification. 
 * Non identifier element names in selectors.
 * Import keyword.
+* CSS hacks and quirks http://en.wikipedia.org/wiki/CSS_filter#.21important_quirks
 * Comments inside font-face, media and other less common elements can be lost during the translation. Review is needed.
 
 ### Report (Maybe)
