@@ -1,5 +1,6 @@
 * Css-3 animations http://www.w3.org/TR/css3-animations/ There is no test suite.
 * Css-3 namespaces - they are part css-3 selectors specification. 
+* Css-3 paged media http://www.w3.org/TR/css3-page/
 * Non identifier element names in selectors.
 * Import keyword.
 * CSS hacks and quirks http://en.wikipedia.org/wiki/CSS_filter#.21important_quirks
