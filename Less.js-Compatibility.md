@@ -27,6 +27,43 @@ p {
 }</pre></code>
 
 ## Whitespaces
+### Comments After Declarations
+If the comment after ruleset is not preceded by an empty line, less.js does not put new line before it. We handle comments differently, a comment is preceded by a new line if it was preceded by it in the input.  
+
+- Input with an empty line:<pre><code>p ~ * { background: lime; }
+&nbsp;
+/* let's try some pseudos that are not valid CSS but are likely to
+be implemented as extensions in some UAs. These should not be
+recognised, as UAs implementing such extensions should use the
+:-vnd-ident syntax. * /</pre></code>
+  
+* Less4j & Less.js output::<pre><code>p ~ * {
+&nbsp;&nbsp;background: lime;
+}
+/* let's try some pseudos that are not valid CSS but are likely to
+be implemented as extensions in some UAs. These should not be
+recognised, as UAs implementing such extensions should use the
+:-vnd-ident syntax. * /:</pre></code>
+
+- Input without the empty line:<pre><code>p ~ * { background: lime; }
+/* let's try some pseudos that are not valid CSS but are likely to
+be implemented as extensions in some UAs. These should not be
+recognised, as UAs implementing such extensions should use the
+:-vnd-ident syntax. * /</pre></code>
+- Less.js output:<pre><code>p ~ * {
+&nbsp;&nbsp;background: lime;
+} /* let's try some pseudos that are not valid CSS but are likely to
+be implemented as extensions in some UAs. These should not be
+recognised, as UAs implementing such extensions should use the
+:-vnd-ident syntax. * /:</pre></code>
+- Less4j output:<pre><code>p ~ * {
+&nbsp;&nbsp;background: lime;
+} 
+/* let's try some pseudos that are not valid CSS but are likely to
+be implemented as extensions in some UAs. These should not be
+recognised, as UAs implementing such extensions should use the
+:-vnd-ident syntax. * /:</pre></code>
+
 ### Newlines After Comments
 No matter how many new lines follow directly after the comment, less4j prints only one after that comment. Less.js will keep the original number of new lines.
 
