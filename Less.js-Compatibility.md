@@ -27,6 +27,22 @@ p {
 }</pre></code>
 
 ## Whitespaces
+### Newlines After Comments
+No matter how many new lines follow directly after the comment, less4j prints only one after that comment. Less.js will keep the original number of new lines.
+
+Example:
+- Input: <pre><code>/* A C-style comment */
+&nbsp;
+padding: 2;
+</code></pre>
+- Less.js output: <pre><code>/* A C-style comment */
+&nbsp;
+padding: 2;
+</code></pre>
+- Our output: <pre><code>/* A C-style comment */
+padding: 2;
+</code></pre>
+
 ### nth-xxxxx(an+b) Pseudo-classes 
 Less4j translates whitespaces inside the :nth-xxxxx(an+b) pseudo-classes differently than less.js. Less4j strips them out while less.js does not. 
 
