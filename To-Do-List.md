@@ -1,4 +1,4 @@
-* Css-3 animations http://www.w3.org/TR/css3-animations/ There is no test suite.
+* Css-3 animations http://www.w3.org/TR/css3-animations/ There is no test suite. (http://www.root.cz/clanky/novinky-v-css3-animace/)
 * Css-3 namespaces - they are part css-3 selectors specification. 
 * Css-3 paged media http://www.w3.org/TR/css3-page/
 * Non identifier element names in selectors.
