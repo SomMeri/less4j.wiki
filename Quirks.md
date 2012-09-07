@@ -1,4 +1,21 @@
 ## Operations and Negative Numbers
+Less.js adds four arithmetic operations into CSS: addition (+), subtaction (-),  multiplication (*) and division (/). You can use spaces inside those expressions e.g., following two expressions are equivalent: 
+* `2 + 3 * 4`
+* `2 + 3 * 4`. 
+
+This feature interacts with standard CSS in an unfortunate way. CSS declarations use spaces as a separator and they allow also negative values. Correct CSS:
+<pre><code>something {
+  margin: -1 -2 -3 -4;
+}</code></pre>
+
+Combination of spaces as separators, negative numbers and expressions causes spaces to be significant. Two expressions with the same numbers and operators may mean two different things. Declarations in following example differ only in spaces, but their meaning is different:
+<pre><code>one {
+  margin: 1 -2; //compiles into "margin: 1 -2;"
+}
+two {
+  margin: 1 - 2; //compiles into "margin: -3;"
+}
+</code></pre>
 
 ## Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
