@@ -1,4 +1,4 @@
-## Expression and Negative Numbers
+## Operations and Negative Numbers
 
 ## Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
