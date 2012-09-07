@@ -1,4 +1,4 @@
-## Order of Media Statements
+## Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
 <pre><code>.variable-names {
     @var: 'hello';
