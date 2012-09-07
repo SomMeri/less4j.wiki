@@ -1,3 +1,14 @@
+## Unary Operators
+Only minus is allowed unary operator. Plus is not allowed.
+
+<pre><code>correct{
+  margin: 3;
+}
+wrong{
+  margin: +3;
+}
+</code></pre>
+
 ## Operations and Negative Numbers
 Less.js adds four arithmetic operations into CSS: addition (+), subtaction (-),  multiplication (*) and division (/). You can use spaces inside those expressions e.g., following two expressions are equivalent: 
 * `2 + 3 * 4`
