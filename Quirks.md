@@ -1,10 +1,10 @@
 ## Unary Operators
 Only minus is allowed unary operator. Plus is not allowed.
 
-<pre><code>correct{
+<pre><code>correct {
   margin: 3;
 }
-wrong{
+wrong {
   margin: +3;
 }
 </code></pre>
