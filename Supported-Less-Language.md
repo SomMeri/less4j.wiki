@@ -6,7 +6,8 @@ They can be defined as a top-level style sheet elements or inside rulesets.
 They support also:
 * indirection - @@variable,
 * scoping - variable defined in ruleset is valid only there and hides top-level variable of the same name,
-* redefinition - same variable can defined twice, effectively changing its meaning.
+* redefinition - same variable can defined twice, effectively changing its meaning,
+* redefinition vs scope - redefinition of the same variable in a smaller scope will never override the meaning of the outer-scope variable of the same name.
 
 What is not supported:
 * triple indirection (@@@variable) - neither less.js supports it.
