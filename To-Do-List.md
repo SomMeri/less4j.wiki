@@ -6,6 +6,9 @@
 * CSS hacks and quirks http://en.wikipedia.org/wiki/CSS_filter#.21important_quirks
 * Comments inside font-face, media and other less common elements can be lost during the translation. Review is needed.
 
+### Non-Coding
+* Compile a list of tools to be used together with less. This discussion seems like a good start: http://www.quora.com/Which-is-better-Less-Compass-or-Sass .
+
 ### Report (Maybe)
 * Less.js does not support aspect-ratio in css3 media. E.g., this throws syntax error: `@media (aspect-ratio: 59/80) {}`.
 * Percentage as a Class Name - Less.js does not accept percentage as a class name. Less4j accepts it.
