@@ -31,7 +31,9 @@ two {
 ## Space After Function
 Space is not allowed between function name and parenthesis. This is NOT considered a function: `width: increment (15);` and is compiled into `width: increment (15);`. The space must be removed e.g., `width: increment(15);` compiles to `width: 16;`
 
-Note: if they less.js would allow a space after the function name, the grammar would become ambiguous. 
+Note: if they less.js would allow a space after the function name, the grammar would become ambiguous. The only way to differentiate between an identifier followed by expression and an function would be to keep a list of allowed functions and restrict those identifiers on anything except them.
+
+TODO: maybe the last note does not belong to this page
 
 ## Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
