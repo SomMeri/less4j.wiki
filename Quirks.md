@@ -28,6 +28,11 @@ two {
 }
 </code></pre>
 
+## Space After Function
+Space is not allowed between function name and parenthesis. This is NOT considered a function: `width: increment (15);` and is compiled into `width: increment (15);`. The space must be removed e.g., `width: increment(15);` compiles to `width: 16;`
+
+Note: if they less.js would allow a space after the function name, the grammar would become ambiguous. 
+
 ## Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
 <pre><code>.variable-names {
@@ -53,3 +58,4 @@ and compiles into:
 
 ## Order of Media Statements
 Less.js reorders statements in @media. It prints declarations first and rulesets second. The last declaration does not have a new line, following ruleset starts at the same line.
+
