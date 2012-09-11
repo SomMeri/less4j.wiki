@@ -1,28 +1,50 @@
 ## Expression Language aka Operations
 ### Parentheses
-Parentheses are used to influence operations order, but they are ignored otherwise. 
+Css uses two types of expressions separators: a space (' ') and a comma (','). Comma is not allowed to be inside a parentheses e.g., this `something: (12 (13 + 10,-23));` throws compile exception.
+
+However, space is allowed inside the parentheses and is treated the same way as a top level separator. Parentheses influence the order of arithmetic operations, but they are not printed in the end. Therefore, if they contain the empty separator, the separator is found in the output too.
+
+Sample input:
 <pre><code>parentheses {
-  something: 12 -23;
-  something: (12) (-23);
-  something: (12) (- 23);
-  something: 12 - 23;
-  something: (12 - 23);
-  something: (12 -23);
   something: (12 (13 + 10 -23));
 }
 </code></pre>
 
-Results in following output:
+Sample output:
 <pre><code>parentheses {
+  something: 12 23 -23;
+}
+</code></pre>
+
+All kinds of cases:
+<pre><code>something {
+  something: 12 -23;
+  something: (12) (-23);
+  something: (12) (- 23);
+  something: (12) (-23+10);
+  something: 12 - 23;
+  something: (12 - 23);
+  something: (12 -23);
+  something: (12 (13 + 10 -23));
+  something: 12,(13 + 10 -23));
+}
+</code></pre>
+
+Result:
+<pre><code>something {
   something: 12 -23;
   something: 12 -23;
   something: 12 - 23;
+  something: 12 -13;
   something: -11;
   something: -11;
   something: 12 -23;
   something: 12 23 -23;
+  something: 12, 23 -23;
 }
 </code></pre>
+
+TODO check this with new release
 
 ### Unary Operators
 Only minus is allowed unary operator. Plus is not allowed.
