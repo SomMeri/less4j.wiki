@@ -2,7 +2,7 @@
 ### Parentheses
 Css uses two types of expressions separators: a space (' ') and a comma (','). Comma is not allowed to be inside a parentheses e.g., this `something: (12 (13 + 10,-23));` throws compile exception.
 
-However, space is allowed inside the parentheses and is treated the same way as a top level separator. Parentheses influence the order of arithmetic operations, but they are not printed in the end. Therefore, if they contain the empty separator, the separator is found in the output too.
+However, space is allowed inside the parentheses and is treated the same way as a top level separator. If they contain the empty separator, the output will contain separator too. Parentheses influence the order of arithmetic operations, but the user should be careful about spaces inside them.
 
 Sample input:
 <pre><code>parentheses {
