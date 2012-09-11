@@ -1,4 +1,30 @@
-## Unary Operators
+## Expression Language aka Operations
+### Parentheses
+Parentheses are used to influence operations order, but they are ignored otherwise. 
+<pre><code>parentheses {
+  something: 12 -23;
+  something: (12) (-23);
+  something: (12) (- 23);
+  something: 12 - 23;
+  something: (12 - 23);
+  something: (12 -23);
+  something: (12 (13 + 10 -23));
+}
+</code></pre>
+
+Results in following output:
+<pre><code>parentheses {
+  something: 12 -23;
+  something: 12 -23;
+  something: 12 - 23;
+  something: -11;
+  something: -11;
+  something: 12 -23;
+  something: 12 23 -23;
+}
+</code></pre>
+
+### Unary Operators
 Only minus is allowed unary operator. Plus is not allowed.
 
 <pre><code>correct {
@@ -9,7 +35,7 @@ wrong {
 }
 </code></pre>
 
-## Operations and Negative Numbers
+### Operations and Negative Numbers
 Less.js adds four arithmetic operations into CSS: addition (+), subtaction (-),  multiplication (*) and division (/). You can use spaces inside those expressions e.g., following two expressions are equivalent: 
 * `2 + 3 * 4`
 * `2 + 3 * 4`. 
@@ -28,7 +54,7 @@ two {
 }
 </code></pre>
 
-## Space After Function
+### Space After Function
 Space is not allowed between function name and parenthesis. This is NOT considered a function: `width: increment (15);` and is compiled into `width: increment (15);`. The space must be removed e.g., `width: increment(15);` compiles to `width: 16;`
 
 Note: if they less.js would allow a space after the function name, the grammar would become ambiguous. The only way to differentiate between an identifier followed by expression and an function would be to keep a list of allowed functions and restrict those identifiers on anything except them.
