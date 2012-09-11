@@ -24,6 +24,7 @@ Only minus is allowed unary operator. Plus is not allowed.
 }
 wrong {
   margin: +3;
+  something: 12 +(10-23);
 }
 </code></pre>
 
