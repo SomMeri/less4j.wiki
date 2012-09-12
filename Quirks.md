@@ -16,6 +16,13 @@ Sample output:
 }
 </code></pre>
 
+Some more cases
+<pre><code>
+  something: (12 + (13 + 10 -23)); //Compiles into 12
+  something: (12 * (13 + 5 -23)); //Compiles into NaN
+  something: (12 (13 + 5 -23) + 5);  //Compile error: Object doesn't support this property or method
+</pre></code>
+
 ### Unary Operators
 Only minus is allowed unary operator. Plus is not allowed.
 
