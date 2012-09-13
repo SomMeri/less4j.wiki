@@ -72,17 +72,8 @@ Sample input:
   width: @var;
 }
 
-.lazy-eval-scope {
-  @a: 9%;
-  width: @var;
-}
-
-.lazy-eval two {
-  width: @var;
-}
-
 @a: 50%;
-.lazy-eval three {
+.lazy-eval two {
   width: @var;
 }
 </code></pre>
@@ -91,13 +82,7 @@ Compiles into:
 <pre><code>.lazy-eval {
   width: 50%;
 }
-.lazy-eval-scope {
-  width: 9%;
-}
 .lazy-eval two {
-  width: 50%;
-}
-.lazy-eval three {
   width: 50%;
 }
 </code></pre>
