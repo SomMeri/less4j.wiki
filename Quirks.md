@@ -62,7 +62,7 @@ TODO: maybe the last note does not belong to this page
 
 ## Variables
 ### Variables Redefinition
-There are some discussions about how variables should behave when being redefined. See https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 issues in less.js project. Less.js currently behave differently than other less language compiler implementations - less.js uses the last variable declaration within the same scope as the most important one.
+There are some discussions about how variables should behave when being redefined. See https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 issues in less.js project. Less.js currently behave differently than other less language compiler implementations - in less.js the last variable declaration within the same scope wins.
 
 Sample input:
 <pre><code>@var: @a;
