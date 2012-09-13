@@ -60,7 +60,49 @@ Note: if they less.js would allow a space after the function name, the grammar w
 
 TODO: maybe the last note does not belong to this page
 
-## Triple Variables Indirection
+## Variables
+### Variables Redefinition
+There are some discussions about how variables should behave when being redefined. See https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 issues in less.js project. Less.js currently behave differently than other less language compiler implementations - less.js uses the last variable declaration within the same scope as the most important one.
+
+Sample input:
+<pre><code>@var: @a;
+@a: 100%;
+
+.lazy-eval {
+  width: @var;
+}
+
+.lazy-eval-scope {
+  @a: 9%;
+  width: @var;
+}
+
+.lazy-eval two {
+  width: @var;
+}
+
+@a: 50%;
+.lazy-eval three {
+  width: @var;
+}
+</code></pre>
+
+Compiles into: 
+<pre><code>.lazy-eval {
+  width: 50%;
+}
+.lazy-eval-scope {
+  width: 9%;
+}
+.lazy-eval two {
+  width: 50%;
+}
+.lazy-eval three {
+  width: 50%;
+}
+</code></pre>
+
+### Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
 <pre><code>.variable-names {
     @var: 'hello';
