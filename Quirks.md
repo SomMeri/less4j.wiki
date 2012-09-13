@@ -4,7 +4,7 @@ Css uses two types of expressions separators: a space (' ') and a comma (','). C
 
 However, space is allowed inside the parentheses and is treated the same way as a top level separator. If they contain the empty separator, the output will contain separator too. Parentheses influence the order of arithmetic operations, but the user should be careful about spaces inside them.
 
-Relate less.js discussion: https://github.com/cloudhead/less.js/issues/952
+Related less.js discussion: https://github.com/cloudhead/less.js/issues/952
 
 Sample input:
 <pre><code>parentheses {
