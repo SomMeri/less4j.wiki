@@ -34,10 +34,10 @@ List of all properties and media features with ignored expressions:
 * min-device-aspect-ratio,
 * max-device-aspect-ratio.
 
-Therefore, the following input remains unchanged by the translation:<pre><code>@media (max-aspect-ratio: 58/80) {
-&nbsp;&nbsp;font-size: 3em;
+The following input remains unchanged by the translation:<pre><code>@media (max-aspect-ratio: 58/80) {
+&nbsp;&nbsp;property: 3em;
 }
-#selector {
+selector {
 &nbsp;&nbsp;font: 12px/16px Arial;
 }
 </code></pre>
