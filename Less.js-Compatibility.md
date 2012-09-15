@@ -1,4 +1,17 @@
 ## Expressions
+### negative Floats Without Leading 0
+Less.js adds leading 0 to negative floats, Less4j keeps the number as it was. Positive floats behave the same way in both compilers.
+
+- Input: <pre><code>selector { property : -.3 .3; }</pre></code>
+- Less.js output:<pre><code>selector {
+&nbsp;&nbsp;property: -0.3 .3;
+}
+</pre></code>
+- Less4j output:<pre><code>selector {
+&nbsp;&nbsp;property: -.3 .3;
+}
+</pre></code>
+
 ### Minus 0
 Less.js removes unary '-' from 0, Less4j keeps it there. 
 
