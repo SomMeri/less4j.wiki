@@ -3,6 +3,7 @@
 * Css-3 paged media http://www.w3.org/TR/css3-page/
 * Non identifier element names in selectors.
 * Import keyword.
+* Fonts property declaration deserves another look. Does whitespaces distribution influences fonts? 
 * Variables are still partially open - lazy loading is missing and they have not been tested with various types.
 * CSS hacks and quirks http://en.wikipedia.org/wiki/CSS_filter#.21important_quirks
 * Comments inside font-face, media and other less common elements can be lost during the translation. Review is needed.
