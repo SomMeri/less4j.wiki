@@ -29,8 +29,14 @@ selector {
 &nbsp;&nbsp;declaration: 10- 5;//space after '-' - compiles into "declaration: 5"
 &nbsp;&nbsp;declaration: 10-5;//no space anywhere - compiles into "declaration: 5"
 &nbsp;&nbsp;declaration: 10 -5;//element space operator element no - it is an empty separator and compiles into "declaration: 10 -5"
+}
 </code></pre>
-TODO
+
+Important: the same rules apply for expressions in parentheses. This may lead to compile errors. For example, `((13 -23) + 12)` is parsed as "the list of two numbers (13 -23) plus 12". This causes compilation errors, because arithmetic operators can act only on numbers.
+
+The above expression can be fixed either by 
+* adding a space between '-' and 23 e.g., `((13 -23) + 12)`,
+* removing space before '-' e.g., `((13-23) + 12)`.
 
 ### Ignored In
 As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
