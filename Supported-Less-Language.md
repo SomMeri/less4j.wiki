@@ -18,7 +18,7 @@ Example:
 * Output: `property: 4px`
 
 ### Empty Separator and Whitespaces
-
+TODO
 
 ### Ignored In
 As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
