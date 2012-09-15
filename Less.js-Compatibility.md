@@ -1,4 +1,7 @@
 ## Expressions
+### Floats With Unit Identifier
+Less.js does not support floats with unit identifier e.g., this is illegal: `0.4cm`. Less4j supports such numbers.
+
 ### Negative Floats Without Leading 0
 Less.js adds leading 0 to negative floats, Less4j keeps the number as it was. Positive floats behave the same way in both compilers.
 
