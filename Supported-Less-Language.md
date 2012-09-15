@@ -1,11 +1,16 @@
 ## Operations
-Less language supports four arithmetica operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Operations are evaluated in usual order:
+Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Operations are evaluated in usual order:
 * parentheses are evaluated first, 
-* multiplication/division takes precense over addition and subtraction,
+* multiplication/division takes precedence over addition and subtraction,
 * non commutative operations are evaluated from left to right.
 
-### Empty Separator and Whitespaces
+Only operations on numbers are supported. Operations on strings, identifiers or anything else are not.
+
 ### Final Dimension
+Numbers in CSS 
+
+### Empty Separator and Whitespaces
+
 ### Ignored In
 
 ## Variables
