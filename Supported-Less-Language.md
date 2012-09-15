@@ -1,3 +1,13 @@
+## Operations
+Less language supports four arithmetica operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Operations are evaluated in usual order:
+* parentheses are evaluated first, 
+* multiplication/division takes precense over addition and subtraction,
+* non commutative operations are evaluated from left to right.
+
+### Empty Separator and Whitespaces
+### Final Dimension
+### Ignored In
+
 ## Variables
 Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
 
