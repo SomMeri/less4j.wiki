@@ -6,12 +6,21 @@ Less language supports four arithmetical operations plus '+', minus '-', multipl
 
 Only operations on numbers are supported. Operations on strings, identifiers or anything else are not.
 
-### Final Dimension
-Numbers in CSS 
+### Units
+Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
+
+* Input: `property: 2 + 5px - 3cm`
+* Output: `property: 4px`
+
+* Input: `property: (2 + 5px) - 3%`
+* Output: `property: 4px`
 
 ### Empty Separator and Whitespaces
 
 ### Ignored In
+
+### Variable and Expression
+The combination of variables and expressions have not yet been tested.
 
 ## Variables
 Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
