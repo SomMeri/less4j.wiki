@@ -20,6 +20,16 @@ Example:
 ### Empty Separator and Whitespaces
 CSS allows spaces as separators - this is called an empty separator. For example, this declaration uses an empty separator: `declaration: 10 23;`. Mathematical expressions allows separators too: this `10 - 4` is equivalent to `10-5`. In addition, CSS allows negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
 
+Less language solves this ambiguity in following way: a space before an unary operator '-' represents an empty operator only if it follows an element and there is no space between the unary operator and its following element.
+
+<pre><code>
+selector {
+&nbsp;&nbsp;declaration: 10 - -5;//not an unary operator - compiles into "declaration: 15"
+&nbsp;&nbsp;declaration: 10 - 5;//space after '-' - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10- 5;//space after '-' - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10-5;//no space anywhere - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10 -5;//element space operator element no - it is an empty separator and compiles into "declaration: 10 -5"
+</code></pre>
 TODO
 
 ### Ignored In
