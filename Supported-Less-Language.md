@@ -32,13 +32,15 @@ selector {
 }
 </code></pre>
 
-<b>Important</b>: the same rules apply for expressions in parentheses. This may lead to compile errors. For example, `((13 -23) + 12)` is parsed as "the list of two numbers (13 -23) plus 12". This causes compilation errors, because arithmetic operators can act only on numbers.
+<b>Important</b>: the same rules apply for expressions in parentheses. This may lead to unintuitive results and compile errors. The example of unintuitive result is the `something: (12 (13 + 10 -23))` declaration. The space before '-' is interpreted as a separator and the expression compiles into a list of three numbers `something: 12 23 -23`.
+
+Compile errors happen when user tries to perform an operation over a parentheses with a list. For example, `((13 -23) + 12)` is parsed as "the list of two numbers (13 -23) plus 12". This causes compilation errors, because arithmetic operators can act only on numbers.
 
 The above expression can be fixed either by 
 * adding a space between '-' and 23 e.g., `((13 -23) + 12)`,
 * removing space before '-' e.g., `((13-23) + 12)`.
 
-It is possible that less.js will change this behavior in the future. Related issue and discussion on the topic: https://github.com/cloudhead/less.js/issues/952 .
+It is possible that less.js will change this behavior in the future. Related issue and discussion on the topic: https://github.com/cloudhead/less.js/issues/952 . However, even if it changes, the space as a separator vs meaningless space ambiguity will remain in top-level expressions (those without parentheses).
 
 ### Ignored In
 As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
