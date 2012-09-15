@@ -5,11 +5,11 @@ Less.js removes unary '-' from 0, Less4j keeps it there.
 Example:
 - Input: <pre><code>selector { property : -0 -0% -0px; }</pre></code>
 - Less.js output:<pre><code>selector {
-  property: 0 0% 0px;
+&nbsp;&nbsp;property: 0 0% 0px;
 }
 </pre></code>
 - Less4j output:<pre><code>selector {
-  property: -0 -0% -0px;
+&nbsp;&nbsp;property: -0 -0% -0px;
 }
 </pre></code>
 
