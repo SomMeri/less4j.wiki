@@ -38,7 +38,7 @@ The above expression can be fixed either by
 * adding a space between '-' and 23 e.g., `((13 -23) + 12)`,
 * removing space before '-' e.g., `((13-23) + 12)`.
 
-It is possible that less.js will change this behavior in the future. The related issue and discussion on this topic is here.
+It is possible that less.js will change this behavior in the future. Related issue and discussion on the topic: https://github.com/cloudhead/less.js/issues/952 .
 
 ### Ignored In
 As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
