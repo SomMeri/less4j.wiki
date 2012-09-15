@@ -9,13 +9,16 @@ Only operations on numbers are supported. Operations on strings, identifiers or 
 ### Units
 Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
 
+Example:
 * Input: `property: 2 + 5px - 3cm`
 * Output: `property: 4px`
 
+Example:
 * Input: `property: (2 + 5px) - 3%`
 * Output: `property: 4px`
 
 ### Empty Separator and Whitespaces
+
 
 ### Ignored In
 
