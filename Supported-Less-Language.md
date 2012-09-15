@@ -61,8 +61,6 @@ selector {
 &nbsp;&nbsp;font: 12px/16px Arial;
 }
 </code></pre>
-### Variable and Expression
-The combination of variables and expressions have not yet been tested.
 
 ## Variables
 Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
