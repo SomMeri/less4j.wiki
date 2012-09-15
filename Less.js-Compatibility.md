@@ -1,6 +1,6 @@
 ## Expressions
 ### Minus 0
-Less.js removes unary '-' from 0, do keep it there. 
+Less.js removes unary '-' from 0, Less4j keeps it there. 
 
 Example:
 - Input: <pre><code>selector { property : -0 -0% -0px; }</pre></code>
