@@ -4,7 +4,7 @@ Less language supports four arithmetical operations plus '+', minus '-', multipl
 * multiplication/division takes precedence over addition and subtraction,
 * non commutative operations are evaluated from left to right.
 
-Only operations on numbers are supported. Operations on strings, identifiers or anything else are not.
+Only operations on numbers are supported. Operations on strings, identifiers or anything else are not. Less.js supports also operations on colors.
 
 ### Units
 Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
