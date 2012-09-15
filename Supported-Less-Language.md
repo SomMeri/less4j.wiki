@@ -21,7 +21,26 @@ Example:
 
 
 ### Ignored In
+As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
 
+The same holds for aspect-ratio and device-aspect-ratio media features. As they can contain ratio, ratio expressions in them are ignored.
+
+List of all properties and media features with ignored expressions:
+* font,
+* aspect-ratio,
+* device-aspect-ratio,
+* min-aspect-ratio,
+* max-aspect-ratio,
+* min-device-aspect-ratio,
+* max-device-aspect-ratio.
+
+Therefore, the following input remains unchanged by the translation:<pre><code>@media (max-aspect-ratio: 58/80) {
+&nbsp;&nbsp;font-size: 3em;
+}
+#selector {
+&nbsp;&nbsp;font: 12px/16px Arial;
+}
+</code></pre>
 ### Variable and Expression
 The combination of variables and expressions have not yet been tested.
 
