@@ -1,3 +1,18 @@
+## Expressions
+### Minus 0
+Less.js removes unary '-' from 0, do keep it there. 
+
+Example:
+- Input: <pre><code>selector { property : -0 -0% -0px; }</pre></code>
+- Less.js output:<pre><code>selector {
+  property: 0 0% 0px;
+}
+</pre></code>
+- Less4j output:<pre><code>selector {
+  property: -0 -0% -0px;
+}
+</pre></code>
+
 ## Aspect-ratio in Media
 Less.js does not support aspect-ratio in css3 media. Less4j accepts it.
 
