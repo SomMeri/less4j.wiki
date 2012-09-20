@@ -77,5 +77,6 @@ They support also:
 * redefinition vs scope - redefinition of the same variable in a smaller scope will never override the meaning of the outer-scope variable of the same name.
 
 What is not supported:
-* Triple indirection (@@@variable) - neither less.js supports it.
+* Triple indirection (`@@@variable`) - neither less.js supports it.
+* Nth as a variable value (`@variable:3n+2`) - neither less.js supports it.
 * Lazy loading and last-win-even-after-use less.js strategies - this is rather important. 
