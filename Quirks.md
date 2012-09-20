@@ -89,6 +89,13 @@ Compiles into:
 }
 </code></pre>
 
+### Nth
+Nth expression is not allowed as a variable value. E.g. this is NOT syntactically correct:
+<pre><code>@nth:3n+2;
+.values:nth-child(@nth) {
+  declaration:value;
+}</code></pre>
+
 ### Triple Variables Indirection
 Triple variables indirection does not work. E.g. this is NOT syntactically correct:
 <pre><code>.variable-names {
