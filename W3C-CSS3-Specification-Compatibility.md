@@ -10,8 +10,7 @@ Links:
 
 ## Selectors
 Selectors are not entirely done yet:
-- namespaces are not handled yet,
-- numbers and other non identifier element ids and classes are not supported.
+- namespaces are not handled yet.
 
 Anything else is expected to work correctly.
 
