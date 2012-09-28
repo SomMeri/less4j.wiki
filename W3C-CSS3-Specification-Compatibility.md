@@ -9,10 +9,7 @@ Links:
 - W3c test cases: http://www.w3.org/Style/CSS/Test/MediaQueries/20120229/
 
 ## Selectors
-Selectors are not entirely done yet:
-- namespaces are not handled yet.
-
-Anything else is expected to work correctly.
+Less4j correctly translates almost all selectors conforming to css3 specification. Namespaces are the only missing feature. Anything else is expected to work correctly.
 
 Two types of w3c tests are skipped:
 - those with namespaces,
