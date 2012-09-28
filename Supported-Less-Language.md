@@ -18,7 +18,7 @@ Example:
 * Output: `property: 4px`
 
 ### Empty Separator and Whitespaces
-CSS allows spaces as separators - this is called an empty separator. For example, this declaration uses an empty separator: `declaration: 10 23;`. Mathematical expressions allows separators too: this `10 - 4` is equivalent to `10-5`. In addition, CSS allows negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
+CSS allows spaces as separators - this is called an empty separator. For example, this declaration uses an empty separator: `declaration: 10 23;`. Mathematical expressions allows separators too: this `10 - 5` is equivalent to `10-5`. In addition, CSS allows negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
 
 Less language solves this ambiguity in following way: a space before an unary operator '-' represents an empty operator only if it follows an element and there is no space between the unary operator and its following element.
 
