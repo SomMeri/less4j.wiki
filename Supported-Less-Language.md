@@ -42,7 +42,7 @@ selector {
 Compile errors happen when user tries to perform an operation over a parentheses with a list. For example, `((13 -23) + 12)` is parsed as "the list of two numbers (13 -23) plus 12". This causes compilation errors, because arithmetic operators can act only on numbers.
 
 The above expression can be fixed either by 
-* adding a space between '-' and 23 e.g., `((13 -23) + 12)`,
+* adding a space between '-' and 23 e.g., `((13 - 23) + 12)`,
 * removing space before '-' e.g., `((13-23) + 12)`.
 
 It is possible that less.js will change this behavior in the future. Related issue and discussion on the topic: https://github.com/cloudhead/less.js/issues/952 . However, even if it changes, the space as a separator vs meaningless space ambiguity will remain in top-level expressions (those without parentheses).
