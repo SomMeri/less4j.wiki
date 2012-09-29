@@ -22,10 +22,12 @@ Less language allows spaces inside mathematical expressions and those spaces are
 
 This is very reasonable feature, but it has an unfortunate conflict with CSS separators. CSS allows spaces as separators - this is called an empty separator. For example, following declaration uses an empty separator: `declaration: 10 23;`. CSS allows also negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
 
-The result is an ambiguity: a space can either represent a separator or can be just an unimportant part of the expression. Less solves this ambiguity in following way: a space before minus '-' represents an empty separator only if:
+The result is an ambiguity: a space can either represent a separator or can be just an unimportant part of the expression. Less4j solves this ambiguity in following way: a space before minus '-' represents an empty separator only if:
 * does not follow arithmetical operator `10+<not a separtor>-5`,
 * is followed by minus '-',
 * that minus is not followed by another space.
+
+Note: there is slight subtle difference between less4j and less.js handling of the space around unary minus. This difference will be dealt with in the future, see: TODO link the associated issue
 
 <pre><code>
 selector {
