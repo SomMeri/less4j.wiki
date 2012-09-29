@@ -51,8 +51,42 @@ OK in Less.js, but wrong in less4j:
 }
 </code></pre>
 
-
 ## Expressions
+### Standalone Unary '-'
+Less.js does not allow space between unary minus and a number behind it, less4j currently omits this requirement. When this situation happens, Less.js produces incorrect CSS while less4j produces correct - but very different one. 
+
+Example Input:
+<pre><code>something {
+  margin: - -2;
+  margin: - 2 -2 -2 -2;
+  margin: -1 - 1;
+  parentheses: 12 - 23;
+  simple: - 23;
+}
+</code></pre>
+
+Less.js:
+<pre><code>inExpression {
+  margin: - 1- 1- 1- 1;
+  margin: - 2 -2 -2 -2;
+  margin: -1 - - 1;
+  parentheses: (12) (- 23);
+  simple: - 23;
+}
+</code></pre>
+
+Less4j:
+<pre><code>inExpression {
+  margin: -4;
+  margin: -2 -2 -2 -2;
+  margin: 0;
+  parentheses: 12 -23;
+  simple: -23;
+}
+</code></pre>
+
+Note: This is considered less4j bug and will be fixed later on. Related issue: https://github.com/SomMeri/less4j/issues/11.
+
 ### Floats With Unit Identifier
 Less.js does not support floats with unit identifier e.g., this is illegal: `0.4cm`. Less4j supports such numbers.
 
