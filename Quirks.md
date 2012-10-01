@@ -39,7 +39,7 @@ wrong {
 ### Operations and Negative Numbers
 Less.js adds four arithmetic operations into CSS: addition (+), subtaction (-),  multiplication (*) and division (/). You can use spaces inside those expressions e.g., following two expressions are equivalent: 
 * `2 + 3 * 4`
-* `2 + 3 * 4`. 
+* `2+3*4`. 
 
 This feature interacts with standard CSS in an unfortunate way. CSS declarations use spaces as a separator and they allow also negative values. Correct CSS:
 <pre><code>something {
