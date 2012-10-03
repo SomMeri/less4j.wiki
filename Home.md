@@ -11,5 +11,10 @@ Newly added less dynamic features occasionally interact with standard style shee
 ## Css Compatibility
 Less compiler is expected to be compatible with standard css. We adopted some w3c css3 specification test cases in order to prove that it really is the case. These efforts are documented in [W3C CSS3 Specification Compatibility](https://github.com/SomMeri/less4j/wiki/W3C-CSS3-Specification-Compatibility) page.
 
+## Old Releases
+This wiki is updated as we go and accurately describes latest development version (e.g. HEAD). If you want to bother with older versions, history is stored [in git](https://github.com/SomMeri/less4j/wiki/_access). Versions corresponding with releases are available under same tags as the released code. 
+
+A list of all releases is on [Released Versions](https://github.com/SomMeri/less4j/wiki/Released-Versions) page.
+
 ## Other Pages
 Complete list of all this wiki pages is located in standard Github [pages](https://github.com/SomMeri/less4j/wiki/_pages) page.
