@@ -88,5 +88,6 @@ They support also:
 What is not supported:
 * Triple indirection (`@@@variable`) - neither less.js supports it.
 * Nth as a variable value (`@variable:3n+2`) - neither less.js supports it.
+* Using variables inside strings - this feature was not implemented yet: https://github.com/SomMeri/less4j/issues/20. 
 * Lazy loading strategy - this is rather important. 
 * Last-win-even-after-use less.js strategy - theoretically, this should not matter because less variables are officially ‘constants’ in that they can only be defined once. Practically, it probably does matter.
