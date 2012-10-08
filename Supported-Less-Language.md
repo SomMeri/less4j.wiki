@@ -123,5 +123,16 @@ Behavior of Less.js variables is under discussion in less.js issue list, see htt
 
 Note: variables are officially constants and their value should be defined only once. 
 
+### Lazy Loading
+Less language requires variables to be declared, but it does not require them to  be declared before being used. The variable has to be declared in the current scope. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
+
+This is OK:
+<pre><code>@var: @a;
+@a: 100%;
+
+.lazy-eval {
+  width: @var;
+}
+</code></pre>
 
 
