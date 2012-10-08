@@ -1,35 +1,4 @@
 ## Variables
-### Last Declaration Win Strategy
-Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage.
-
-Example Input:
-<pre><code>
-@a: 100%;
-@var: @a;
-
-.lazy-eval {
-  width: @var;
-}
-
-@a: 50%;
-.lazy-eval two {
-  width: @var;
-}
-</code></pre>
-
-Less.js output:
-<pre><code>.lazy-eval {
-  width: 50%;
-}
-.lazy-eval two {
-  width: 50%;
-}
-</code></pre>
-
-Behavior of Less.js variables is under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . It is possible that the behavior of less.js will change in the future. Once less.js closes these two issues, less4j will adjust its own implementation to match whatever they decide.
-
-Note: variables are officially constants and their value should be defined only once. 
-
 ### Lazy Loading
 Less4j variables must be declared before being used. Less.js has no such requirement. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
 
