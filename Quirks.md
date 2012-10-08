@@ -89,7 +89,7 @@ Compiles into:
 }
 </code></pre>
 
-Note: variables are officially constants and their value should be defined only once. Technically, this difference should not matter, because the above style sheet is incorrect less. However, judging from the related discussions, it does matter.
+Note: variables are officially constants and their value should be defined only once. Technically, this should not matter, because the above style sheet is incorrect less. However, judging from the related discussions, it does matter.
 
 ### Nth
 Nth expression is not allowed as a variable value. E.g. this is NOT syntactically correct:
