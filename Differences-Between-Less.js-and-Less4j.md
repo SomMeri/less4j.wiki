@@ -1,16 +1,3 @@
-## Variables
-### Lazy Loading
-Less4j variables must be declared before being used. Less.js has no such requirement. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
-
-OK in Less.js, but wrong in less4j:
-<pre><code>@var: @a;
-@a: 100%;
-
-.lazy-eval {
-  width: @var;
-}
-</code></pre>
-
 ## Expressions
 ### Standalone Unary '-'
 Less.js does not allow space between unary minus and a number behind it, less4j currently omits this requirement. When this situation happens, Less.js produces incorrect CSS while less4j produces correct - but very different one. 
