@@ -91,3 +91,37 @@ What is not supported:
 * Using variables inside strings - this feature was not implemented yet: https://github.com/SomMeri/less4j/issues/20. 
 * Lazy loading strategy - this is rather important. 
 * Last-win-even-after-use less.js strategy - theoretically, this should not matter because less variables are officially ‘constants’ in that they can only be defined once. Practically, it probably does matter.
+
+### Last Declaration Win - Even After Use
+Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage.
+
+Example Input:
+<pre><code>
+@a: 100%;
+@var: @a;
+
+.lazy-eval {
+  width: @var;
+}
+
+@a: 50%;
+.lazy-eval two {
+  width: @var;
+}
+</code></pre>
+
+Less.js output:
+<pre><code>.lazy-eval {
+  width: 50%;
+}
+.lazy-eval two {
+  width: 50%;
+}
+</code></pre>
+
+Behavior of Less.js variables is under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . It is possible that the behavior of less.js will change in the future. Once less.js closes these two issues, less4j will adjust its own implementation to match whatever they decide.
+
+Note: variables are officially constants and their value should be defined only once. 
+
+
+
