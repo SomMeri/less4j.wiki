@@ -26,20 +26,9 @@ Less.js output:
 }
 </code></pre>
 
-Less4j behaves differently. Variables in less4j behave the same way as in traditional language: we use the value of the last declaration written before variable usage.
-
-Less.js output:
-<pre><code>.lazy-eval {
-  width: 100%;
-}
-.lazy-eval two {
-  width: 50%;
-}
-</code></pre>
-
 Behavior of Less.js variables is under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . It is possible that the behavior of less.js will change in the future. Once less.js closes these two issues, less4j will adjust its own implementation to match whatever they decide.
 
-Note: variables are officially constants and their value should be defined only once. Technically, this difference should not matter, because the above style sheet is incorrect less. However, judging from the related discussions, it does matter.
+Note: variables are officially constants and their value should be defined only once. 
 
 ### Lazy Loading
 Less4j variables must be declared before being used. Less.js has no such requirement. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
