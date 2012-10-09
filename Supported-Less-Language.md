@@ -3,6 +3,16 @@ Less is an extension of css and any valid css file is also valid less file. This
 ## Mixins
 Mixin is a named group of css properties (declaration). If you include a mixin into a ruleset or another mixin, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
+### Syntax
+`.mixinsName(parameter1, parameter2, ..., parametern) when (guard condition) { declaration: value; }`
+
+Mixin declaration must start with a dot '.' and a mixins name. Mixins name must not have whitespaces in it, but there are not other limitations. Any valid css class name is also a valid mixins name. 
+
+
+
+### Simplest Possible Mixin
+
+
 TODO
 
 ## Operations
