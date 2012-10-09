@@ -15,7 +15,9 @@ Place a dot '.' and mixins name wherever you want to include its properties. The
  - `.mixinsName(parameters);`
 
 ### Simplest Possible Mixin
-Simplest possible mixin has no parameters and no guard condition. Empty parentheses are optional in both mixin declaration and usage. If the declaration does not contain parentheses, then the mixin is used as both ruleset and mixin. Its declaration remains in the output.
+Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. 
+
+If the declaration does not contain parentheses, then the mixin is used as both ruleset and mixin. Its declaration remains in the output.
 
 Declaration of mixin with parentheses is removed.
 
