@@ -3,6 +3,8 @@ Less is an extension of css and any valid css file is also valid less file. This
 ## Mixins
 Mixin is a named group of css properties (declaration). If you include mixin into a ruleset or another structure, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
+Mixins supports both parameters and guard conditions. 
+
 ### Syntax Overview
 Mixin declaration must start with a dot '.' and a mixins name. There are no special rules about mixins names. If it is a valid css class name, then it is also a valid mixins name. The name is followed by optional parameters and optional guard condition. Last mixin part is enclosed in curly braces '{}' and contains a list of declarations.
  - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
@@ -12,11 +14,13 @@ Both parameters and guard conditions are explained in their own sections.
 Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters. It must end with semicolon ';'.
  - `.mixinsName(parameters);`
 
-Example, mixin without parameters:
+### Simplest Possible Mixin
+Simplest possible mixin has no parameters and no guard condition. Empty parentheses are optional in both mixin declaration and usage.
+
+"Pure" mixin without parameters:
 <pre><code>.mixin() {
 &nbsp;&nbsp;color: #33acfe;
 }
-
 .some .selector div {
 &nbsp;&nbsp;.mixin();
 }
@@ -28,14 +32,32 @@ compiles into:
 }
 </code></pre>
 
+Similar mixin without empty parentheses:
+<pre><code>.mixin {
+&nbsp;&nbsp;color: #33acfe;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>.mixin {
+&nbsp;&nbsp;color: #33acfe;
+}
+.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+}
+</code></pre>
+
 ### Parameters
-Parameters are optional and there can be any number of them. They do not have types and act as local variables inside the mixin. 
+Parameters are optional and there can be any number of them. They do not have types and act as local variables inside the mixin. It is possible to 
 
 ### Guards
-Less4j does not implement guards.
+Less4j does not support guards (yet).
 
 ### Scoping
-Mixins are valid only within scope where they have been defined. 
+Mixins are valid only within scope where they have been defined. Once defined, they are valid within the *whole* scope, even before they have been defined.
 
 
 
