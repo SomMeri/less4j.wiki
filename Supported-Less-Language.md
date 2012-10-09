@@ -23,7 +23,7 @@ Mixin declaration without it is considered to be both a ruleset and a mixin. It 
  - with parentheses: declaration is removed and does not appear in the result css,
  - without parentheses: declaration is also a ruleset and is copied into the output.
 
-The parentheses can be omitted also when including mixin into other places. Both `.mixin();` and `.mixin;` placement are equivalent and there is no difference between them.
+The parentheses can be omitted also when including mixin into other places. Both `.mixin();` and `.mixin;` placements are equivalent and there is no difference between them.
 
 Create and use two mixins without parameters:
 <pre><code>.mixin() {
