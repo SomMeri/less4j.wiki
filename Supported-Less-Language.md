@@ -1,7 +1,7 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
 ## Mixins
-Mixins are used to keep a set of properties together. Use them whenever you need to include the same set of properties into multiple rulesets.
+Mixin is a named group of css properties (declaration). If you include a mixin into a ruleset or another mixin, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
 TODO
 
