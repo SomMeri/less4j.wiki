@@ -49,7 +49,9 @@ compiles into:
 </code></pre>
 
 ### Parameters
-Parameters are optional and there can be any number of them. They do not have types and act as local variables inside the mixin. It is possible to 
+Parameters do not have types and act as local variables inside the mixin. It is possible to declare them as optional by giving them a default value. Of course, if some parameter has a default value, then all following parameters must have one too.
+
+TODO: fix code to fail on wrong input here
 
 ### Guards
 Less4j does not support guards (yet).
