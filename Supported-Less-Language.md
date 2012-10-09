@@ -15,7 +15,9 @@ Place a dot '.' and mixins name wherever you want to include its properties. The
  - `.mixinsName(parameters);`
 
 ### Simplest Possible Mixin
-Simplest possible mixin has no parameters and no guard condition. Empty parentheses are optional in both mixin declaration and usage.
+Simplest possible mixin has no parameters and no guard condition. Empty parentheses are optional in both mixin declaration and usage. If the declaration does not contain parentheses, then the mixin is used as both ruleset and mixin. Its declaration remains in the output.
+
+Declaration of mixin with parentheses is removed.
 
 "Pure" mixin without parameters:
 <pre><code>.mixin() {
@@ -32,7 +34,7 @@ compiles into:
 }
 </code></pre>
 
-Similar mixin without empty parentheses:
+Similar mixin without empty parentheses is also a ruleset:
 <pre><code>.mixin {
 &nbsp;&nbsp;color: #33acfe;
 }
@@ -58,6 +60,9 @@ Less4j does not support guards (yet).
 
 ### Scoping
 Mixins are valid only within scope where they have been defined. Once defined, they are valid within the *whole* scope, even before they have been defined.
+
+### Nesting
+TODO: Ruleset-mixin in Ruleset-mixin. (and test case!)
 
 
 
