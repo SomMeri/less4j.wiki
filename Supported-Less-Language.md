@@ -14,7 +14,7 @@ Both parameters and guard conditions are explained in their own sections.
 Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters. It must end with semicolon ';'.
  - `.mixinsName(parameters);`
 
-### Simplest Possible Mixin
+### Mixin Without Parameters
 Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Both forms are correct:
  - `.mixin() {...}`,
  - `.mixin {...}`.
