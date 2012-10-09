@@ -1,12 +1,36 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
 ## Mixins
-Mixin is a named group of css properties (declaration). If you include a mixin into a ruleset or another mixin, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
+Mixin is a named group of css properties (declaration). If you include mixin into a ruleset or another structure, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
-### Syntax
-`.mixinsName(parameter1, parameter2, ..., parametern) when (guard condition) { declaration: value; }`
+### Basics
+Mixin declaration must start with a dot '.' and a mixins name. There are not special rules about mixins names. If it is a valid css class name, then it is also a valid mixins name. The name is followed by optional parameters and optional guard condition. Last mixin part is enclosed in curly braces '{}' and contains a list of declarations.
+ - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
 
-Mixin declaration must start with a dot '.' and a mixins name. Mixins name must not have whitespaces in it, but there are not other limitations. Any valid css class name is also a valid mixins name. 
+Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters. It must end with semicolon ';'.
+ - `.mixinsName(parameters);`
+
+Example, mixin without parameters:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+
+.some .selector div {
+&nbsp;&nbsp;.mixin();
+}
+</code></pre>
+
+compiles into:
+<pre><code>.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+}
+</code></pre>
+
+### Parameters
+Parameters are optional and do not have types. They act as local variables inside the mixin. Mixin can have any number of parameters and each can have a default value. 
+
+
+
 
 
 
