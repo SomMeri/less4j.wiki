@@ -208,11 +208,6 @@ compiles into:
 }
 </code></pre>
 
-
-
-
-TODO
-
 ## Operations
 Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Operations are evaluated in usual order:
 * parentheses are evaluated first, 
