@@ -123,9 +123,7 @@ compiles into:
 Less4j does not support guards (yet).
 
 ### Scoping and Validity
-Mixins are valid only within scope where they have been defined. However, they are valid within the *whole* scope, even before they have been defined.
-
-Less is a declarative language and 
+Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. They can be used before being declared. 
 
 Mixin can be used before being declared:
 <pre><code>.some .selector div {
@@ -138,10 +136,11 @@ Mixin can be used before being declared:
 
 compiles into:
 <pre><code>.some .selector div {
-&nbsp;&nbsp;margin: 2 2 2 2;
+&nbsp;&nbsp;color: #33acfe;
 }
 </code></pre>
 
+Mixins defined inside 
 
 ### Nesting
 TODO: Ruleset-mixin in Ruleset-mixin. (and test case!)
