@@ -185,8 +185,8 @@ Example input:
 <pre><code>.mixin {
 &nbsp;&nbsp;color: #33acfe;
 &nbsp;&nbsp;nested ruleset {
-&nbsp;&nbsp;margin: 2 2 2 2;
-  }
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 2 2 2 2;
+&nbsp;&nbsp;}
 }
 .some .selector div {
 &nbsp;&nbsp;.mixin;
