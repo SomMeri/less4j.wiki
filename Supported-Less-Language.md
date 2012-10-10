@@ -119,6 +119,35 @@ compiles into:
 }
 </code></pre>
 
+### !important
+Mixin can be used together with the `!important` keyword. If you place `!important` after the mixin call, all properties included by it will be marked as important.
+
+Sample input:
+<pre><code>.mixin (@a: 0) {
+  border: @a;
+  boxer: @a;
+}
+.unimportant {
+  .mixin(1); 
+}
+.important {
+  .mixin(2) !important; 
+}
+</code></pre>
+
+compiled into:
+<pre><code>.unimportant {
+  border: 1;
+  boxer: 1;
+}
+.important {
+  border: 2 !important;
+  boxer: 2 !important;
+}
+</code></pre>
+
+Note: this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
+
 ### Guards
 Less4j does not support guards (yet).
 
