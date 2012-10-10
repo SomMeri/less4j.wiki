@@ -49,8 +49,27 @@ compiles into:
 </code></pre>
 
 ### Parameters
-Parameters do not have types and act as local variables inside the mixin. It is possible to declare them as optional by giving them a default value. Of course, if some parameter has a default value, then all following parameters must have one too.
+Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
 
+Declare and use mixin with three parameters. Last parameter is optional:
+<pre><code>.mixin(@color, @padding, @margin: 2) {
+&nbsp;&nbsp;color: @color;
+&nbsp;&nbsp;padding: @padding;
+&nbsp;&nbsp;margin: @margin @margin @margin @margin;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin(#33acfe, 4);
+}
+</code></pre>
+
+compiles into:
+<pre><code>
+.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+&nbsp;&nbsp;padding: 4;
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+</code></pre>
 TODO: fix code to fail on wrong input here
 
 ### Guards
