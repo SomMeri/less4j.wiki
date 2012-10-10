@@ -51,6 +51,10 @@ compiles into:
 ### Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
 
+Parameters are comma separated and look like ordinary variables:
+ - without default values: `.name(@param1, @param2, ..., param)`,
+ - with default value: `.name(@param1: red, @param2: 4, ..., param: "http://www.google.com")`.
+
 Declare and use mixin with three parameters. Last parameter is optional:
 <pre><code>.mixin(@color, @padding, @margin: 2) {
 &nbsp;&nbsp;color: @color;
@@ -63,8 +67,7 @@ Declare and use mixin with three parameters. Last parameter is optional:
 </code></pre>
 
 compiles into:
-<pre><code>
-.some .selector div {
+<pre><code>.some .selector div {
 &nbsp;&nbsp;color: #33acfe;
 &nbsp;&nbsp;padding: 4;
 &nbsp;&nbsp;margin: 2 2 2 2;
