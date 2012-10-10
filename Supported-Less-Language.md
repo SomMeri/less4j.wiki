@@ -178,17 +178,37 @@ compiles into:
 }
 </code></pre>
 
-
-
-
 ### Nesting
-TODO: Ruleset-mixin in Ruleset-mixin. (and test case!)
+Generally speaking, it is not allowed to nest ruleset into a mixin. Less does not support it. However, this rule has one notable exception: mixin without parameters defined without empty parentheses. You can nest another rule into such mixin.
+
+Example input:
+<pre><code>.mixin {
+&nbsp;&nbsp;color: #33acfe;
+&nbsp;&nbsp;nested ruleset {
+&nbsp;&nbsp;margin: 2 2 2 2;
+  }
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>.mixin {
+&nbsp;&nbsp;color: #33acfe;
+}
+.mixin nested ruleset {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+}
+.some .selector div nested ruleset {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+</code></pre>
 
 
-
-
-
-### Simplest Possible Mixin
 
 
 TODO
