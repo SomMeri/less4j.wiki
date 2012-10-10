@@ -73,7 +73,6 @@ compiles into:
 &nbsp;&nbsp;margin: 2 2 2 2;
 }
 </code></pre>
-TODO: fix code to fail on wrong input here
 
 ### Guards
 Less4j does not support guards (yet).
