@@ -78,7 +78,9 @@ compiles into:
 Less4j does not support guards (yet).
 
 ### Scoping
-Mixins are valid only within scope where they have been defined. Once defined, they are valid within the *whole* scope, even before they have been defined.
+Mixins are valid only within scope where they have been defined. However, they are valid within the *whole* scope, even before they have been defined.
+
+Mixin can be used 
 
 ### Nesting
 TODO: Ruleset-mixin in Ruleset-mixin. (and test case!)
