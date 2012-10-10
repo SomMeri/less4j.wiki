@@ -65,6 +65,7 @@ compiles into:
 &nbsp;&nbsp;color: #33acfe;
 &nbsp;&nbsp;margin: 2 2 2 2;
 }
+</code></pre>
 
 ### Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
