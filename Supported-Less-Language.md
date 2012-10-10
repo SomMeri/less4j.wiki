@@ -93,10 +93,31 @@ compiles into:
 }
 </code></pre>
 
-### Naming Conflicts
-It is legal to declare multiple mixins with the same name. Less will use only those that match 
+As before, it is legal to define multiple mixins with the same. Less will join properties of all that can apply. If you called the mixin with one parameter (`.mixin(green);`), then properties of all mixins with exactly one mandatory parameter will be used:
+<pre><code>.mixin(@color) {
+&nbsp;&nbsp;color: @color;
+}
+.mixin(@color, @padding:2) {
+&nbsp;&nbsp;color: @color;
+&nbsp;&nbsp;padding: @padding;
+}
+.mixin(@color, @padding, @margin: 2) {
+&nbsp;&nbsp;color: @color;
+&nbsp;&nbsp;padding: @padding;
+&nbsp;&nbsp;margin: @margin @margin @margin @margin;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin(#008000);
+}
+</code></pre>
 
-If they and the same number of parameters. 
+compiles into:
+<pre><code>.some .selector div {
+  color: #008000;
+  color: #008000;
+  padding: 2;
+}
+</code></pre>
 
 ### Guards
 Less4j does not support guards (yet).
