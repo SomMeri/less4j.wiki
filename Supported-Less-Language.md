@@ -152,7 +152,7 @@ Note: less.js implementation of this feature has a bug does not work with nested
 Less4j does not support guards (yet).
 
 ### Scoping and Validity
-Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. They can be used before being declared. 
+Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
 
 Mixin can be used before being declared:
 <pre><code>.some .selector div {
