@@ -169,7 +169,9 @@ compiles into:
 }
 </code></pre>
 
-When less looks for a mixin to be used, it looks into the smallest possible scope first. Less looks into higher scopes only if no mixin with the same name is found in the smaller one. At this stage, only names are considered. Parameters number and guard conditions are ignored. When less finds a scope with at least one same name mixin, it will eliminate all mixins with wrong number of parameters or unsatisfied guard conditions. The properties of remaining mixins are joined and replace the mixin call. 
+When less looks for a mixin to be used, it looks into the smallest possible scope first. Only names are considered, parameters number and guard conditions are ignored. It looks into higher level scopes only if no mixin with the same name is found. 
+
+Once less found a scope with at least one same name mixin, it will stop the scope search. The next step is to eliminate all mixins with wrong number of parameters or unsatisfied guard conditions. Only the properties of remaining mixins are joined and replace the mixin call. 
 
 Mixins defined inside smaller scopes overshadows mixins defined in higher scopes:
 <pre><code>.mixin() {
