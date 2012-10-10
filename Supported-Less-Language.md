@@ -48,6 +48,24 @@ compiles into:
 }
 </code></pre>
 
+It is legal to declare multiple mixins with the same name. Later definition does not redefine previous one, all of them are valid. Less will join all their properties into one big group:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+.mixin() {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+
 ### Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
 
@@ -73,6 +91,11 @@ compiles into:
 &nbsp;&nbsp;margin: 2 2 2 2;
 }
 </code></pre>
+
+### Naming Conflicts
+It is legal to declare multiple mixins with the same name. Less will use only those that match 
+
+If they and the same number of parameters. 
 
 ### Guards
 Less4j does not support guards (yet).
