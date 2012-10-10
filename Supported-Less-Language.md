@@ -146,7 +146,7 @@ compiled into:
 }
 </code></pre>
 
-Note: this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
+Note: less.js implementation of this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
 
 ### Guards
 Less4j does not support guards (yet).
