@@ -140,7 +140,46 @@ compiles into:
 }
 </code></pre>
 
-Mixins defined inside 
+When less looks for a mixin to be used, it looks into the smallest possible scope first. Less looks into higher scopes only if no mixin with the same name is found in the smaller one. At this stage, only names are considered. Parameters number and guard conditions are ignored. When less finds a scope with at least one same name mixin, it will eliminate all mixins with wrong number of parameters or unsatisfied guard conditions. The properties of remaining mixins are joined and replace the mixin call. 
+
+Mixins defined inside smaller scopes overshadow mixins defined in higher scopes:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin() {
+&nbsp;&nbsp;&nbsp;&nbsp;padding: 2;
+&nbsp;&nbsp;}
+  .mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>.some .selector div {
+&nbsp;&nbsp;padding: 2;
+}
+</code></pre>
+
+Mixins defined inside smaller scopes overshadow mixins defined in higher scopes:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin(@size) {
+&nbsp;&nbsp;&nbsp;&nbsp;padding: @size;
+&nbsp;&nbsp;}
+  .mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>.some .selector div {
+&nbsp;&nbsp;//empty, the only mixin withing the same scope does not match
+}
+</code></pre>
+
+
+
 
 ### Nesting
 TODO: Ruleset-mixin in Ruleset-mixin. (and test case!)
