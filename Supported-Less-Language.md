@@ -128,8 +128,7 @@ Mixins are valid only within scope where they have been defined. However, they a
 Less is a declarative language and 
 
 Mixin can be used before being declared:
-<pre><code>
-.some .selector div {
+<pre><code>.some .selector div {
 &nbsp;&nbsp;.mixin;
 }
 .mixin() {
@@ -138,8 +137,7 @@ Mixin can be used before being declared:
 </code></pre>
 
 compiles into:
-<pre><code>
-.some .selector div {
+<pre><code>.some .selector div {
 &nbsp;&nbsp;margin: 2 2 2 2;
 }
 </code></pre>
