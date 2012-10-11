@@ -1,7 +1,9 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
 ## Mixins
-Mixin is a named group of css properties (declaration). If you include mixin into a ruleset or another structure, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
+Mixins allows you to say: I want this class to be just like that class with a simple modification. Or: these four rulesets should share the same margin and padding.
+
+Formally, mixin is a named group of css properties (declaration). If you include mixin into a ruleset or another structure, all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
 Mixins supports both parameters and guard conditions. 
 
