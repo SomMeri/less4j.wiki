@@ -10,6 +10,7 @@
 
 ### Non-Coding
 * Compile a list of tools to be used together with less. This discussion seems like a good start: http://www.quora.com/Which-is-better-Less-Compass-or-Sass .
+* eclipse plugin for syntax highlighting - maybe it already exists, find one.
 
 ### Report (Maybe)
 * Less.js does not support aspect-ratio in css3 media. E.g., this throws syntax error: `@media (aspect-ratio: 59/80) {}`.
