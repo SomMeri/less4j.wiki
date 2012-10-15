@@ -267,7 +267,7 @@ result:
 Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare either numbers or identifiers. It is unable to compare string and colors. Remaining four operators work only with numbers.
 
 In addition, numbers comparison ignores suffixes and types. Only the number part is important:
-<pre><code>.mixin(@var) when (@var<10%) {
+<pre><code>.mixin(@var) when (@var&lt;10%) {
 &nbsp;&nbsp;declare: percents;
 }
 .mixin(@var) when (@var=4px) {
