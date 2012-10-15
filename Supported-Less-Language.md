@@ -18,7 +18,10 @@ Mixin declaration have four parts: a name, parameters, guard condition and a bod
 Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters and by the !important keyword. It must end with semicolon ';'.
  - `.mixinsName(parameters) !important;`
 
-### Mixin Without Parameters
+### Parameters
+TODO
+
+#### Mixin Without Parameters
 Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Both forms are correct:
  - `.mixin() {...}`,
  - `.mixin {...}`.
@@ -71,7 +74,7 @@ compiles into:
 }
 </code></pre>
 
-### Parameters
+#### Explicit Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
 
 Parameters are comma separated and look like ordinary variables:
@@ -122,6 +125,12 @@ compiles into:
   padding: 2;
 }
 </code></pre>
+
+#### Collector Parameter
+TODO
+
+#### @arguments Keyword
+TODO
 
 ### !important
 Mixin can be used together with the `!important` keyword. If you place `!important` after the mixin call, all properties included by it will be marked as important.
