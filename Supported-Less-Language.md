@@ -287,12 +287,30 @@ result:
 
 Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
-#### Boolean Expressions
-
-TODO
-
 #### The 'true' Keyword
+Less contains the keyword 'true'. True is case sensitive and is the only non-boolean value that evaluates as true:
+<pre><code>.mixin(@var) when (true) {
+&nbsp;&nbsp;declare: @var;
+}
+.mixin(@var) when (45) {
+&nbsp;&nbsp;declare: fail;
+}
+#tryNumber {
+&nbsp;&nbsp;.mixin(value);
+}
+</code></pre>
+
+result:
+<pre><code>#tryNumber {
+&nbsp;&nbsp;declare: value;
+}
+</code></pre>
+
+#### Boolean Expressions
+Guards allow limited expression grammar. A guard may contain multiple conditions joined by the
+
 TODO
+
 
 #### Boolean Functions
 TODO
