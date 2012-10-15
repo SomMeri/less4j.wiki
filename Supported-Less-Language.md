@@ -190,7 +190,25 @@ result:
 }
 </code></pre>
 
-TODO
+Note: the @arguments variable name is not reserved. You can create own parameter or variable with the same name. The default @arguments will not be available anymore, @arguments takes precedence:
+<pre><code>.mixin(...) {
+@arguments: 10;
+&nbsp;&nbsp;declaration: @arguments;
+}
+.mixin(@a, @b, @arguments...) {
+&nbsp;&nbsp;declaration: @arguments;
+}
+#collector {
+&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+}
+</code></pre>
+
+result:
+<pre><code>#collector {
+&nbsp;&nbsp;declaration: 10;
+&nbsp;&nbsp;declaration: 2 3 'end';
+}
+</code></pre>
 
 ### !important
 Mixin can be used together with the `!important` keyword. If you place `!important` after the mixin call, all properties included by it will be marked as important.
