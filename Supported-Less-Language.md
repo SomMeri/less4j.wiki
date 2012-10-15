@@ -362,7 +362,7 @@ Mixin declaration, first and third parameters have been replaced by patterns:
 }
 </code></pre>
 
-A required and supplied patterns must match exactly. This is major difference against how guards have been treated. In particular:
+With the exception of colors, a required and supplied patterns must match exactly. This is major difference against how guards have been treated. In particular:
  - quote type around the string must match,
  - number suffix and type must match.
 
@@ -411,6 +411,32 @@ Example, number suffix:
 result:
 <pre><code>#rightPattern {
 &nbsp;&nbsp;declaration: 2;
+}
+</code></pre>
+
+Colors are a bit different, pattern match colors by value and ignores the way it was supplied:
+<pre><code>.mixin(red) {
+&nbsp;&nbsp;declare: red;
+}
+.mixin(#ff0000) {
+&nbsp;&nbsp;declare: #ff0000;
+}
+#colorByName {
+&nbsp;&nbsp;.mixin(red);
+}
+#colorByCode {
+&nbsp;&nbsp;.mixin(#ff0000);
+}
+</code></pre>
+
+result:
+<pre><code>#colorByName {
+&nbsp;&nbsp;declare: red;
+&nbsp;&nbsp;declare: #ff0000;
+}
+#colorByCode {
+&nbsp;&nbsp;declare: red;
+&nbsp;&nbsp;declare: #ff0000;
 }
 </code></pre>
 
