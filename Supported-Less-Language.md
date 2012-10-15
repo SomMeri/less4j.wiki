@@ -332,13 +332,21 @@ result:
 <pre><code>.orImportance () when (true), (false) and (false) { 
 &nbsp;&nbsp;content: guard was evaluated first;
 }
-
 #orImportance { .orImportance; }
 </code></pre>
 
 result:
 <pre><code>#orImportance {
 &nbsp;&nbsp;content: guard was evaluated first;
+}
+</code></pre>
+
+Note on parentheses: additional parentheses are not allowed. Following two mixins are not syntactically correct:
+<pre><code>.mixin() when ((false) and (false)) { 
+&nbsp;&nbsp;declaration: not supported;
+}
+.mixin(@var) when ((@var&lt;10)) { 
+&nbsp;&nbsp;declaration: not supported;
 }
 </code></pre>
 
