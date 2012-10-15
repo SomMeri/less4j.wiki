@@ -354,11 +354,63 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 This feature was not implemented yet.
 
 ### Pattern Matching
-Pattern matching is guards predecessor. Its purpose is similar: turn on and off mixins depending on some condition. Any parameter in mixin declaration can be replaced by a pattern. A pattern must be a simple expression: an identifier, a string, a color or a number. 
+Pattern matching is guards predecessor. Its purpose is similar: turn on and off mixins depending on some condition. Any parameter in mixin declaration can be replaced by a pattern. A pattern must be a simple expression: an identifier, a string, a color or a number. Pattern empowered mixin is used the same way as regular mixin. Less then compares supplied values against declared patterns and use it only if they match.
 
 Mixin declaration, first and third parameters have been replaced by patterns:
 <pre><code>.mixin(pattern, @a, 4px) { 
 &nbsp;&nbsp;declaration: @a;
+}
+</code></pre>
+
+A required and supplied patterns must match exactly. This is major difference against how guards have been treated. In particular:
+ - quote type around the string must match,
+ - number suffix and type must match.
+
+Example, quote type:
+<pre><code>.mixin(...) { 
+&nbsp;&nbsp;//catch all mixin to avoid "No matching definition" compiler complains
+}
+.mixin(@a, 'value') { 
+&nbsp;&nbsp;declaration: single quote;
+}
+.mixin(@a, "value") { 
+&nbsp;&nbsp;declaration: double quote;
+}
+#singleQuote { 
+&nbsp;&nbsp;.mixin(2, 'value'); 
+}
+#doubleQuote { 
+&nbsp;&nbsp;.mixin(2, "value"); 
+}
+</code></pre>
+
+result:
+<pre><code>#singleQuote {
+&nbsp;&nbsp;declaration: single quote;
+}
+#doubleQuote {
+&nbsp;&nbsp;declaration: double quote;
+}
+</code></pre>
+
+Example, number suffix:
+<pre><code>.mixin(...) { 
+&nbsp;&nbsp;//catch all mixin to avoid "No matching definition" compiler complains
+}
+.mixin(@a, 4px) { 
+&nbsp;&nbsp;declaration: @a;
+}
+#rightPattern { 
+&nbsp;&nbsp;.mixin(2, 4px); 
+}
+#wrongPattern { 
+&nbsp;&nbsp;.mixin(2, 4%); 
+}
+</code></pre>
+
+result:
+<pre><code>#rightPattern {
+&nbsp;&nbsp;declaration: 2;
 }
 </code></pre>
 
