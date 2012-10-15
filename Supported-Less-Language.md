@@ -190,7 +190,7 @@ result:
 }
 </code></pre>
 
-Note: the @arguments variable name is not reserved. You can create own parameter or variable with the same name. The default @arguments will not be available anymore, @arguments takes precedence:
+Note: the @arguments variable name is not reserved. You can create custom parameter or variable with the same name. The default @arguments will not be available anymore, custom one takes precedence:
 <pre><code>.mixin(...) {
 @arguments: 10;
 &nbsp;&nbsp;declaration: @arguments;
