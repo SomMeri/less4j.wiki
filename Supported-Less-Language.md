@@ -244,6 +244,8 @@ compiled into:
 Note: less.js implementation of this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
 
 ### Guards
+A guard is a condition attached to a mixin. The mixin will be used only if the condition is satisfied. 
+
 Less4j does not support guards (yet).
 
 ### Scoping and Validity
