@@ -248,6 +248,21 @@ Note: less.js implementation of this feature has a bug does not work with nested
 ### Guards
 A guard is a condition attached to a mixin. The mixin with guard will be used only if the condition is satisfied. Each mixin can have multiple guards separated by comma ',' and each guard must be enclosed in parentheses `.mixin(...) when (guard1), (guard2), ..., (guardn)`. A mixin with multiple guards is used only if at least one guard condition is satisfied. Otherwise said, the comma does 'or'.
 
+Mixin with two guards:
+<pre><code>.mixin(@a, @b) when (@a<10),(@b<10) {
+&nbsp;&nbsp;declaration: @a @b;
+}
+#guarded {
+&nbsp;&nbsp;.mixin(100, 1);
+}
+</code></pre>
+
+result:
+<pre><code>#guarded {
+&nbsp;&nbsp;declaration: 100 1;
+}
+</code></pre>
+
 Less4j does not support guards (yet).
 
 ### Scoping and Validity
