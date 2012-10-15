@@ -169,6 +169,25 @@ result:
 </code></pre>
 
 #### @arguments Keyword
+All mixins arguments are collected in a list and available inside the `@arguments` variable. This is used mostly to
+
+<pre><code>.mixin(...) {
+&nbsp;&nbsp;declaration: @arguments;
+}
+.mixin(@a, ...) {
+&nbsp;&nbsp;declaration: @a @arguments;
+}
+#collector {
+&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+}
+</code></pre>
+
+result:
+<pre><code>#collector {
+&nbsp;&nbsp;declaration: 0 1 2 3 'end';
+&nbsp;&nbsp;declaration: 0 0 1 2 3 'end';
+}
+</code></pre>
 
 TODO
 
