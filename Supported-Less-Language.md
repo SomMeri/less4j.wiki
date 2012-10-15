@@ -5,7 +5,11 @@ Standard css does not have an easy way to say: I want this ruleset to be just li
 
 Mixins are a solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. 
 
-Less mixins are quite powerful. They supports both parameters and guard conditions. 
+Less mixins are quite powerful:
+ - they can be parametrized and parameters syntax is surprisingly flexible, 
+ - each mixin can have a guard - a condition that decides whether the mixin will be used or not,
+ - each mixin can be marked as !important,
+ - each mixin can have an entry pattern - this is and old version of guards and may be deprecated in the future.
 
 ### Syntax Overview
 Mixin declaration must start with a dot '.' and a mixins name. There are no special rules about mixins names. If it is a valid css class name, then it is also a valid mixins name. The name is followed by optional parameters and optional guard condition. Last mixin part is enclosed in curly braces '{}' and contains a list of declarations.
