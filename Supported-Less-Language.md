@@ -97,7 +97,7 @@ compiles into:
 }
 </code></pre>
 
-As before, it is legal to define multiple mixins with the same. Less will join properties of all that can apply. If you called the mixin with one parameter (`.mixin(green);`), then properties of all mixins with exactly one mandatory parameter will be used:
+As before, it is legal to define multiple mixins with the same. Less will join properties of all that can apply. If you used the mixin with one parameter e.g. `.mixin(green);`, then properties of all mixins with exactly one mandatory parameter will be used:
 <pre><code>.mixin(@color) {
 &nbsp;&nbsp;color: @color;
 }
