@@ -246,7 +246,7 @@ compiled into:
 Note: less.js implementation of this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
 
 ### Guards
-A guard is a condition attached to a mixin. The mixin with guard will be used only if the condition is satisfied. Each mixin can have multiple guards separated by comma ',' and each guard must be enclosed in parentheses `.mixin(...) when (guard1), (guard2), ..., (guardn)`. A mixin with multiple guards is used only if at least one guard condition is satisfied. Otherwise said, the comma does 'or'.
+A guard contains condition attached to a mixin. Each mixin can have multiple guards separated by comma ',' and condition inside the guard must be enclosed in parentheses `.mixin(...) when (condition1), (condition2), ..., (conditionn)`. A mixin with multiple guards is used only if at least one guard condition is satisfied. Otherwise said, the comma does 'or'.
 
 Mixin with two guards:
 <pre><code>.mixin(@a, @b) when (@a&lt;10),(@b&lt;10) {
@@ -288,9 +288,10 @@ result:
 Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
 #### Boolean Expressions
+
 TODO
 
-#### The 'truth' Keyword
+#### The 'true' Keyword
 TODO
 
 #### Boolean Functions
