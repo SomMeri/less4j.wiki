@@ -414,7 +414,11 @@ result:
 }
 </code></pre>
 
-TODO
+Note: pattern in mixin declaration must be written exactly. You can not use expressions to calculate patterns. The following mixin definition is incorrect:
+<pre><code>.mixin(1+2){
+&nbsp;&nbsp;//not a valid mixin
+}
+</code></pre>
 
 ### Scoping and Validity
 Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
