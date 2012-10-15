@@ -15,8 +15,8 @@ Less mixins are quite powerful:
 Mixin declaration have four parts: a name, parameters, guard condition and a body. The name must start with a dot '.', but there are no other rules about it. If it is a valid css class name, then it is also a valid mixins name. Both parameters and a guard condition are optional and explained in their own sections. The body is enclosed in curly braces '{}' and contains a list of declarations.
  - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
 
-Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters. It must end with semicolon ';'.
- - `.mixinsName(parameters);`
+Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters and by the !important keyword. It must end with semicolon ';'.
+ - `.mixinsName(parameters) !important;`
 
 ### Mixin Without Parameters
 Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Both forms are correct:
