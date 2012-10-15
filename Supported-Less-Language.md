@@ -263,8 +263,28 @@ result:
 }
 </code></pre>
 
-Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'.
+Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare either numbers or identifiers. It is unable to compare string and colors. Remaining four operators work only with numbers.
 
+In addition, numbers comparison ignores suffixes and types. Only the number part is important:
+<pre><code>.mixin(@var) when (@var<10%) {
+&nbsp;&nbsp;declare: percents;
+}
+.mixin(@var) when (@var=4px) {
+&nbsp;&nbsp;declare: pixels;
+}
+#tryNumber {
+&nbsp;&nbsp;.mixin(4);
+}
+</code></pre>
+
+result:
+<pre><code>#tryNumber {
+&nbsp;&nbsp;declare: percents;
+&nbsp;&nbsp;declare: pixels;
+}
+</code></pre>
+
+Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
 ### Scoping and Validity
 Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
