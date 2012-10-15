@@ -27,13 +27,11 @@ Simplest possible mixin has no parameters and no guard condition. Since there ar
  - `.mixin() {...}`,
  - `.mixin {...}`.
 
-Mixin declaration without it is considered to be both a ruleset and a mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as a regular mixin. The only two differences between them. 
-
-First difference is in treatment of the original declaration:
+Mixin declaration without it is considered to be both a ruleset and a mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as a regular mixin. The only two differences between them. First, the original declaration is treated differently:
  - with parentheses: declaration is removed and does not appear in the result css,
  - without parentheses: declaration is also a ruleset and is copied into the output.
 
-Second difference is in treatment of the nested rulesets:
+Second, pure mixins do not allow nested rulesets:
  - with parentheses: nested rulesets are not allowed,
  - without parentheses: nested rulesets are allowed.
 
@@ -83,6 +81,8 @@ compiles into:
 
 #### Explicit Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too.
+
+Note: mixins with parameters do not allow nested rulesets inside their bodies.
 
 Parameters are comma separated and look like ordinary variables:
  - without default values: `.name(@param1, @param2, ..., param)`,
