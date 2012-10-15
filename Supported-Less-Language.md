@@ -3,7 +3,7 @@ Less is an extension of css and any valid css file is also valid less file. This
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change their values, then you have to change them on all those copied places.
 
-Mixins are a solution to all these "code" repetition problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
+Mixins are a solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. Use them to include the same set of properties into multiple rulesets.
 
 Mixins supports both parameters and guard conditions. 
 
