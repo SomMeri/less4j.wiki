@@ -169,8 +169,9 @@ result:
 </code></pre>
 
 #### @arguments Keyword
-All mixins arguments are collected in a list and available inside the `@arguments` variable. This is used mostly to
+All mixins arguments are collected in a list and stored inside the `@arguments` variable. Every mixin with at least one parameter has the `@arguments` variable available.
 
+@arguments used together with unnamed collector parameter:
 <pre><code>.mixin(...) {
 &nbsp;&nbsp;declaration: @arguments;
 }
