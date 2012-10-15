@@ -353,6 +353,17 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 #### Boolean Functions
 This feature was not implemented yet.
 
+### Pattern Matching
+Pattern matching is guards predecessor. Its purpose is similar: turn on and off mixins depending on some condition. Any parameter in mixin declaration can be replaced by a pattern. A pattern must be a simple expression: an identifier, a string, a color or a number. 
+
+Mixin declaration, first and third parameters have been replaced by patterns:
+<pre><code>.mixin(pattern, @a, 4px) { 
+&nbsp;&nbsp;declaration: @a;
+}
+</code></pre>
+
+TODO
+
 ### Scoping and Validity
 Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
 
