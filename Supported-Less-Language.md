@@ -328,9 +328,19 @@ result:
 }
 </code></pre>
 
-<b>Important:</b> comma ',' between guards takes precedence over the 'and' inside the guard.
-TODO example
+<b>Important:</b> the 'and' inside the guard  takes precedence over the comma ',' between guards:
+<pre><code>.orImportance () when (true), (false) and (false) { 
+&nbsp;&nbsp;content: guard was evaluated first;
+}
 
+#orImportance { .orImportance; }
+</code></pre>
+
+result:
+<pre><code>#orImportance {
+&nbsp;&nbsp;content: guard was evaluated first;
+}
+</code></pre>
 
 #### Boolean Functions
 TODO
