@@ -351,7 +351,7 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 </code></pre>
 
 #### Boolean Functions
-TODO
+This feature was not implemented yet.
 
 ### Scoping and Validity
 Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
