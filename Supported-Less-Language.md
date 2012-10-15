@@ -263,7 +263,8 @@ result:
 }
 </code></pre>
 
-Less4j does not support guards (yet).
+Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'.
+
 
 ### Scoping and Validity
 Less is a declarative language and that has important consequences on where and how are mixins valid. Mixins are valid within the *whole* scope where they have been defined. *Whole* means anywhere - even before they have been being declared. 
