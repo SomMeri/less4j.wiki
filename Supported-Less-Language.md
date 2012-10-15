@@ -19,6 +19,7 @@ Place a dot '.' and mixins name wherever you want to include its properties. The
  - `.mixinsName(parameters) !important;`
 
 ### Parameters
+First section describes how to deal with parameters. Since parameters syntax offer too many possibilities, we split the section into multiple sub-sections:
 TODO
 
 #### Mixin Without Parameters
