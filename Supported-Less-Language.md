@@ -21,8 +21,11 @@ Place a dot '.' and mixins name wherever you want to include its properties. The
  - `.mixinsName(parameters) !important;`
 
 ### Parameters
-First section describes how to deal with parameters. Since parameters syntax offer too many possibilities, we split the section into multiple sub-sections:
-TODO
+This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
+ - mixin with no parameters,
+ - mixins with parameters,
+ - special collector parameter,
+ - default all arguments variable.
 
 #### Mixin Without Parameters
 Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Both forms are correct:
@@ -174,7 +177,7 @@ result:
 }
 </code></pre>
 
-#### @arguments Keyword
+#### Default @arguments Variable
 All mixins arguments are collected in a list and stored inside the `@arguments` variable. Every mixin with at least one parameter has the `@arguments` variable available.
 
 @arguments used together with unnamed collector parameter:
