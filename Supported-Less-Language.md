@@ -128,9 +128,48 @@ compiles into:
 </code></pre>
 
 #### Collector Parameter
-TODO
+Collector parameter collects all unmatched parameters and must be used as a last mixin parameter. It allow mixin to accept arbitrary big number of parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
+
+Named collector parameter:
+<pre><code>.mixin(@collected...) {
+&nbsp;&nbsp;declaration: @collected;
+}
+.mixin(@a, @collected...) {
+&nbsp;&nbsp;declaration: @collected;
+}
+#collector {
+&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+}
+</code></pre>
+
+result:
+<pre><code>#collector {
+&nbsp;&nbsp;declaration: 0 1 2 3 'end';
+&nbsp;&nbsp;declaration: 1 2 3 'end';
+}
+</code></pre>
+
+Unnamed collector parameter:
+<pre><code>.mixin(...) {
+&nbsp;&nbsp;declaration: value;
+}
+.mixin(@a, ...) {
+&nbsp;&nbsp;declaration: @a;
+}
+#collector {
+&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+}
+</code></pre>
+
+result:
+<pre><code>#collector {
+&nbsp;&nbsp;declaration: value;
+&nbsp;&nbsp;declaration: 0;
+}
+</code></pre>
 
 #### @arguments Keyword
+
 TODO
 
 ### !important
