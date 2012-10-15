@@ -307,9 +307,29 @@ result:
 </code></pre>
 
 #### Boolean Expressions
-Guards allow limited expression grammar. A guard may contain multiple conditions joined by the
+Guards allow limited expression grammar. Guard condition can be negated using the 'not' keyword and guard conditions can be joined by the 'and' keyword.
 
-TODO
+Less supports two boolean operators 'not' and 'and':
+<pre><code>.mixin(@var) when (@var&lt;10%) and (@var&lt;4px) {
+&nbsp;&nbsp;declare: passed and;
+}
+.mixin(@var) when not (@var&gt;10%) and not (@var&gt;4px) {
+&nbsp;&nbsp;declare: passed not;
+}
+#tryNumber {
+&nbsp;&nbsp;.mixin(5);
+}
+</code></pre>
+
+result:
+<pre><code>#tryNumber {
+&nbsp;&nbsp;declare: passed and;
+&nbsp;&nbsp;declare: passed not;
+}
+</code></pre>
+
+<b>Important:</b> comma ',' between guards takes precedence over the 'and' inside the guard.
+TODO example
 
 
 #### Boolean Functions
