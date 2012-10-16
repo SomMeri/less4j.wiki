@@ -6,6 +6,7 @@ Less is an extension of css and any valid css file is also valid less file. This
 Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. The evaluation of arithmetical expression and their interactions with standard css grammar are explained in [Operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) page.
 
 ## Nesting
+[TODO](https://github.com/SomMeri/less4j/issues/15)
 
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change their values, then you have to change them on all those copied places.
