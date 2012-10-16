@@ -1,7 +1,7 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
 ## Variables
-Variables are named values. They are useful whenever you need to include the same value into multiple properties or rulesets.
+[Variables](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Variables) are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheet to find all 'blue' just to have them all changed into 'light blue' is no longer needed.
 
 ## Operations
 Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. The evaluation of arithmetical expression and their interactions with standard css grammar are explained in [Operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) page.
