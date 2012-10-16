@@ -1,0 +1,72 @@
+# Operations
+Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Operations are evaluated in usual order:
+* parentheses are evaluated first, 
+* multiplication/division takes precedence over addition and subtraction,
+* non commutative operations are evaluated from left to right.
+
+Only operations on numbers are supported. Operations on strings, identifiers or anything else are not. Less.js supports also operations on colors.
+
+## Units
+Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
+
+Example:
+* Input: `property: 2 + 5px - 3cm`
+* Output: `property: 4px`
+
+Example:
+* Input: `property: (2 + 5px) - 3%`
+* Output: `property: 4px`
+
+## Empty Separator and Whitespaces
+Less language allows spaces inside mathematical expressions and those spaces are considered insignificant: this `10 - 5` is equivalent to `10-5`. 
+
+This is very reasonable feature, but it has an unfortunate conflict with CSS separators. CSS allows spaces as separators - this is called an empty separator. For example, following declaration uses an empty separator: `declaration: 10 23;`. CSS allows also negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
+
+The result is an ambiguity: a space can either represent a separator or can be just an unimportant part of the expression. Less4j solves this ambiguity in following way: a space before minus '-' represents an empty separator only if:
+* does not follow arithmetical operator `10+<not a separtor>-5`,
+* is followed by minus '-',
+* that minus is not followed by another space.
+
+Note: there is slight subtle difference between less4j and less.js handling of the space around unary minus. This difference will be dealt with in the future, see: TODO link the associated issue
+
+<pre><code>
+selector {
+&nbsp;&nbsp;declaration: 10 - -5;//not an unary operator - compiles into "declaration: 15"
+&nbsp;&nbsp;declaration: 10 - 5;//space after '-' - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10- 5;//space after '-' - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10-5;//no space anywhere - compiles into "declaration: 5"
+&nbsp;&nbsp;declaration: 10 -5;//element space operator element no - it is an empty separator and compiles into "declaration: 10 -5"
+}
+</code></pre>
+
+<b>Important</b>: the same rules apply for expressions in parentheses. This may lead to unintuitive results and compile errors. The example of unintuitive result is the `something: (12 (13 + 10 -23))` declaration. The space before '-' is interpreted as a separator and the expression compiles into a list of three numbers `something: 12 23 -23`.
+
+Compile errors happen when user tries to perform an operation over a parentheses with a list. For example, `((13 -23) + 12)` is parsed as "the list of two numbers (13 -23) plus 12". This causes compilation errors, because arithmetic operators can act only on numbers.
+
+The above expression can be fixed either by 
+* adding a space between '-' and 23 e.g., `((13 - 23) + 12)`,
+* removing space before '-' e.g., `((13-23) + 12)`.
+
+It is possible that less.js will change this behavior in the future. Related issue and discussion on the topic: https://github.com/cloudhead/less.js/issues/952 . However, even if it changes, the space as a separator vs meaningless space ambiguity will remain in top-level expressions (those without parentheses).
+
+## Ignored In
+As the `font` property can contain a ratio `font: 12pt/14pt sans-serif`, math expressions following the font property are not evaluated. Note: less4j implementation may remove some whitespaces from the font declarations. If it turns out to be a problem, we will fix it. 
+
+The same holds for aspect-ratio and device-aspect-ratio media features. As they can contain ratio, ratio expressions in them are ignored.
+
+List of all properties and media features with ignored expressions:
+* font,
+* aspect-ratio,
+* device-aspect-ratio,
+* min-aspect-ratio,
+* max-aspect-ratio,
+* min-device-aspect-ratio,
+* max-device-aspect-ratio.
+
+The following input remains unchanged by the translation:<pre><code>@media (max-aspect-ratio: 58/80) {
+&nbsp;&nbsp;property: 3em;
+}
+selector {
+&nbsp;&nbsp;font: 12px/16px Arial;
+}
+</code></pre>
