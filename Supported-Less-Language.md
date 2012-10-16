@@ -4,7 +4,9 @@ Less is an extension of css and any valid css file is also valid less file. This
 [Variables](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Variables) are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheet to change all 'blue' into new main theme color is no longer needed.
 
 ## Operations
-Less language supports four arithmetical operations plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. The evaluation of arithmetical expression and their interactions with standard css grammar are explained in [Operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) page.
+Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Padding can be defined as twice as big as another one or a box size can be defined to be half another box size.
+
+The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
 ## Nesting
 [TODO](https://github.com/SomMeri/less4j/issues/15)
