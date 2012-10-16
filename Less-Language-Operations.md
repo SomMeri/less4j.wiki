@@ -32,7 +32,7 @@ Example:
 * Input2: `color: #01fe01 - #040404;`
 * Output2: `color: #00fa00;`
 
-An operation between color and number results in color too. Similarly to the previous case, the number is applied to each dimension separately. Operation between colors and numbers have two limitations: it is impossible to subtract a color from the number and it is impossible to divide a number by a color.
+An operation between color and number results in color too. Similarly to the previous case, the number is applied to each dimension separately. Operations between colors and numbers have two limitations: it is impossible to subtract a color from the number and it is impossible to divide a number by a color.
 
 Example:
 * Input: `color: #112233 + 4;`
