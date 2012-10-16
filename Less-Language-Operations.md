@@ -18,6 +18,38 @@ Example:
 * Output: `property: 4px`
 
 ## Colors
+Colors are split into their red, green and blue dimensions and the operation is applied to each dimension separately. E.g., if the user added two colors, then the green dimension of the result is equal to sum of green dimensions of input colors. The same goes for red and blue dimensions.
+
+Example:
+* Input: `color: #112233 + #010203;`
+* Output: `color: #122436;`
+
+An operation on two colors always produces valid color. If some dimension of the result ends up being bigger than 'ff' or smaller than '00', the dimension is rounded to either 'ff' or '00'.
+
+Example:
+* Input1: `color: #fe01fe + #040404;;`
+* Output1: `color: #ff05ff;`
+* Input2: `color: #01fe01 - #040404;`
+* Output2: `color: #00fa00;`
+
+An operation between color and number results in color too. Similarly to the previous case, the number is applied to each dimension separately. Operation between colors and numbers have two limitations: it is impossible to subtract a color from the number and it is impossible to divide a number by a color.
+
+Example:
+* Input: `color: #112233 + 4;`
+* Output: `color: #152637;`
+
+Incorrect Less:
+* Input: `color: 4 - #112233;`
+* Output: `color: 4 / #112233;`
+
+
+
+Example:
+* Input: `color: #112233 + 4;`
+* Output: `color: #152637;`
+
+
+Operations on colors split the color into 
 TODO
 
 ## Empty Separator and Whitespaces
