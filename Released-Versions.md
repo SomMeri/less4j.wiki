@@ -1,3 +1,9 @@
+## less4j-0.0.2
+New additions:
+* mixins,
+* lazy loading for variables,
+* last win strategy for variables.
+
 ## less4j-0.0.1
 First maven release contains:
 * operations (expressions),
