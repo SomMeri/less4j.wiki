@@ -1,5 +1,11 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
+Each chapter on this page explains one ported less features:
+ - mixins,
+ - operations,
+ - rules nesting (not written yet),
+ - variables.
+
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change their values, then you have to change them on all those copied places.
 
