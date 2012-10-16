@@ -42,15 +42,13 @@ Incorrect Less:
 * Input: `color: 4 - #112233;`
 * Output: `color: 4 / #112233;`
 
-
+The result of division by 0 is always 'ff':
 
 Example:
-* Input: `color: #112233 + 4;`
-* Output: `color: #152637;`
-
-
-Operations on colors split the color into 
-TODO
+* Input1: `color: #112233 / #000100;`
+* Output1: `color: #ff22ff;`
+* Input2: `color: #112233 / 0;`
+* Output2: `color: #ffffff;`
 
 ## Empty Separator and Whitespaces
 Less language allows spaces inside mathematical expressions and those spaces are considered insignificant: this `10 - 5` is equivalent to `10-5`. 
