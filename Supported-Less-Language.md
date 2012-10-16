@@ -9,7 +9,7 @@ Less language supports four [arithmetical operations](https://github.com/SomMeri
 The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language:-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
 ## Nesting
-[TODO](https://github.com/SomMeri/less4j/issues/15)
+Nesting explanation is still open: [TODO](https://github.com/SomMeri/less4j/issues/15).
 
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change their values, then you have to change them on all those copied places.
