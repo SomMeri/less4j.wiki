@@ -1,4 +1,4 @@
-Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
+Variables are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
 
 They can be defined as a top-level style sheet elements or inside rulesets.
 
