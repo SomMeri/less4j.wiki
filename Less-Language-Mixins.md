@@ -502,6 +502,11 @@ compiles into:
 }
 </code></pre>
 
+## Variables and Mixins Accessible Inside the Mixin
+Variables and mixins accessible inside the mixins are computed in a bit non-standard way. 
+
+TODO
+
 ## Nesting
 Generally speaking, it is not allowed to nest ruleset into a mixin. Less does not support it. However, this rule has one notable exception: mixin without parameters defined without empty parentheses. You can nest another rule into such mixin.
 
