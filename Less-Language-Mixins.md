@@ -134,7 +134,7 @@ compiles into:
 </code></pre>
 
 ### Collector Parameter
-Collector parameter collects all unmatched parameters and must be used as a last mixin parameter. It allow mixin to accept arbitrary big number of parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
+Collector parameter collects all unmatched parameters. It must be used as a last mixin parameter. A mixin with a collector parameter accepts arbitrary big number of parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
 
 Named collector parameter:
 <pre><code>.mixin(@collected...) {
