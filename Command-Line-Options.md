@@ -4,7 +4,7 @@ Less4j can run from the command line. Command line version can run in two modes:
 Less4j expects one or two arguments. First one contains input less filename and the second one contains the output css filename. If the output file argument is not present, less4j will print the result into standard output.
 
 #### Multiple files mode
-Must be turned on by '-m' or '--multiMode' parameter. Less4j assumes that all input files are less files. All are going to be compiled into css files. Each input file will generate an output file with the same name and suffix '.css'.
+Must be turned on by '-m' or '--multiMode' parameter. Less4j assumes that all input files are less files. All are going to be compiled into css files. Each input file will generate an output file with the same name and suffix '.css'. 
 
 Usage: less4j [options] [list of files]
 ### Options
