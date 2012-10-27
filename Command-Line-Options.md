@@ -14,7 +14,7 @@ Usage: less4j [options] [list of files]
                       Default: false
  - -o, --outputDir:   Specify the output directory. If not present, Less4j will
                       place output files into current directory. This option is
-                      available only in single input file mode.
+                      available only in single multiple files mode.
 
 ### Examples
  - Compile 'test.less' file and print the result into standard output: `less4j test.less`
