@@ -1,4 +1,8 @@
-Less4j can run as a standalone program from the command line. Command line version can run in two modes: single input file mode or in multiple input files mode. Less4j uses single file mode by default. 
+Less4j can run as a standalone program from the command line. Command line version can run in two modes: 
+ - single input file mode,
+ - multiple input files mode. 
+
+Less4j uses single file mode by default. 
 
 #### Single file mode
 Less4j expects one or two arguments. First one contains input less filename and the second one contains the output css filename. If the output file argument is not present, less4j will print the result into standard output.
