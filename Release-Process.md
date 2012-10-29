@@ -16,4 +16,4 @@ Finish release in maven central:
 
 ## 3. Tag Wiki
 
-## 4. Release Command Line Version
+## 4. Command Line Version
