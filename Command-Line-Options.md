@@ -1,4 +1,4 @@
-Less4j can run as a standalone program from the command line. Command line version can run in two modes: 
+Less4j can run as a standalone program. Latest complete jar with all dependencies is stored in [distribution](https://github.com/SomMeri/less4j/tree/master/distribution) directory. Command line version can run in two modes: 
  - single input file mode,
  - multiple input files mode. 
 
