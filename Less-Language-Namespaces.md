@@ -1,4 +1,4 @@
-Rulesets can act also as namespaces. Namespaces encapsulates mixins and variable under common name. Use them to avoid naming conflicts.
+Rulesets can act also as namespaces. Namespace encapsulates a group of mixins under common name. They are used to avoid naming conflicts in bigger projects.
 
 * What it is
 * Can be used before being declared
