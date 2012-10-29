@@ -23,10 +23,10 @@ Usage: less4j [options] [list of files]
                       available only in multiple files mode.
 
 ### Examples
- - Compile 'test.less' file and print the result into standard output: `less4j test.less`
- - Compile 'test.less' file and print the result into 'test.css' file: `less4j test.less test.css`
- - Compile 't1.less', 't2.less' and 't3.less' files into 't1.css', 't2.css' and 't3.css': `less4j -m t1.less t2.less t3.less`
+ - Compile 'test.less' file and print the result into standard output: `java -jar less4j.jar test.less`
+ - Compile 'test.less' file and print the result into 'test.css' file: `java -jar less4j.jar test.less test.css`
+ - Compile 't1.less', 't2.less' and 't3.less' files into 't1.css', 't2.css' and 't3.css': `java -jar less4j.jar -m t1.less t2.less t3.less`
  - Compile 't1.less', 't2.less', 't3.less' files into 't1.css', 't2.css', 't3.css'. Place the result 
-  into '..\css\' directory: `less4j -m -o ..\css\ t1.less t2.less t3.less`
+  into '..\css\' directory: `java -jar less4j.jar -m -o ..\css\ t1.less t2.less t3.less`
 
 
