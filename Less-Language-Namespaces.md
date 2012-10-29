@@ -122,7 +122,7 @@ Compiles into:
       priority1: "inside mixin";
       priority2: "argument";
       priority3: "declaration scope";
-      priority4: "caller scope - deeper";
+      priority4: "caller scope";
       priority5: "caller scope - deeper";
     }
 
