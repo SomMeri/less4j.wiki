@@ -78,7 +78,7 @@ Namespace scoping chapter address two different issues:
  - Which variables and mixins are available inside the namespace.
  - If multiple scopes contains namespaces with conflicting names, which one is going to be used.
 
-Each issue is addressed in separate table.
+Each issue is addressed in separate section.
 
 ### Scope Available Inside the Namespace
 TODO
