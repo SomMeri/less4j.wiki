@@ -83,30 +83,30 @@ Each issue is addressed in separate section.
 ### Scope Available Inside the Namespace
 Any mixin declared inside the namespace can use mixins and variables declared in both its *declaration* and *caller* scope. The *declaration* scope takes precedence over the *caller* scope.
 
-Example:
+Create a bunch of overriding variables within each scope and see which one wins:
 
     #outer {
-      @priority1: "declaration scope";
-      @priority2: "declaration scope";
-      @priority3: "declaration scope";
       #ns {
         .square(@priority1, @priority2) {
-          @priority1: "inside mixin";
           priority1: @priority1;
           priority2: @priority2;
           priority3: @priority3;
           priority4: @priority4;
           priority5: @priority5;
+          @priority1: "inside mixin";
         } 
       }
+      @priority1: "declaration scope";
+      @priority2: "declaration scope";
+      @priority3: "declaration scope";
     }
 
     .box {
+      #outer > #ns > .square("argument", "argument");
       @priority1: "caller scope";
       @priority2: "caller scope";
       @priority3: "caller scope";
       @priority4: "caller scope";
-      #outer > #ns > .square("argument", "argument");
     }     
 
     @priority1: "caller scope - deeper";
