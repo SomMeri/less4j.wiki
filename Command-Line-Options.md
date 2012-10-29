@@ -12,6 +12,8 @@ Must be turned on by '-m' or '--multiMode' parameter. Less4j assumes that all in
 
 Usage: less4j [options] [list of files]
 ### Options
+ - -v, --version      Print version.
+                      Default: false
  - -h, --help:        Print help screen.
                       Default: false
  - -m, --multiMode:   Turn on multi less files mode.
