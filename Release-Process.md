@@ -15,5 +15,8 @@ Finish release in maven central:
 * Release the artifact.
 
 ## 3. Tag Wiki
+* Download wiki `git clone https://github.com/SomMeri/less4j.wiki.git`.
+* Tag wiki `git tag less4j-<version>`.
+* Push all tags `git push --tags`.
 
 ## 4. Command Line Version
