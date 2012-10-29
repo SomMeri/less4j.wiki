@@ -17,7 +17,7 @@ What is not supported:
 * Last-win-even-after-use less.js strategy - theoretically, this should not matter because less variables are officially ‘constants’ in that they can only be defined once. Practically, it probably does matter.
 
 ## Last Declaration Win - Even After Use
-Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage.
+Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage. Otherwise said, variables are officially constants and their value should be defined only once. 
 
 Example Input:
 <pre><code>
@@ -43,9 +43,7 @@ Less.js output:
 }
 </code></pre>
 
-Behavior of Less.js variables is under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . It is possible that the behavior of less.js will change in the future. Once less.js closes these two issues, less4j will adjust its own implementation to match whatever they decide.
-
-Note: variables are officially constants and their value should be defined only once. 
+Note: Behavior of Less.js variables was under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . The community concluded that variables should be constants and this behavior will not change in the future. 
 
 ## Lazy Loading
 Less language requires variables to be declared, but it does not require them to  be declared before being used. The variable has to be declared in the current scope. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
