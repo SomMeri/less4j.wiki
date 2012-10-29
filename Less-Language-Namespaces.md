@@ -81,7 +81,54 @@ Namespace scoping chapter address two different issues:
 Each issue is addressed in separate section.
 
 ### Scope Available Inside the Namespace
-TODO
+Any mixin declared inside the namespace can use mixins and variables declared in both its *declaration* and *caller* scope. The *declaration* scope takes precedence over the *caller* scope.
+
+Example:
+
+    #outer {
+      @priority1: "declaration scope";
+      @priority2: "declaration scope";
+      @priority3: "declaration scope";
+      #ns {
+        .square(@priority1, @priority2) {
+          @priority1: "inside mixin";
+          priority1: @priority1;
+          priority2: @priority2;
+          priority3: @priority3;
+          priority4: @priority4;
+          priority5: @priority5;
+        } 
+      }
+    }
+
+    .box {
+      @priority1: "caller scope";
+      @priority2: "caller scope";
+      @priority3: "caller scope";
+      @priority4: "caller scope";
+      #outer > #ns > .square("argument", "argument");
+    }     
+
+    @priority1: "caller scope - deeper";
+    @priority2: "caller scope - deeper";
+    @priority3: "caller scope - deeper";
+    @priority4: "caller scope - deeper";
+    @priority5: "caller scope - deeper";
+
+Compiles into:
+
+    .box {
+      priority1: "inside mixin";
+      priority2: "argument";
+      priority3: "declaration scope";
+      priority4: "caller scope - deeper";
+      priority5: "caller scope - deeper";
+    }
+
+
+
+
+Note: Less.js has one known bug in handling of lazy-loaded namespaces https://github.com/cloudhead/less.js/issues/996 .
 
 ### Namespace References Resolution
 TODO
