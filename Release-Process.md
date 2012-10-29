@@ -20,3 +20,7 @@ Finish release in maven central:
 * Push all tags `git push --tags`.
 
 ## 4. Command Line Version
+* Clone repository somewhere: `git clone https://github.com/SomMeri/less4j.git`.
+* Enter repository.
+* Checkout last tag: `git checkout less4j-<version>`.
+* Run `mvn package`.
