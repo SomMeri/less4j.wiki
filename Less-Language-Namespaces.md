@@ -79,8 +79,3 @@ Next less snipped it compiled into the same result as all previous:
 * Scoping preference - first mixin, then arguments, then the rest of definition scope, then caller scope
 * Link known bug, it is not likely to be fixed soon. 
 
-## Referencing
-
-* avoid namespace print
-
-TODO
