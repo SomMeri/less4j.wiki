@@ -93,6 +93,7 @@ Create a bunch of overriding variables within each scope and see which one wins:
           priority3: @priority3;
           priority4: @priority4;
           priority5: @priority5;
+          priority6: @priority6;
           @priority1: "inside mixin";
         } 
       }
@@ -102,19 +103,26 @@ Create a bunch of overriding variables within each scope and see which one wins:
     }
 
     .box {
-      //call the mixin
-      #outer > #ns > .square("argument", "argument");
-      @priority1: "caller scope";
-      @priority2: "caller scope";
-      @priority3: "caller scope";
-      @priority4: "caller scope";
-    }     
+      .box {
+        //call the mixin
+        #outer > #ns > .square("argument", "argument");
+        @priority1: "caller scope";
+        @priority2: "caller scope";
+        @priority3: "caller scope";
+        @priority4: "caller scope";
+        @priority5: "caller scope";
+      }     
+      @priority1: "caller scope - deeper";
+      @priority2: "caller scope - deeper";
+      @priority3: "caller scope - deeper";
+      @priority4: "caller scope - deeper";
+      @priority6: "caller scope - deeper";
+    }
 
-    @priority1: "caller scope - deeper";
-    @priority2: "caller scope - deeper";
-    @priority3: "caller scope - deeper";
-    @priority4: "caller scope - deeper";
-    @priority5: "caller scope - deeper";
+    @priority1: "declaration scope - deeper";
+    @priority2: "declaration scope - deeper";
+    @priority3: "declaration scope - deeper";
+    @priority4: "declaration scope - deeper";
 
 Compiles into:
 
@@ -122,12 +130,10 @@ Compiles into:
       priority1: "inside mixin";
       priority2: "argument";
       priority3: "declaration scope";
-      priority4: "caller scope";
-      priority5: "caller scope - deeper";
+      priority4: "declaration scope - deeper";
+      priority5: "caller scope";
+      priority6: "caller scope - deeper";
     }
-
-
-
 
 Note: Less.js has one known bug in handling of lazy-loaded namespaces https://github.com/cloudhead/less.js/issues/996 .
 
