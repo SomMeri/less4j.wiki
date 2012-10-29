@@ -26,4 +26,4 @@ Finish release in maven central:
 * Run `mvn package`.
 * Take the `target/less4j-&lt;version&gt;-shaded.jar` file and copy it into the `distribution` directory of the actual repo.
 * Rename that file.
-* Commit it.
+* Commit and push it.
