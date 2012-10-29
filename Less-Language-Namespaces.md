@@ -74,7 +74,17 @@ Next less snipped it compiled into the same result as all previous:
     }
 
 ## Scoping
+Namespace scoping chapter address two different issues:
+ - Which variables and mixins are available inside the namespace.
+ - If multiple scopes contains namespaces with conflicting names, which one is going to be used.
 
+Each issue is addressed in separate table.
+
+### Scope Available Inside the Namespace
+TODO
+
+### Namespace References Resolution
+TODO
 
 * Scoping preference - first mixin, then arguments, then the rest of definition scope, then caller scope
 * Link known bug, it is not likely to be fixed soon. 
