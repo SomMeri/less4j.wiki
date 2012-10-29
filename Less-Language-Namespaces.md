@@ -102,6 +102,7 @@ Create a bunch of overriding variables within each scope and see which one wins:
     }
 
     .box {
+      //call the mixin
       #outer > #ns > .square("argument", "argument");
       @priority1: "caller scope";
       @priority2: "caller scope";
