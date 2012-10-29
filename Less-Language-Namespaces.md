@@ -138,8 +138,28 @@ Compiles into:
 Note: Less.js has one known bug in handling of lazy-loaded namespaces https://github.com/cloudhead/less.js/issues/996 .
 
 ### Namespace References Resolution
-TODO
+Namespaces references are relative to current scope. Less looks for matching namespace within current scope first. If a mixin is found, the search is stopped. The search continues into parent scope only if the last searched scope contains no matching element.
 
-* Scoping preference - first mixin, then arguments, then the rest of definition scope, then caller scope
-* Link known bug, it is not likely to be fixed soon. 
+Example:
 
+    #ns {
+      .mixin() {
+        declaration: "global namespace";
+      }
+    }
+
+    .box {
+      #ns {
+        .mixin() {
+          declaration: "local namespace";
+        }
+      }
+      //use the namespace
+      #ns > .mixin();
+    }     
+
+Result:
+
+    .box {
+      declaration: "local namespace";
+    }
