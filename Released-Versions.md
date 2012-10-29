@@ -1,12 +1,13 @@
-## less4j-0.0.2
+## less4j-0.0.3
 New additions:
 * less4j can run as standalone program from command line,
 * namespaces,
 * thread safety of the default compiler,
 * operations on colors.
 
-Note 1: closures and named arguments for mixins are not implemented in this version.
-Note 2: the range of allowed namespace names is more limited then the one in less.js.
+Notes:
+* 1: closures and named arguments for mixins are not implemented in this version.
+* 2: the range of allowed namespace names is more limited then the one in less.js.
 
 ## less4j-0.0.2
 New additions:
