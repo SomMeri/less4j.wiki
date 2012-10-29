@@ -4,9 +4,15 @@
 * Update maven dependency version number in readme.md.
 
 ## 2. Maven Central Release
+Create, tag and upload jar:
 * `mvn clean release:prepare -Dusername=<Github Username> -Dpassword=<Github Password>`
 * `mvn release:perform -Dgpg.passphrase=<pgp passphrase>`
-* Log into Sonatype maven central: 
+
+Finish release in maven central: 
+* Log into Sonatype Nexus: https://oss.sonatype.org/index.html.
+* Click "Staging Repositories".
+* Close the artifact.
+* Release the artifact.
 
 ## 3. Tag Wiki
 
