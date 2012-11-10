@@ -7,9 +7,7 @@ Less is an extension of css and any valid css file is also valid less file. This
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
 ## Nesting
-Nesting explanation is still open: 
- - [open issue](https://github.com/SomMeri/less4j/issues/15),
- - [less.js documentation](http://lesscss.org/#-nested-rules).
+A ruleset can be [nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) into another ruleset. Outer ruleset is then compiled as usually, nested rulesets make no difference to it. However, selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
 
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change the shared part, then you have to change it on all those copied places.
