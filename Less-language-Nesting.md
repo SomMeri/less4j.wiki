@@ -134,8 +134,8 @@ h1 p:hover {
 }
 </code></pre>
 
-### Before and After Appenders:
-Multiple ways how to use the appender
+### Combinators and Whitespaces
+Both combinators and whitespaces before and after the appender are respected:
 <pre><code>h1, h2 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;&:direct, & + :child, & :descendant {
@@ -169,5 +169,17 @@ direct:first, direct:second {
 }
 </code></pre>
 
-## Combinator Conflict
-Note: in case of conflict, the inner selector combinator wins:
+### Combinator Conflict
+In case of conflict, the inner selector combinator wins:
+<pre><code>> h1 {
+&nbsp;&nbsp;name + & {
+&nbsp;&nbsp;&nbsp;&nbsp;declaration: 1 2;
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>name + h1 {
+&nbsp;&nbsp;declaration: 1 2;
+}
+</code></pre>
