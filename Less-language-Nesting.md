@@ -63,14 +63,35 @@ h1 + :nested, h2 + :nested, h1 > p, h2 > p {
 ## Appender
 Use appender `&` to override the default "outer selector comes first" behavior. Appender can be placed anywhere inside the nested selector and each nested selector can contain multiple appenders. The compilation replaces it with all outer selectors. Both combinators and whitespaces before and after the appender are respected. 
 
- - Before and after appenders:
+### Appender in the Middle
+<pre><code>:first, :second {
+&nbsp;&nbsp;padding: 2 2 2 2;
+&nbsp;&nbsp;h1&:hover, h2 & :visit {
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>:first,
+:second {
+&nbsp;&nbsp;padding: 2 2 2 2;
+}
+h1:first:hover,
+h1:second:hover,
+h2 :first :visit,
+h2 :second :visit {
+&nbsp;&nbsp;margin: 3 3 3 3;
+}
+</code></pre>
+
+### Before and After Appenders:
 <pre><code>h1, h2 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;&:direct, & + :child, & :descendant {
 &nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
 &nbsp;&nbsp;}
 }
-
 :first, :second {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;descendant &, child + &, direct& {
@@ -98,11 +119,10 @@ direct:first, direct:second {
 }
 </code></pre>
 
- - Appender in the middle:
-Output:
+### Multiple Appenders:
 <pre><code>:first, :second {
 &nbsp;&nbsp;padding: 2 2 2 2;
-&nbsp;&nbsp;h1&:hover, h2 & :visit {
+&nbsp;&nbsp;h1&:hover& {
 &nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
 &nbsp;&nbsp;}
 }
@@ -113,10 +133,10 @@ Output:
 :second {
 &nbsp;&nbsp;padding: 2 2 2 2;
 }
-h1:first:hover,
-h1:second:hover,
-h2 :first :visit,
-h2 :second :visit {
+h1:first:hover:first,
+h1:first:hover:second,
+h1:second:hover:first,
+h1:second:hover:second {
 &nbsp;&nbsp;margin: 3 3 3 3;
 }
 </code></pre>
