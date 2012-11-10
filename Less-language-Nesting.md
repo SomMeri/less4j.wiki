@@ -64,6 +64,7 @@ h1 + :nested, h2 + :nested, h1 > p, h2 > p {
 Use appender `&` to override the default "outer selector comes first" behavior. Appender can be placed anywhere inside the nested selector and each nested selector can contain multiple appenders. The compilation replaces it with all outer selectors. Both combinators and whitespaces before and after the appender are respected. 
 
 ### Appender in the Middle
+Appender is replaced by all outer selectors:
 <pre><code>:first, :second {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;h1&:hover, h2 & :visit {
@@ -85,7 +86,8 @@ h2 :second :visit {
 }
 </code></pre>
 
-### Multiple Appenders:
+### Multiple Appenders
+Multiple appenders generate all combinations of outer selectors:
 <pre><code>:first, :second {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;h1&:hover& {
@@ -107,7 +109,33 @@ h1:second:hover:second {
 }
 </code></pre>
 
+### Deep Nesting
+Nested rules can go arbitrary deep:
+<pre><code>h1 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+&nbsp;&nbsp;p {
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
+&nbsp;&nbsp;&nbsp;&nbsp;&:hover {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;width: 2;
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>h1 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+}
+h1 p {
+&nbsp;&nbsp;margin: 3 3 3 3;
+}
+h1 p:hover {
+&nbsp;&nbsp;width: 2;
+}
+</code></pre>
+
 ### Before and After Appenders:
+Multiple ways how to use the appender
 <pre><code>h1, h2 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;&:direct, & + :child, & :descendant {
