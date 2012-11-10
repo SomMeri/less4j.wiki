@@ -42,5 +42,22 @@ h1 :nested, h2 :nested, h1 p, h2 p {
 </code></pre>
 
 ## Joining Combiner
+Prefix nested selector by and css combiner to override default "descendant" behavior:
+<pre><code>h1, h2 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+&nbsp;&nbsp;+ :nested, >p {
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>h1, h2 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+}
+h1 + :nested, h2 + :nested, h1 > p, h2 > p {
+&nbsp;&nbsp;margin: 3 3 3 3;
+}
+</code></pre>
 
 ## Appender
