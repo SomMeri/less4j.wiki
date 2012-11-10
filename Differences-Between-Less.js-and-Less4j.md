@@ -262,3 +262,20 @@ Example:
 @media media screen, print {
 &nbsp;&nbsp;...
 }</code></pre>
+
+## Selector Ending With Combinator
+If the selector ends up with a combinator, less.js ignores the last combinator. Less4j throws an exception on it. 
+
+Example:
+ - Input: 
+<pre><code>h1 + {
+&nbsp;&nbsp;declaration: value;
+}</code></pre>
+
+ - less.js: 
+<pre><code>h1 {
+&nbsp;&nbsp;declaration: value;
+}</code></pre>
+
+ - Less4j: syntax error.
+
