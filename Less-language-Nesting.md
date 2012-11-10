@@ -85,6 +85,28 @@ h2 :second :visit {
 }
 </code></pre>
 
+### Multiple Appenders:
+<pre><code>:first, :second {
+&nbsp;&nbsp;padding: 2 2 2 2;
+&nbsp;&nbsp;h1&:hover& {
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>:first,
+:second {
+&nbsp;&nbsp;padding: 2 2 2 2;
+}
+h1:first:hover:first,
+h1:first:hover:second,
+h1:second:hover:first,
+h1:second:hover:second {
+&nbsp;&nbsp;margin: 3 3 3 3;
+}
+</code></pre>
+
 ### Before and After Appenders:
 <pre><code>h1, h2 {
 &nbsp;&nbsp;padding: 2 2 2 2;
@@ -115,28 +137,6 @@ h1 :descendant, h2 :descendant {
 descendant :first, descendant :second,
 child + :first, child + :second,
 direct:first, direct:second {
-&nbsp;&nbsp;margin: 3 3 3 3;
-}
-</code></pre>
-
-### Multiple Appenders:
-<pre><code>:first, :second {
-&nbsp;&nbsp;padding: 2 2 2 2;
-&nbsp;&nbsp;h1&:hover& {
-&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
-&nbsp;&nbsp;}
-}
-</code></pre>
-
-Output:
-<pre><code>:first,
-:second {
-&nbsp;&nbsp;padding: 2 2 2 2;
-}
-h1:first:hover:first,
-h1:first:hover:second,
-h1:second:hover:first,
-h1:second:hover:second {
 &nbsp;&nbsp;margin: 3 3 3 3;
 }
 </code></pre>
