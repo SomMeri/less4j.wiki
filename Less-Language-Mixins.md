@@ -133,8 +133,38 @@ compiles into:
 }
 </code></pre>
 
+### Named Parameters
+A mixin reference can supply parameters values by their names instead then just positions. Any parameter can be referenced by its name and they do not have to be in any special order:
+<pre><code>.mixin(@color: black, @padding: 2, @margin: 2) {
+&nbsp;&nbsp;...
+}
+.some .selector div {
+&nbsp;&nbsp;//use named parameters to call the mixin
+&nbsp;&nbsp;.mixin(@margin:4, @color: #33acfe);
+}
+</code></pre>
+
+It is possible to mix positional and named arguments within one mixin reference, however we advise against it. Less behavior in such case is not well defined and less.js and less4j act in different ways. Less.js has one issue open on the topic: https://github.com/cloudhead/less.js/issues/1036 .
+
+If reference contains both positional and named parameters, less4j assigns named parameters first. Unnamed parameters are then used to fill values for all remaining arguments starting at the left:
+
+Input:
+<pre><code>.mixin(@a:defA, @b:defB, @c:defC, @d:defD) {
+&nbsp;&nbsp;arguments: @a, @b, @c, @d;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin(1, @a:a, 2);
+}
+</code></pre>
+
+Output:
+<pre><code>.some .selector div {
+&nbsp;&nbsp;arguments: a, 1, 2, defD;
+}
+</code></pre>
+
 ### Collector Parameter
-Collector parameter collects all unmatched parameters. It must be used as a last mixin parameter. A mixin with a collector parameter accepts arbitrary big number of parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
+Collector parameter collects all unmatched unnamed parameters. It must be used as a last mixin parameter. A mixin with a collector parameter accepts arbitrary big number of parameters and ignores named parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
 
 Named collector parameter:
 <pre><code>.mixin(@collected...) {
