@@ -1,3 +1,12 @@
+## less4j-0.0.4
+New additions:
+* & appender for nested rules,
+* named arguments for mixins,
+* mixins can be used also as namespaces (e.g. closure).
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.3
 New additions:
 * less4j can run as standalone program from command line,
