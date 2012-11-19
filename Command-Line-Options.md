@@ -21,6 +21,12 @@ Usage: less4j [options] [list of files]
  - -o, --outputDir:   Specify the output directory. If not present, Less4j will
                       place output files into current directory. This option is
                       available only in multiple files mode.
+ - -pi, --printIncorrect:   Print result of syntactically incorrect input file.
+                      If not present, syntactically incorrect input files
+                      produce no result. If present, less4j prints whatever came
+                      out of the compilation as a compilation result - most
+                      likely an invalid CSS.
+                      Default: false
 
 ### Examples
  - Compile 'test.less' file and print the result into standard output: `java -jar less4j.jar test.less`
