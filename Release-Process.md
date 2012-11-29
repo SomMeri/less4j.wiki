@@ -23,7 +23,7 @@ Finish release in maven central:
 * Clone repository somewhere: `git clone https://github.com/SomMeri/less4j.git`.
 * Enter repository.
 * Checkout last tag: `git checkout less4j-<version>`.
-* Run `mvn package`.
+* Run `mvn package -P standalone`.
 * Take the `target/less4j-<version>-shaded.jar` file and create `less4j-<version>.jar` and `less4j.jar` files.
 * Go to https://github.com/SomMeri/less4j/downloads and upload those two files.
 
