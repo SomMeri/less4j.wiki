@@ -2,7 +2,7 @@
 New additions:
 * both css classes and hashes now can be used as mixins,
 * better error handling and reporting,
-* fix maven jar packaging - dependencies are not going to be included in the jar anymore.
+* fix maven jar packaging - it should not contain dependencies.
 
 Notes:
 * 1: the range of allowed mixins names is more limited then the one in less.js.
