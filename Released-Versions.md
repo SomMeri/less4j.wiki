@@ -1,3 +1,12 @@
+## less4j-0.0.5
+New additions:
+* both css classes and hashes now can be used as mixins,
+* better error handling and reporting,
+* fix maven jar packaging - dependencies are not going to be included in the jar anymore.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.4
 New additions:
 * & appender for nested rules,
