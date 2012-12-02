@@ -19,6 +19,7 @@ Place a dot '.' and mixins name wherever you want to include its properties. The
  - `.mixinsName(parameters) !important;`
  - `#mixinsName(parameters) !important;`
 
+Note: the discussions about what kind of mixins names should and should not be allowed are still going on. See: https://github.com/cloudhead/less.js/issues/1048
 ## Parameters
 This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
  - mixin with no parameters,
