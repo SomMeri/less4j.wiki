@@ -39,6 +39,7 @@ Sample input:
   padding: 2 2 2 2;
 }
 
+// multiple selectors
 (~".escaped"), .normal, (~".another-escaped") {
   padding: 2 2 2 2;
 }
