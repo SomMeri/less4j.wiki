@@ -75,7 +75,8 @@ Compiled css:
 
 Note: less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
 
-If referenced variable contains a string, that string is interpolated just before being used:
+### Nested Interpolation
+If referenced variable contains another string, that string is interpolated just before being used:
 <pre><code>@chained: "outer";
 @different: "@{chained}";
 @variable: "@{different}";
@@ -91,6 +92,41 @@ Compiled css:
 }
 </code></pre>
 
+Only referenced variable value is interpolated, not the whole string:
+Sample input:
+<pre><code>#faultyChain {
+  @bbb: "ccc";
+  @aaa: "bbb";
+  text: "@{@{aaa}}";
+}
 
-TODO non working chaining
-TODO named colors are printed as hashes
+#anotherTrick {
+  @bbb: "ccc";
+  @aaa: "@{";
+  text: "@{aaa}bbb}";
+}
+</code></pre>
+
+Compiled result:
+<pre><code>#faultyChain {
+  text: "@{bbb}";
+}
+#anotherTrick {
+  text: "@{bbb}";
+}
+</code></pre>
+
+### Named Colors
+Named colors are converted into their hex codes before being printed:
+Sample input:
+<pre><code>#nonString {
+  @namedColor: green; 
+  named: "@{namedColor}";
+}
+</code></pre>
+
+Compiled result:
+<pre><code>#nonString {
+  named: "#008000";
+}
+</code></pre>
