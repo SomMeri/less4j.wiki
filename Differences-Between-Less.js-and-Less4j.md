@@ -294,15 +294,13 @@ Incorrect in less.js and compilable in less4j:
 }</code></pre>
 
 Less4j result:
-<pre><code>
-#stringInterpolation {
+<pre><code>#stringInterpolation {
   text: "@{doesNotExists}";
 }
 </code></pre>
 
 Workaround for less.js:
-<pre><code>
-@variable: 32;
+<pre><code>@variable: 32;
 #stringInterpolation {
   @workaround: "doesNotExists";
   text: "@{workaround}";
