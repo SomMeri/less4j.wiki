@@ -3,7 +3,22 @@ Some browsers accept additional proprietary non-standard non-css syntax on top o
 First sub-chapter describes escaping inside property values and second sub-chapter is about selectors escaping. The last one lists all kinds of things that are tempting, but NOT supported.
 
 ## Property Values
-TODO
+Use either `~"whatever"` or `~'whatever'` syntax to escape property values. Anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
+
+Sample input:
+<pre><code>@variable: "dynamic";
+h1 {
+  margin: 1 ~"2 2" 3;
+  padding: ~'ms:special.syntax()';
+  text: ~'@{variable}';
+}</code></pre>
+
+compiles into:
+<pre><code>h1 {
+  margin: 1 2 2 3;
+  padding: ms:special.syntax();
+  text: dynamic;
+}</code></pre>
 
 Note: you can use escaping to put value inside a variable. `@escapedVariable: ~"whatever";` is allowed, but has no apparent advantage.
 
