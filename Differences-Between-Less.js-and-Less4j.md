@@ -290,12 +290,21 @@ Less4j and less.js behave differently if parentheses contains valid variable nam
 Incorrect in less.js and compilable in less4j:
 <pre><code>@variable: 32;
 #stringInterpolation {
-  text: "@{variable} @{doesNotExists}";
+  text: "@{doesNotExists}";
 }</code></pre>
 
 Less4j result:
 <pre><code>
 #stringInterpolation {
-  text: "32 @{doesNotExists}";
+  text: "@{doesNotExists}";
+}
+</code></pre>
+
+Workaround for less.js:
+<pre><code>
+@variable: 32;
+#stringInterpolation {
+  @workaround: "doesNotExists";
+  text: "@{workaround}";
 }
 </code></pre>
