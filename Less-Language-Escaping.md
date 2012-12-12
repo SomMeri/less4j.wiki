@@ -9,4 +9,39 @@ TODO
 TODO
 
 ## What Is Not Supported
-TODO
+This part lists all kinds of things that NOT supported. Non of following snippets work.
+
+Escaping does NOT allow operations:
+<pre><code>.operation {
+  margin: ~"2" + 2; // syntax error
+}
+</code></pre>
+
+Only property value can be escaped, nothing else:
+<pre><code>#propertyName {
+  ~"margin: 2 2 2 2"; // syntax error
+  ~"margin": 2; // syntax error
+}
+</code></pre>
+
+Whole selector must be escaped:
+<pre><code>(~"h1") h2 { // syntax error
+  margin: 2;
+}
+</code></pre>
+
+You can NOT escape mixins names:
+<pre><code>(~".mixin")() { // syntax error
+  margin: 2;
+}
+</code></pre>
+
+Escaped rulesets can NOT be used as mixins:
+<pre><code>(~".mixin") {
+  margin: 2;
+}
+#nope {
+  .mixin(); // syntax error
+}
+</code></pre>
+
