@@ -57,4 +57,40 @@ This is OK:
 }
 </code></pre>
 
+## Variables Value in String - Interpolation
+Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
 
+Sample input:
+<pre><code>@variable: 32;
+#stringInterpolation {
+  text: "@{variable} @{not a variable name}";
+}
+</code></pre>
+
+Compiled css:
+<pre><code>#stringInterpolation {
+  text: "32 @{not a variable name}";
+}
+</code></pre>
+
+Note: less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
+
+If referenced variable contains a string, that string is interpolated just before being used:
+<pre><code>@chained: "outer";
+@different: "@{chained}";
+@variable: "@{different}";
+#workingChain {
+  @chained: "inner";
+  text: "@{variable}";
+}
+</code></pre>
+
+Compiled css:
+<pre><code>#workingChain {
+  text: "inner";
+}
+</code></pre>
+
+
+TODO non working chaining
+TODO named colors are printed as hashes
