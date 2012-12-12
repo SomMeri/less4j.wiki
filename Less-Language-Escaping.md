@@ -2,7 +2,7 @@ Some browsers accept additional proprietary non-standard non-css syntax on top o
 
 As an additional bonus, you can use it if you need to dynamically build selectors. Dynamic selector building is somewhat limited, but powerful enough to be useful occasionally.
 
-First sub-chapter describes escaping inside property values and second sub-chapter is about selectors escaping. The last one lists all kinds of things that are NOT supported.
+First sub-chapter describes escaping inside property values and second sub-chapter is about selectors escaping. The last one lists all kinds of things that are tempting, but NOT supported.
 
 ## Property Values
 TODO
