@@ -18,7 +18,7 @@ Mixins are a solution to all these "code repetition" problems. Mixin is a named 
 [Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulates a group of mixins under common name. They are used to avoid naming conflicts and to encapsulate and isolate a group of mixins from outside world.
 
 ## Escaping
-Some browsers accept additional  proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. Escaping allows you to use any arbitrary string inside a property value or to as a selector. You can use it to add browser specific features into less.
+Some browsers accept additional  proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. [Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary string inside a property value or to as a selector. You can use it to add browser specific features into less.
 
 As an additional bonus, you can use it if you need to dynamically build selectors. Dynamic selector building is somewhat limited, but powerful enough to be useful occasionally.
 
