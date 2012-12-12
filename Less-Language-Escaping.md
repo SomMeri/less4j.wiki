@@ -5,6 +5,8 @@ First sub-chapter describes escaping inside property values and second sub-chapt
 ## Property Values
 TODO
 
+Note: you can use escaping to put a value inside a variable. `@escapedVariable: ~"whatever";` is allowed, but has no apparent advantage.
+
 ## Selectors
 TODO
 
