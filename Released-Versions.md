@@ -1,3 +1,11 @@
+## less4j-0.0.6
+New additions:
+* less escaping for values and selectors,
+* string interpolation.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.5
 New additions:
 * both css classes and hashes now can be used as mixins,
