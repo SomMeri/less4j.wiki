@@ -25,7 +25,43 @@ compiles into:
   padding7: 130%;
 }</code></pre>
 
+## Round
+TODO
 
+## Floor
+The function `floor(number)` returns the closest integer value lower then the argument. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
+Sample input:
+<pre><code>#floor {
+  padding1: floor(0.8);
+  padding2: floor(1.5%); 
+  padding3: floor(2.9px);
+}
+</code></pre>
 
+compiles into:
+<pre><code>#floor {
+  padding1: 0;
+  padding2: 1%;
+  padding3: 2px;
+}
+</code></pre>
 
+## Ceil
+The function `ceil(number)` returns the closest integer value higher then the argument. Units are are left as they are. If the parameter is not a number, the function reports an error. 
+
+Sample input:
+<pre><code>#ceil {
+  padding1: ceil(0.8);
+  padding2: ceil(1.5%); 
+  padding3: ceil(2.9px);
+}
+</code></pre>
+
+compiles into:
+<pre><code>#ceil {
+  padding1: 1;
+  padding2: 2%;
+  padding3: 3px;
+}
+</code></pre>
