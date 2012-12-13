@@ -26,8 +26,25 @@ compiles into:
 }</code></pre>
 
 ## Round
-TODO
+The function `round(number)` returns the closest integer to the argument. If it is a tie, the function rounds up. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
+Sample input:
+<pre><code>#round {
+  padding1: round(0.3);
+  padding2: round(1.5%); 
+  padding3: round(2.9px);
+}
+</code></pre>
+
+compiles into:
+<pre><code>#round {
+  padding1: 0;
+  padding2: 2%;
+  padding3: 3px;
+}
+</code></pre>
+
+Returns the closest long to the argument, with ties rounding up. 
 ## Floor
 The function `floor(number)` returns the closest integer value lower then the argument. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
