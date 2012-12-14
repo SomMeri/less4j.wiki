@@ -1,6 +1,11 @@
 Working page with links and resources related to browser hacks. Will be turned into real wiki later on.
 
 ## Less.js Issues
+Related: 
+* "\9 IE hack" there is a workaround: https://github.com/cloudhead/less.js/issues/1056
+* IE Specific Transforms https://github.com/cloudhead/less.js/issues/90
+* Less chokes on box model hack https://github.com/cloudhead/less.js/issues/390
+
 Irrelevant: 
 * CSS expression causes compilation error https://github.com/cloudhead/less.js/issues/293
 * Variable property https://github.com/cloudhead/less.js/issues/36
