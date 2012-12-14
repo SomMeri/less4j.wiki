@@ -23,6 +23,8 @@ compiles into:
 Note: you can use escaping to put value inside a variable. `@escapedVariable: ~"whatever";` is allowed, but has no apparent advantage.
 
 ## Selectors
+WARNING: selectors escaping has been added into less.js-1.3.0 and deprecated soon after https://github.com/cloudhead/less.js/issues/36. The alternative syntax have not been ported yet. 
+
 Use either `(~"whatever")` or `(~'whatever')` syntax to escape selectors. As it was with property values, anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
 
 Selector escaping has to be used for the whole selector. You can not escape only part of it. However, ruleset with multiple selectors can use both escaped and non-escaped selectors.
