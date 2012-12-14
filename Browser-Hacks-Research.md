@@ -2,7 +2,7 @@ Working page with links and resources related to browser hacks. Will be turned i
 
 ## Less.js-1.3.1 Status
 * Star hack `*width: 400px;` works and compiles as is.
-* Box model hack does not work and probably will not work.
+* Box model hack does work in less.js.
 
 
 
