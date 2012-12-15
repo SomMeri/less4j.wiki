@@ -2,8 +2,6 @@ Some browsers accept additional proprietary non-standard non-css syntax on top o
 
 Escaping allows you to use any arbitrary string as property value, variable value or as a selector. Use it to add browser specific features into less or to dynamically build selectors. Dynamic selector building is somewhat limited, but powerful enough to be useful occasionally.
 
-First sub-chapter describes escaping inside property values and second sub-chapter is about selectors escaping. The last one lists all kinds of things that are tempting, but NOT supported.
-
 ## Property Values
 Use either `~"whatever"` or `~'whatever'` syntax to escape property values. Anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
 
