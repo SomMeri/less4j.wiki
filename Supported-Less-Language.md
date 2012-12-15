@@ -22,5 +22,5 @@ Mixins are a solution to all these "code repetition" problems. Mixin is a named 
 ## Escaping
 Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time.
 
-[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary content inside a property value or a variable. 
+[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary content inside as property value or as variable. 
 
