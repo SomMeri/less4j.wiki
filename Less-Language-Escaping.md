@@ -1,4 +1,6 @@
-Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. Escaping allows you to use any arbitrary string inside a property value or to as a selector. You can use it to add browser specific features into less. As an additional bonus, you can use it if you need to dynamically build selectors. Dynamic selector building is somewhat limited, but powerful enough to be useful occasionally.
+Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. 
+
+Escaping allows you to use any arbitrary string as property value, variable value or as a selector. You can use it to add browser specific features into less. As an additional bonus, you can use it if you need to dynamically build selectors. Dynamic selector building is somewhat limited, but powerful enough to be useful occasionally.
 
 First sub-chapter describes escaping inside property values and second sub-chapter is about selectors escaping. The last one lists all kinds of things that are tempting, but NOT supported.
 
@@ -20,7 +22,8 @@ compiles into:
   text: dynamic;
 }</code></pre>
 
-Note: you can use escaping to put value inside a variable. `@escapedVariable: ~"whatever";` is allowed, but has no apparent advantage.
+## Variables 
+You can use escaping to put value inside a variable. Use the same escaping syntax as for property values: `@escapedVariable: ~"whatever";`.
 
 ## Selectors
 WARNING: selectors escaping has been added into less.js-1.3.0 and deprecated soon after https://github.com/cloudhead/less.js/issues/36. The alternative syntax have not been ported yet. This chapter describes the old syntax which is currently implemented in less4j.
