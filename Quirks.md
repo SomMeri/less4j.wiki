@@ -22,7 +22,7 @@ Some more cases:
 <pre><code>something: (12 + (13 + 10 -23)); //Compiles into 12
 something: (12 * (13 + 5 -23)); //Compiles into NaN
 something: (12 (13 + 5 -23) + 5);  //Compile error: Object doesn't support this property or method
-</pre></code>
+</code></pre>
 
 ### Unary Operators
 Only minus is allowed unary operator. Plus is not allowed. TODO this will be  probably fixed in 1.3.2
