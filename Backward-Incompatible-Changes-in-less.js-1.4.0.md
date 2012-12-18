@@ -1,7 +1,7 @@
 # Deprecated - Unknown Future
 
 ## Selector Escaping Deprecated 
-(~"h1 @{escapedVariable}") syntax is deprecated in less.js. They will use @{escapedVariable} placed directly in the selector.
+Selector escaping `(~"h1 @{escapedVariable}")` syntax is deprecated in less.js. They will use `@{escapedVariable}` placed directly in the selector.
 
 Less.js references:
 * https://github.com/cloudhead/less.js/issues/36
@@ -9,3 +9,6 @@ Less.js references:
 
 ## Variable as Pseudo class Parameter
 Variable as pseudo class parameter is deprecated. Do not use `:nth-child(@number)`, use selector interpolation `:nth-child(@{number})` instead.
+
+Less.js references:
+* found it in selectors.less test case https://github.com/cloudhead/less.js/blob/master/test/less/selectors.less#L129
