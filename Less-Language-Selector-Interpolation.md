@@ -121,6 +121,3 @@ h1[text="content"] {
   padding: 2 2 2 2;
 }
 </code></pre>
-
-
-TODO example not legal and workaround
