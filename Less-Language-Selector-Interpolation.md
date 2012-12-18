@@ -1,3 +1,55 @@
-TODO
+The selector can reference any variable available in its scope. Variable reference is then replaced by variable value at compile time. This feature is called selector interpolation.
 
-Selector interpolation is not supported everywhere. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
+## Syntax
+Variable name must be placed inside curly braces preceded by at symbol `@{variable}`. Selector interpolation is not supported everywhere. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
+
+Simple example:
+<pre><code>@headingLevel: 3;
+@id: 42;
+h@{headingLevel}, #id-@{id}, .class-name-@{id} {
+  color: red;
+}
+</code></pre>
+
+Compiled result:
+<pre><code>h3, #id-42, .class-name-42 {
+  color: red;
+}
+</code></pre>
+
+## Strings
+If the variable contains string, then the whole string is placed into selector - including its quotation marks.
+
+Sample less:
+<pre><code>@singleQuoteString: 'string';
+@doubleQuoteString: "string";
+@{singleQuoteString} @{doubleQuoteString} {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+compiles into:
+<pre><code>'string' "string" {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+Workaround: use [values escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) if you need a string but not its quotation marks:
+<pre><code>@escapedVariable: ~"h1";
+@{escapedVariable} {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+compiles into:
+<pre><code>h1 {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+
+TODO special case  colors
+TODO show workaround
+TODO mixin with parameter example
+TODO string interpolation in that thing
+TODO example not legal and workaround
