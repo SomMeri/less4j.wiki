@@ -5,8 +5,9 @@ Variable name must be placed inside curly braces preceded by at symbol `@{variab
 
 Simple example:
 <pre><code>@headingLevel: 3;
+@headingPosition: 1;
 @id: 42;
-h@{headingLevel}, #id-@{id}, .class-name-@{id} {
+h@{headingLevel}:nth-child(@{headingPosition}), #id-@{id}, .class-name-@{id} {
   color: red;
 }
 </code></pre>
@@ -80,5 +81,8 @@ compiles into:
   padding: 2 2 2 2;
 }
 </code></pre>
-TODO mixin with parameter example
+
+## Illegal Examples and Workarounds
+
+
 TODO example not legal and workaround
