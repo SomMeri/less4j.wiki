@@ -25,7 +25,7 @@ something: (12 (13 + 5 -23) + 5);  //Compile error: Object doesn't support this 
 </pre></code>
 
 ### Unary Operators
-Only minus is allowed unary operator. Plus is not allowed.
+Only minus is allowed unary operator. Plus is not allowed. TODO this will be  probably fixed in 1.3.2
 
 <pre><code>correct {
   margin: 3;
