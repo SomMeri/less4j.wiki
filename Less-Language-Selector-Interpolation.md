@@ -3,7 +3,7 @@ The selector can reference any variable available in its scope. Variable referen
 ## Syntax
 Variable name must be placed inside curly braces preceded by at symbol `@{variable}`. Selector interpolation is not supported everywhere. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
 
-Simple example:
+Valid placements example:
 <pre><code>@headingLevel: 3;
 @headingPosition: 1;
 @id: 42;
@@ -13,7 +13,7 @@ h@{headingLevel}:nth-child(@{headingPosition}), #id-@{id}, .class-name-@{id} {
 </code></pre>
 
 Compiled result:
-<pre><code>h3, #id-42, .class-name-42 {
+<pre><code>h3:nth-child(1), #id-42, .class-name-42 {
   color: red;
 }
 </code></pre>
@@ -83,6 +83,44 @@ compiles into:
 </code></pre>
 
 ## Illegal Examples and Workarounds
+Selector interpolation is supported only inside element names, class names, ids and as a pseudo class parameters. their usage anywhere else is illegal.
+
+Illegal selector interpolation, causes compile error: 
+<pre><code>@pseudoClass: ~"nth-child";
+//illegal selector
+h3:@pseudoClass(2) {
+  color: red;
+}
+//another illegal selector
+@variable: "text";
+h1[text=@{variable}] {
+  padding: 2 2 2 2;
+}
+</code></pre>
+
+If anyone ever needs it, this limitation has a simple workaround. Just place the whole "illegal" part into an escaped variable:
+<pre><code>@pseudoClass: ~"nth-child";
+//workaround
+@fullPseudo: ~":@{pseudoClass}(2)";
+h3@{fullPseudo} {
+  color: red;
+}
+//workaround
+@variable: "content";
+@attribute: ~'[text="@{variable}"]';
+h1@{attribute} {
+  padding: 2 2 2 2;
+}
+</code></pre>
+
+compiles into:
+<pre><code>h3:nth-child(2) {
+  color: red;
+}
+h1[text="content"] {
+  padding: 2 2 2 2;
+}
+</code></pre>
 
 
 TODO example not legal and workaround
