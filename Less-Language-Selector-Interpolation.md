@@ -47,9 +47,21 @@ compiles into:
 }
 </code></pre>
 
+## Colors
+Named colors are converted into their hex values:
+<pre><code>@hexColor: #ff00ff;
+@namedColor: green;
+Color @{hexColor} @{namedColor} {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+compiles into:
+<pre><code>Color #ff00ff #008000 {
+  margin: 2 2 2 2;
+}
+</code></pre>
 
 TODO special case  colors
-TODO show workaround
 TODO mixin with parameter example
-TODO string interpolation in that thing
 TODO example not legal and workaround
