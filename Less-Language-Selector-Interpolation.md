@@ -62,6 +62,23 @@ compiles into:
 }
 </code></pre>
 
-TODO special case  colors
+## Combined With Mixin
+Selector interpolation is especially useful in combination with mixins. Mixin can add almost any kind of dynamically built selectors into its caller:
+<pre><code>.mixin(@className) {
+  .@{className} {
+    padding: 2 2 2 2;
+  }
+}
+
+pre {
+  .mixin(~"java")
+}
+</code></pre>
+
+compiles into:
+<pre><code>pre .java {
+  padding: 2 2 2 2;
+}
+</code></pre>
 TODO mixin with parameter example
 TODO example not legal and workaround
