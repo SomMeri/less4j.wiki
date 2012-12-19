@@ -1,3 +1,13 @@
+## less4j-0.0.7
+New additions:
+* deprecated selectors escaping and variables as pseudo classes parameters,
+* added selectors interpolation,
+* added math functions,
+* star prefix browser hack now works.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.6
 New additions:
 * less escaping for values and selectors,
