@@ -18,7 +18,7 @@ Declare a namespace and use its mixins:
     .box {
       //use the namespace
       #ns > .square(10px);
-      #ns > .color(#ff00ff);
+      #ns .color(#ff00ff);
     }     
 
 Compiles to:
