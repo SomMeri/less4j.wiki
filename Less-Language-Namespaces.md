@@ -1,18 +1,24 @@
 Most rulesets can act also as namespaces. Namespace encapsulates a group of mixins under common name. They are used to avoid naming conflicts in bigger projects. For now, less4j uses much stricter namespace naming rules then less.js. Only class and id rulesets can be used as a namespace e.g., the selector must have form `#name` or `.name`. Less.js allows much wider range of namespaces names ([issue 39](https://github.com/SomMeri/less4j/issues/39)).  
 
-Any mixin nested inside a namespace ruleset belongs to that namespace and can be called using `namespace > mixin(param1, ..., paramn)` syntax. Declare a namespace and use its mixin:
+Any mixin nested inside a namespace ruleset belongs to that namespace and can be called using `namespace > mixin(param1, ..., paramn)` syntax. The symbol greater `>` is optional, slightly shorter `namespace mixin(param1, ..., paramn)` syntax is valid too. 
 
-    //declare namespace with one mixin
+Declare a namespace and use its mixins:
+
+    //declare namespace with two mixins
     #ns {
       .square(@param) {
         width: @param;
         height: @param;
+      }
+      .color(@color) {
+        color: @color;
       }
     }
 
     .box {
       //use the namespace
       #ns > .square(10px);
+      #ns > .color(#ff00ff);
     }     
 
 Compiles to:
@@ -20,6 +26,7 @@ Compiles to:
     .box {
       width: 10px;
       height: 10px;
+      color: #ff00ff;
     }
 
 It is legal to nest a namespace inside another one. In addition, mixins inside the namespace are matched as usually, e.g. all matching mixins are going to be used. Following less is equivalent to the previous one:
