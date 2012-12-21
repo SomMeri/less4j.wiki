@@ -21,7 +21,7 @@ Mixins can lead into cycles too:
       .mixin();
     }
 
-Detecting mixins cycles is harder then detecting variables cycles. Mixins can and do influence the state. Mixin can call itself without being in cycle:
+Detecting mixins cycles is harder then detecting variables cycles. Mixins can and do influence the state, so mixin can call itself without being in cycle:
 
     .conditional(@a) {
       color: blue;
