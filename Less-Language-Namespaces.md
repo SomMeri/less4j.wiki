@@ -2,7 +2,7 @@ Most rulesets can act also as namespaces. Namespace encapsulates a group of mixi
 
 Any mixin nested inside a namespace ruleset belongs to that namespace and can be called using `namespace > mixin(param1, ..., paramn)` syntax. The symbol greater `>` is optional, slightly shorter `namespace mixin(param1, ..., paramn)` syntax is valid too. 
 
-Declare a namespace and use its mixins:
+Declare namespace and use its mixins:
 
     //declare namespace with two mixins
     #ns {
