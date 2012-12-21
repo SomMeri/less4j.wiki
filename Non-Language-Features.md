@@ -70,7 +70,7 @@ In addition, each mixin has access to all variables defined in its caller, so al
       .button();
     }
 
-    #noCycle {
+    #maybeCycle {
       @a: 11; // causes stact overflow
       // @a: 2; // uncomment to remove stack overflow
      .button();
