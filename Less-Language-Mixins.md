@@ -84,6 +84,26 @@ compiles into:
 }
 </code></pre>
 
+Nested mixin can have leading combinator. The declaration of `.mixin` inside the `#theme` is valid:
+<pre><code>#theme {
+  // declare mixin
+  > .mixin {
+    background-color: grey;
+  }
+  //use it
+  .mixin();
+}
+</code></pre>
+
+compiles into:
+<pre><code>#theme {
+  background-color: grey;
+}
+#theme > .mixin {
+  background-color: grey;
+}
+</code></pre>
+
 ### Explicit Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too. Mixins with parameters have one limitation: they do not allow nested rulesets inside their bodies.
 
