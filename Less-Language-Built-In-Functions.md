@@ -10,6 +10,15 @@ Example: `escape("question: ?")` returns `question%3A%20?`;
 
 Function behavior on non-string parameters is not defined. In practice, color arguments returns `undefined` and all other kinds of arguments are returned back as their are.
 
+## E
+The e function `e(string)` is very similar to [values escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping). It takes string as a parameter and return it as is, but without quotes. Only strings, escaped values and numbers are allowed as parameters. Anything else returns an error.
+
+Examples:
+
+* `declaration: e("question: ?");` returns `declaration: question: ?;`
+* `declaration: e("question: ?");` returns `declaration: question: ?;`
+* `declaration: e(11+22);` returns `declaration: 33;`
+
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
 
