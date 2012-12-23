@@ -20,7 +20,7 @@ Examples:
 * `declaration: e(11+22);` compiles into `declaration: 33;`
 
 ## Format
-The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. Remaining arguments contain expressions that are going to replace placeholders. All placeholders starts with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`.
+The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. Remaining arguments contain expressions that are going to replace placeholders. All placeholders start with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`.
 
 
 TODO
