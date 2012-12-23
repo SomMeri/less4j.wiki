@@ -19,6 +19,11 @@ Examples:
 * `declaration: e("question: ?");` compiles into `declaration: question: ?;`
 * `declaration: e(11+22);` compiles into `declaration: 33;`
 
+## Format
+The format function `%("format", arguments ...)` formats a string. The first argument is a string which contains placeholders to be replaced by remaining arguments.
+
+TODO
+
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
 
