@@ -15,9 +15,9 @@ The e function `e(string)` is very similar to [values escaping](https://github.c
 
 Examples:
 
-* `declaration: e("question: ?");` returns `declaration: question: ?;`
-* `declaration: e("question: ?");` returns `declaration: question: ?;`
-* `declaration: e(11+22);` returns `declaration: 33;`
+* `declaration: e("question: ?");` compiles into `declaration: question: ?;`
+* `declaration: e("question: ?");` compiles into `declaration: question: ?;`
+* `declaration: e(11+22);` compiles into `declaration: 33;`
 
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
