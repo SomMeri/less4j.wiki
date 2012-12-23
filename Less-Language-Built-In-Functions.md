@@ -8,6 +8,7 @@ The escape function `escape(string)` takes string as an argument and converts it
 
 Example: `escape("question: ?")` returns `question%3A%20?`;
 
+Function behavior on non-string parameters is not defined. In practice, color arguments returns `undefined` and all other kinds of arguments are returned back as their are.
 
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
