@@ -1,4 +1,16 @@
-Less contains four built-in math functions: percentage, round, ceil, floor. Their names are case sensitive, you have to use lower case letters. 
+Functions names are case sensitive, you have to use lower case letters. 
+
+# Strings
+A list of supported strings and escaping functions ported into less4j.
+
+## Escape
+The escape function `escape(string)` takes string as an argument and converts it into URI. Most special characters are encoded it into their UTF-8 `%xx`format. However, the function does not encode characters that might be legitimately used in URI e.g., `,/?@&+'~!$`. Space is encoded as `%20`.
+
+Example: `escape("question: ?")` returns `question%3A%20?`;
+
+
+# Math
+Less contains four built-in math functions: percentage, round, ceil, floor. 
 
 ## Percentage
 The function `percentage(number)` converts doubles into their corresponding percentage values. The parameter is multiplied by 100 and its units are changed into %. For example, the input 0 is converted to 0%, 0.3 is converted to 30% and so on. If the parameter is a string, the function attempts to convert it into a number first. If it does not succeed or a parameter is neither a number nor a string, the function returns `NaN%` and produces a warning.
