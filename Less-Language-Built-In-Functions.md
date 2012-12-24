@@ -31,9 +31,9 @@ Placeholders:
 Sample input:
 <pre><code>#format {
   format-a-d: %("repetitions: %a file: %d", 1 + 2, "directory/file.less");
-  format-a-d-upper: %("repetitions: %A file: %D", 1 + 2, "directory/file.less");
+  format-a-d-upper: %('repetitions: %A file: %D', 1 + 2, "directory/file.less");
   format-s: %("repetitions: %s file: %s", 1 + 2, "directory/file.less");
-  format-s-upper: %("repetitions: %S file: %S", 1 + 2, "directory/file.less");
+  format-s-upper: %('repetitions: %S file: %S', 1 + 2, "directory/file.less");
 }
 </code></pre>
 
@@ -46,7 +46,7 @@ compiles into:
 }
 </code></pre>
 
-Note: although the first argument of the format function can be also an escaped value, the function always returns a string.
+Note: the function always returns double quoted string. However, the first argument of the format function can use any type of quotes and can represent also escaped value.
  
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
