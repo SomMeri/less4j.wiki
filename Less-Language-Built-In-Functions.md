@@ -22,9 +22,29 @@ Examples:
 ## Format
 The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. Remaining arguments contain expressions that are going to replace placeholders. All placeholders start with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`. If you need to print the percentage symbol, escape it by another percentage `%%`.
 
-Lowercase 
+Use uppercase placeholders if you need to escape special characters into their utf-8 escape codes. Lowercase placeholders leave special characters as they are. 
 
-TODO
+Placeholders:
+* d, D, a, A - can be replaced by any kind of argument (color, number, escaped value, expression, ...). If you use them in combination with string, the whole string will be used - including its quotes.
+* s, S - can be replaced by any kind of argument except color. If you use them in combination with string, only the string value will be used - string quotes are omitted.
+
+Sample input:
+<pre><code>#format {
+  format-a-d: %("repetitions: %a file: %d", 1 + 2, "directory/file.less");
+  format-a-d-upper: %("repetitions: %A file: %D", 1 + 2, "directory/file.less");
+  format-s: %("repetitions: %s file: %s", 1 + 2, "directory/file.less");
+  format-s-upper: %("repetitions: %S file: %S", 1 + 2, "directory/file.less");
+}
+</code></pre>
+
+compiles into:
+<pre><code>#format {
+  format-a-d: "repetitions: 3 file: "directory/file.less"";
+  format-a-d-upper: "repetitions: 3 file: %22directory%2Ffile.less%22";
+  format-s: "repetitions: 3 file: directory/file.less";
+  format-s-upper: "repetitions: 3 file: directory%2Ffile.less";
+}
+</code></pre>
 
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
