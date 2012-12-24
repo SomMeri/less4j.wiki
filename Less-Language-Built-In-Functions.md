@@ -46,6 +46,8 @@ compiles into:
 }
 </code></pre>
 
+Note: although the first argument of the format function can be also an escaped value, the function always returns a string.
+ 
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
 
