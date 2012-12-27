@@ -597,32 +597,45 @@ is compiled into:
 &nbsp;&nbsp;declaration: 5;
 }
 </code></pre>
+
 ## Nesting
-Generally speaking, it is not allowed to nest ruleset into a mixin. Less does not support it. However, this rule has one notable exception: mixin without parameters defined without empty parentheses. You can nest another rule into such mixin.
+Nesting rulesets into mixins is allowed. Nested rulesets are placed into the caller the same way as all mixins property declarations.
 
 Example input:
-<pre><code>.mixin {
-&nbsp;&nbsp;color: #33acfe;
-&nbsp;&nbsp;nested ruleset {
-&nbsp;&nbsp;&nbsp;&nbsp;margin: 2 2 2 2;
-&nbsp;&nbsp;}
+<pre><code>.mixin() {
+  color: #33acfe;
+  //ruleset nested inside mixin
+  nested ruleset {
+    margin: 2 2 2 2;
+  }
 }
-.some .selector div {
-&nbsp;&nbsp;.mixin;
+div {
+  .mixin;
 }
 </code></pre>
 
 compiles into:
-<pre><code>.mixin {
-&nbsp;&nbsp;color: #33acfe;
+<pre><code>div {
+  color: #33acfe;
 }
-.mixin nested ruleset {
-&nbsp;&nbsp;margin: 2 2 2 2;
+div nested ruleset {
+  margin: 2 2 2 2;
 }
-.some .selector div {
-&nbsp;&nbsp;color: #33acfe;
+</code></pre>
+
+If the mixin contains only nested rulesets and no property declaration, then it can be called from the style sheet top level:
+<pre><code>.mixin() {
+
+  //ruleset nested inside mixin
+  nested ruleset {
+    margin: 2 2 2 2;
+  }
 }
-.some .selector div nested ruleset {
-&nbsp;&nbsp;margin: 2 2 2 2;
+.mixin;
+</code></pre>
+
+compiles into:
+<pre><code>nested ruleset {
+  margin: 2 2 2 2;
 }
 </code></pre>
