@@ -630,6 +630,7 @@ If the mixin contains only nested rulesets and no property declaration, then it 
     margin: 2 2 2 2;
   }
 }
+//call the mixin from style sheet top level
 .mixin;
 </code></pre>
 
