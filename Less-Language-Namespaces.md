@@ -55,7 +55,25 @@ Compiles to:
       height: 10px;
     }
 
+Top level namespace references are legal as long as the referenced mixin contains only nested rulesets and no declarations:
+<pre><code>#namespace {
+  //mixin withoug declarations
+  .mixin() {
+    nested {
+      color: blue;
+    }
+  }
+}
 
+//top level namespace reference
+#namespace .mixin();
+</code></pre>
+
+compiles into:
+<pre><code>nested {
+  color: blue;
+}
+</code></pre>
 
 ## Matching Namespaces
 As usually, a namespace is valid withing the whole scope where it has been defined and can be used before it has been defined. If multiple namespaces match the reference, all of them are going to be used.
