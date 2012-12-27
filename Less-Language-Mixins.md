@@ -625,7 +625,6 @@ div nested ruleset {
 
 If the mixin contains only nested rulesets and no property declaration, then it can be called from the style sheet top level:
 <pre><code>.mixin() {
-
   //ruleset nested inside mixin
   nested ruleset {
     margin: 2 2 2 2;
