@@ -57,7 +57,7 @@ Compiles to:
 
 Top level namespace references are legal as long as the referenced mixin contains only nested rulesets and no declarations:
 <pre><code>#namespace {
-  //mixin withoug declarations
+  //mixin without declarations
   .mixin() {
     nested {
       color: blue;
