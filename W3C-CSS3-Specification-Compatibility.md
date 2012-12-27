@@ -21,3 +21,13 @@ Test Case:
 Links:
 - W3c specification: http://www.w3.org/TR/css3-selectors/
 - W3c test cases: http://www.w3.org/Style/CSS/Test/CSS3/Selectors/current/
+
+## @keyframes Animations
+Less4j translates CSS3 @keyframes Animations.
+
+Test Case:
+- Since w3c did not released test cases for this, the test case is part of basic StrictComplianceTest CSS compatibility test.
+
+Links:
+- W3c specification: http://www.w3.org/TR/css3-animations/
+- W3c test cases: not available yet
