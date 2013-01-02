@@ -11,7 +11,7 @@ Less mixins are quite powerful:
 Each of these features is described in a separate section. In addition, last two sections of the mixins chapter deal with scoping and rulesets nesting inside mixins. If you are new to less, make sure to read the scoping section. Less treatment of the scope is a bit unusual and you can avoid some surprises this way.
 
 ## Syntax Overview
-Mixin declaration have four parts: a name, parameters, guard condition and a body. The name must start either with a dot '.' or a hash '#', but there are no other rules about it. If it is a valid css class name, then it is also a valid mixins name. Both parameters and a guard condition are optional and explained in their own sections. The body is enclosed in curly braces '{}' and contains a list of declarations.
+Mixin declaration have four parts: a name, parameters, guard condition and a body. The name must start either with a dot '.' or a hash '#' and must be without whitespaces or special symbols other then a dot '.' or a hash '#'. If it is a valid css class name or valid element id , then it is also a valid mixins name. Both parameters and a guard condition are optional and explained in their own sections. The body is enclosed in curly braces '{}' and contains a list of declarations.
  - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
  - `#mixinsName(parameters) when (guard condition) { declaration: value; }`
 
