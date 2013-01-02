@@ -1,12 +1,14 @@
 ## less4j-0.0.8 - not released yet
 New additions:
+* mixins with extended names,
 * rulesets with multiple selectors can be used as mixins,
 * cycle detection for variables,
 * new functions: format %(...), URI escaping escape(...), less escaping e(...),
 * short namespace reference syntax without '>',
 * top level mixins and namespaces references,
 * list as mixin parameter,
-* support for CSS @keyframes animations.
+* support for CSS @keyframes animations,
+* new validation: appender on top level rulesets is not allowed.
 
 Notes:
 * 1: the range of allowed mixins names is more limited then the one in less.js.
