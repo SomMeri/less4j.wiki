@@ -1,4 +1,4 @@
-## less4j-0.0.8 - not released yet
+## less4j-0.0.8
 New additions:
 * mixins with extended names,
 * rulesets with multiple selectors can be used as mixins,
