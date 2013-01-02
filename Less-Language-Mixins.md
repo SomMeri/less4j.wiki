@@ -17,7 +17,7 @@ Both parameters and a guard condition are optional and explained in their own se
  - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
  - `#mixinsName(parameters) when (guard condition) { declaration: value; }`
 
-Place a dot '.' and mixins name wherever you want to include its properties. The name can be followed by a parentheses with a list of parameters and by the !important keyword. It must end with semicolon ';'.
+Place mixins name wherever you want to include its properties and nested rulesets. The name can be followed by a parentheses with a list of parameters and by the !important keyword. It must end with semicolon ';'.
  - `.mixinsName(parameters) !important;`
  - `#mixinsName(parameters) !important;`
 
