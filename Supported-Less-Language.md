@@ -29,3 +29,6 @@ Just as it is possible to interpolate variables in strings, it is also possible 
 
 Note: interpolated selectors can not be used as mixins.
 
+## Other Compiler Features
+Less compilers performs few additional output optimizations. Those are described in [Other Compiler Features](https://github.com/SomMeri/less4j/wiki/_new?wiki[name]=Less%20Language%20Other%20Compiler%20Features) wiki page.
+
