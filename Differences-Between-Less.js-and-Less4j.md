@@ -306,3 +306,6 @@ Workaround for less.js:
   text: "@{workaround}";
 }
 </code></pre>
+
+## Duplicate Declaration Detection
+Less.js does not detect duplicate declarations inside body of @viewport. Less4j detects them and leaves only the last declaration in place.
