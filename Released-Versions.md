@@ -1,3 +1,14 @@
+## less4j-0.0.9
+New additions:
+* support for CSS3 @viewports,
+* support for CSS3 paged media and page margin box,
+* duplicate declaration detection in rulesets and viewports,
+* list as default value of mixin parameter,
+* removed log4j warning in command line.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.8
 New additions:
 * mixins with extended names,
