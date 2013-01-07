@@ -63,7 +63,7 @@ variable value {
 </code></pre>
 
 ## What Is Not Supported
-This part lists all kinds of things that NOT supported. None of following snippets work.
+This part lists all kinds of things that are NOT supported. None of following snippets work.
 
 Escaping does NOT allow operations:
 <pre><code>.operation {
