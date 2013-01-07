@@ -31,3 +31,13 @@ Test Case:
 Links:
 - W3c specification: http://www.w3.org/TR/css3-animations/
 - W3c test cases: not available yet
+
+## Paged Media
+Less4j translates CSS3 Paged Media.
+
+Test Case:
+- Since w3c did not released test suite and specification is not finished yet, we created test cases from examples in the CSS Paged Media Module Level 3 Editor's Draft 28 November 2012 version of the specification.
+
+Links:
+- W3c specification: http://dev.w3.org/csswg/css3-page/
+- W3c test cases: not available yet
