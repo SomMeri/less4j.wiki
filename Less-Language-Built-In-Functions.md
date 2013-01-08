@@ -20,7 +20,7 @@ Examples:
 * `declaration: e(11+22);` compiles into `declaration: 33;`
 
 ## Format
-The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. Remaining arguments contain expressions that are going to replace placeholders. All placeholders start with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`. If you need to print the percentage symbol, escape it by another percentage `%%`.
+The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. All placeholders start with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`. Remaining arguments contain expressions that are going to replace placeholders. If you need to print the percentage symbol, escape it by another percentage `%%`.
 
 Use uppercase placeholders if you need to escape special characters into their utf-8 escape codes. 
 The function escapes all special characters except `()'~!`. Space is encoded as `%20`. Lowercase placeholders leave special characters as they are. 
