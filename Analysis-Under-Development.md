@@ -145,21 +145,19 @@ TODO
 #### Import-once
 Import-once statement imports the same less file only once. It does not matter whether you place it on style sheet top level or inside a ruleset nor whether it has media query attached to it or not nor whether it uses string or `url(...)`. The same file is included only once.
 
-Sample input:
+Example: <table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+@import-once "import\imported-1.less" handheld and (max-width: 400px);
+@import-once "import\imported-1.less" screen; //this will be ignored
+@import-once url(import\imported-1.less); //this will be ignored
 
-    @import-once "import\imported-1.less" handheld and (max-width: 400px);
-    @import-once "import\imported-1.less" screen; //this will be ignored
-    @import-once url(import\imported-1.less); //this will be ignored
-
-    #namespace {
-      @import-once "import\imported-1.less"; //this will be ignored
-    }
-
-compiles into:
-
-    @media handheld and (max-width: 400px) {
-      // imported-1.less content
-    }
+#namespace {
+  @import-once "import\imported-1.less"; //this will be ignored
+}</code></pre></td><td><pre class="css-output"><code>// CSS output
+@media handheld and (max-width: 400px) {
+  // imported-1.less content
+}</code></pre></td></tr>
+</table>
 
 Import once of css files works differently. This:
 
