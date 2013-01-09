@@ -161,23 +161,19 @@ is compiled into:
       // imported-1.less content
     }
 
-Import once of css files works differently:<table class="code-example" cellpadding="0">
+Import-once of css files works differently:<table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
-
 @import-once "import\imported-1.css" handheld and (max-width: 400px);
 @import-once "import\imported-1.css" handheld and (max-width: 400px);
 @import-once "import\imported-1.css" screen; //this will be ignored
 @import-once url(import\imported-1.css); //this will be ignored
-
 &#35;namespace {
   @import-once "import\imported-1.css"; //this will be ignored
 }</code></pre></td><td><pre class="css-output"><code>// CSS output
-
 @import "import\imported-1.css" handheld and (max-width: 400px);
 @import "import\imported-1.css" handheld and (max-width: 400px);
 @import "import\imported-1.css" screen; //this will be ignored
 @import url(import\imported-1.css); //this will be ignored
-
 &#35;namespace {
   @import "import\imported-1.css"; //this will be ignored
 }</code></pre></td></tr>
