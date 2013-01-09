@@ -115,7 +115,7 @@ mainSelector {
 @import url(import/needs-main-mixin.less);
 </code></pre></td><td><pre class="css-output"><code>// CSS output
 mainSelector {
-  // imported file redefined the variable (last definition wins strategy)
+  // imported file redefined the @variable
   padding: 3 3 3 3; 
   content: "imported mixin";
 }
@@ -127,20 +127,22 @@ importedSelector {
 
 Finally, if the import statement contains media query and is placed inside a ruleset, @media statement will bubble up as usually:
 
-    #namespace {
-      @import "import\imported-1.less" screen;
-    }
-
-compiles into:
-
-    @media screen {
-      #namespace h1 {
-        content: 1;
-      }
-    }
+Example:<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+#namespace {
+  @import "import\imported-1.less" screen;
+}
+</code></pre></td><td><pre class="css-output"><code>// CSS output
+@media screen {
+  #namespace h1 {
+    content: 1;
+  }
+}
+</code></pre></td></tr>
+</table>
 
 ### Import vs Import-once vs Import-multiple
-
+TODO
 
 #### Import-once
 Import-once statement imports the same less file only once. It does not matter whether you place it on style sheet top level or inside a ruleset nor whether it has media query attached to it or not nor whether it uses string or `url(...)`. The same file is included only once.
