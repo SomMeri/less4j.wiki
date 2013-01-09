@@ -4,4 +4,4 @@ Bug: https://github.com/SomMeri/less4j/issues/19
 
 Less.js supports three import at-rules: `@import`, `@import-once` and `@import-multiple`. The last one is not available yet, but will be in less.js-1.4.0. All three can be used either on style sheet top level, inside ruleset or anything else that is enclosed in `{` curly braces `}`. 
 
-Less.js import statement looks exactly the same as standard CSS one. Its first parameter is either a string or `url(...)` and is followed by an optional list of media queries: `@import url(file.css) screen, handheld`.
+Less.js import statement looks exactly the same as standard CSS one. Its first parameter is either string or `url(...)` and is followed by an optional list of media queries: `@import url(file.css) screen, handheld`. 
