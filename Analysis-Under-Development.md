@@ -1,11 +1,3 @@
-## @Import
-
-Bug: https://github.com/SomMeri/less4j/issues/19
-
-Less.js supports three import at-rules: `@import`, `@import-once` and `@import-multiple`. The last one is not available yet, but will be in less.js-1.4.0. All three can be used either on style sheet top level, inside ruleset or anything else that is enclosed in `{` curly braces `}`. 
-
-Less.js import statement looks exactly the same as standard CSS one. Its first parameter is either string or `url(...)` and is followed by an optional list of media queries: `@import url(file.css) screen, handheld`. 
-
 Attempts to import css and less files are treated differently and so it is important to understand what is considered CSS file and what is considered less file. If the file name ends with suffix ".css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file.
 
 ### CSS File Import
@@ -18,8 +10,8 @@ h1 {
   color: red;
 }
 
-@import "import\imported-1.css" handheld and (max-width: 400px);
-@import "import\imported-1.css" screen;
+@import "import\imported-1.css" screen and (max-width: 400px);
+@import "import\imported-1.css" handheld;
 @import "import\imported-1.css?id=123";
 @import "import\imported-1.css";
 
@@ -28,8 +20,8 @@ h1 {
 }</code></pre>
   </td><td>
   <pre class="css-output"><code>//CSS output
-@import "import\imported-1.css" handheld and (max-width: 400px);
-@import "import\imported-1.css" screen;
+@import "import\imported-1.css" screen and (max-width: 400px);
+@import "import\imported-1.css" handheld;
 @import "import\imported-1.css?id=123";
 @import "import\imported-1.css";
 h1 {
@@ -62,8 +54,8 @@ h1 {
   color: red;
 }
 
-@import "import\imported-1.less" handheld and (max-width: 400px);
-@import "import\imported-1.less" screen;
+@import "import\imported-1.less" screen and (max-width: 400px);
+@import "import\imported-1.less" handheld;
 @import "import\imported-1.less";
 
 #namespace {
@@ -72,12 +64,12 @@ h1 {
 h1 {
   color: red;
 }
-@media handheld and (max-width: 400px) {
+@media screen and (max-width: 400px) {
   h1 {
     content: 1;
   }
 }
-@media screen {
+@media handheld {
   h1 {
     content: 1;
   }
@@ -128,10 +120,10 @@ importedSelector {
 Finally, if the import statement contains media query and is placed inside a ruleset, @media statement will bubble up as usually:<table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 &#35;namespace {
-  @import "import\imported-1.less" screen;
+  @import "import\imported-1.less" handheld;
 }
 </code></pre></td><td><pre class="css-output"><code>// CSS output
-@media screen {
+@media handheld {
   #namespace h1 {
     content: 1;
   }
@@ -147,8 +139,8 @@ Import-once statement imports the same less file only once. It does not matter w
 
 Sample input:
 
-    @import-once "import\imported-1.less" handheld and (max-width: 400px);
-    @import-once "import\imported-1.less" screen; //this will be ignored
+    @import-once "import\imported-1.less" screen and (max-width: 400px);
+    @import-once "import\imported-1.less" handheld; //this will be ignored
     @import-once url(import\imported-1.less); //this will be ignored
 
     #namespace {
@@ -157,23 +149,23 @@ Sample input:
 
 is compiled into:
 
-    @media handheld and (max-width: 400px) {
+    @media screen and (max-width: 400px) {
       // imported-1.less content
     }
 
 Import-once of css files works differently:<table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
-@import-once "import\imported-1.css" handheld and (max-width: 400px);
-@import-once "import\imported-1.css" handheld and (max-width: 400px);
-@import-once "import\imported-1.css" screen; 
+@import-once "import\imported-1.css" screen and (max-width: 400px);
+@import-once "import\imported-1.css" screen and (max-width: 400px);
+@import-once "import\imported-1.css" handheld; 
 @import-once url(import\imported-1.css); 
 
 &#35;namespace {
   @import-once "import\imported-1.css"; //this will be ignored
 }</code></pre></td><td><pre class="css-output"><code>// CSS output
-@import "import\imported-1.css" handheld and (max-width: 400px);
-@import "import\imported-1.css" handheld and (max-width: 400px);
-@import "import\imported-1.css" screen; 
+@import "import\imported-1.css" screen and (max-width: 400px);
+@import "import\imported-1.css" screen and (max-width: 400px);
+@import "import\imported-1.css" handheld; 
 @import url(import\imported-1.css); 
 
 &#35;namespace {
@@ -188,8 +180,8 @@ Import-multiple statement will be available after 1.4.0 comes out. It imports th
 
 Sample input:
 
-    @import-multiple "import\imported-1.less" handheld and (max-width: 400px);
-    @import-multiple "import\imported-1.less" screen; 
+    @import-multiple "import\imported-1.less" screen and (max-width: 400px);
+    @import-multiple "import\imported-1.less" handheld; 
     @import-multiple url(import\imported-1.less); 
 
     #namespace {
@@ -198,10 +190,10 @@ Sample input:
 
 compiles into:
 
-    @media handheld and (max-width: 400px) {
+    @media screen and (max-width: 400px) {
       // imported-1.less content
     }
-    @media screen {
+    @media handheld {
       // imported-1.less content
     }
     #namespace {
@@ -219,3 +211,9 @@ TODO import-once and import-multiple on css files are converted to import statem
 TODO variables and escaped values
 TODO less4j supports only top-level imports for now.
 
+
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+</code></pre></td><td><pre class="css-output"><code>// CSS output
+</code></pre></td></tr>
+</table>
