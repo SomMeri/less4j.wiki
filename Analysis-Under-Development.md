@@ -219,7 +219,7 @@ The import statement in current less.js acts as `@import-multiple`. This will ch
 TODO
 
 ### Limitations
-TODO import-once and import-multiple on css files
+TODO import-once and import-multiple on css files are converted to import statements
 TODO variables and escaped values
 TODO less4j supports only top-level imports for now.
 
