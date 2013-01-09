@@ -102,8 +102,7 @@ Second example shows referencing between imported and main files. Imported file 
     }
     @variable: 3; // main file contains variable with the same name
 
-main file as compiled by less.js-1.3.3:
-<table class="code-example" cellpadding="0">
+main file as compiled by less.js-1.3.3:<table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 @variable: 2; // imported file contains variable with the same name
 .mainMixin() {
@@ -116,7 +115,8 @@ mainSelector {
 @import url(import/needs-main-mixin.less);
 </code></pre></td><td><pre class="css-output"><code>// CSS output
 mainSelector {
-  padding: 3 3 3 3; // imported file redefined the variable (last definition wins strategy)
+  // imported file redefined the variable (last definition wins strategy)
+  padding: 3 3 3 3; 
   content: "imported mixin";
 }
 importedSelector {
