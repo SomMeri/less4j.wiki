@@ -120,5 +120,10 @@ compiled by less.js-1.3.3:
       content: "imported mixin";
     }
 
+### Import, Import-once and Import-multiple
+
+
+### Limitations
 TODO variables and escaped values
 TODO less4j supports only top-level imports for now.
+
