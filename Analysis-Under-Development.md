@@ -42,7 +42,9 @@ compiled by less.js-1.3.3:
 ### Less File Import
 Content of imported less file is copied into the main file. All mixins, namespaces, variables etc. are going to be available and can used inside the main file. If the import statement contains also media queries, file content is enclosed in into the body of `@media` statement.
 
-Sample input consist of two files. Import\imported-1.less file:
+Imported less file is copied compiled before the compilation. Imported file can reference any mixin or variable defined in the main file and main file can reference anything defined in the imported file. 
+
+First example shows import statement with and without media queries. Import\imported-1.less file:
 
     h1 {
       color: red;
@@ -82,6 +84,40 @@ compiled by less.js-1.3.3:
     }
     #namespace h1 {
       content: 1;
+    }
+
+Second example shows referencing between imported and main files. Imported file import\needs-main-mixin.less file:
+
+    selector {
+      .mainMixin(); // mixin is defined in main file
+      .importedMixin();
+    }
+    .importedMixin() {
+      content: "imported mixin";
+    }
+    @variable: 3; // main file contains variable with the same name
+
+main file:
+
+    @variable: 2; // imported file contains variable with the same name
+    .mainMixin() {
+      padding: @variable @variable @variable @variable;
+    }
+    mainSelector {
+      .mainMixin();
+      .importedMixin(); // mixin is defined in imported file 
+    }
+    @import url(import/needs-main-mixin.less);
+
+compiled by less.js-1.3.3:
+
+    mainSelector {
+      padding: 3 3 3 3;
+      content: "imported mixin";
+    }
+    selector {
+      padding: 3 3 3 3;
+      content: "imported mixin";
     }
 
 TODO variables and escaped values
