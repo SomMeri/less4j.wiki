@@ -180,25 +180,26 @@ Import-multiple statement will be available after 1.4.0 comes out. It imports th
 
 Sample input:
 
-    @import-multiple "import\imported-1.less" screen and (max-width: 400px);
-    @import-multiple "import\imported-1.less" handheld; 
-    @import-multiple url(import\imported-1.less); 
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+@import-multiple "import\imported-1.less" screen and (max-width: 400px);
+@import-multiple "import\imported-1.less" handheld; 
+@import-multiple url(import\imported-1.less); 
 
-    #namespace {
-      @import-multiple "import\imported-1.less"; 
-    }
+#namespace {
+  @import-multiple "import\imported-1.less"; 
+}</code></pre></td><td><pre class="css-output"><code>// CSS output
 
-compiles into:
-
-    @media screen and (max-width: 400px) {
-      // imported-1.less content
-    }
-    @media handheld {
-      // imported-1.less content
-    }
-    #namespace {
-      // imported-1.less content
-    }
+@media screen and (max-width: 400px) {
+  // imported-1.less content
+}
+@media handheld {
+  // imported-1.less content
+}
+#namespace {
+  // imported-1.less content
+}</code></pre></td></tr>
+</table>
 
 #### Import
 The import statement in current less.js acts as `@import-multiple`. This will change in 1.4.0. The import statement will be modified to act as `@import-once`.
