@@ -175,6 +175,7 @@ Import-once of css files works differently:<table class="code-example" cellpaddi
 @import "import\imported-1.css" handheld and (max-width: 400px);
 @import "import\imported-1.css" screen; 
 @import url(import\imported-1.css); 
+
 &#35;namespace {
   @import "import\imported-1.css"; 
 }</code></pre></td></tr>
