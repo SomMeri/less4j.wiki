@@ -1,7 +1,7 @@
 The selector can reference any variable available in its scope. Variable reference is then replaced by variable value at compile time. This feature is called selector interpolation.
 
 ## Syntax
-Variable name must be placed inside curly braces preceded by at symbol `@{variable}`. Selector interpolation is not supported everywhere. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
+Variable name must be placed inside curly braces preceded by at symbol `@{variable}`. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
 
 Valid placements example:
 <pre><code>@headingLevel: 3;
