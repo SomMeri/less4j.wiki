@@ -143,11 +143,11 @@ Import-once statement imports the same file only once. It does not matter whethe
 Sample input:
 
     @import-once "import\imported-1.less" handheld and (max-width: 400px);
-    @import-once "import\imported-1.less" screen;
-    @import-once "import\imported-1.less";
+    @import-once "import\imported-1.less" screen; //this will be ignored
+    @import-once "import\imported-1.less"; //this will be ignored
 
     #namespace {
-      @import-once "import\imported-1.less";
+      @import-once "import\imported-1.less"; //this will be ignored
     }
 
 compiles into:
