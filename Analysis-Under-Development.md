@@ -88,7 +88,7 @@ compiled by less.js-1.3.3:
 
 Second example shows referencing between imported and main files. Imported file import\needs-main-mixin.less file:
 
-    selector {
+    importedSelector {
       .mainMixin(); // mixin is defined in main file
       .importedMixin();
     }
@@ -115,7 +115,7 @@ compiled by less.js-1.3.3:
       padding: 3 3 3 3;
       content: "imported mixin";
     }
-    selector {
+    importedSelector {
       padding: 3 3 3 3;
       content: "imported mixin";
     }
