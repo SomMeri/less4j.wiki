@@ -120,6 +120,20 @@ compiled by less.js-1.3.3:
       content: "imported mixin";
     }
 
+Finally, if the import statement contains media queries and is placed inside a ruleset, @media statement will bubble up as usually:
+
+    #namespace {
+      @import "import\imported-1.less" screen;
+    }
+
+compiles into:
+
+    @media screen {
+      #namespace h1 {
+        content: 1;
+      }
+    }
+
 ### Import, Import-once and Import-multiple
 
 
