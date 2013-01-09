@@ -11,33 +11,37 @@ Attempts to import css and less files are treated differently and so it is impor
 ### CSS File Import
 CSS file import statements remain unchanged during the compilation. However, they may change the location during the compilation. All top-level CSS file import statements are printed at the beginning of the style sheet right after the `charset` declarations.
 
-Sample input:
+Sample input compiled by less.js-1.3.3:
+<table class="code-example" cellpadding="0">
+  <tr><td>
+  <pre class="less-example">
+  <code>h1 {
+  color: red;
+}
 
-    h1 {
-      color: red;
-    }
+@import "import\imported-1.css" handheld and (max-width: 400px);
+@import "import\imported-1.css" screen;
+@import "import\imported-1.css?id=123";
+@import "import\imported-1.css";
 
-    @import "import\imported-1.css" handheld and (max-width: 400px);
-    @import "import\imported-1.css" screen;
-    @import "import\imported-1.css?id=123";
-    @import "import\imported-1.css";
+#namespace {
+  @import "import\imported-1.css";
+}</code></pre>
+  </td><td>
+  <pre class="css-output"><code>@import "import\imported-1.css" handheld and (max-width: 400px);
+@import "import\imported-1.css" screen;
+@import "import\imported-1.css?id=123";
+@import "import\imported-1.css";
+h1 {
+  color: red;
+}
+#namespace {
+  @import "import\imported-1.css";
+}
 
-    #namespace {
-      @import "import\imported-1.css";
-    }
-
-compiled by less.js-1.3.3:
-
-    @import "import\imported-1.css" handheld and (max-width: 400px);
-    @import "import\imported-1.css" screen;
-    @import "import\imported-1.css?id=123";
-    @import "import\imported-1.css";
-    h1 {
-      color: red;
-    }
-    #namespace {
-      @import "import\imported-1.css";
-    }
+</code></pre>
+</td></tr>
+</table>
 
 ### Less File Import
 Content of imported less file is copied into the main file. All mixins, namespaces, variables etc. are going to be available and can used inside the main file. If the import statement contains also media queries, file content is enclosed in into the body of `@media` statement.
