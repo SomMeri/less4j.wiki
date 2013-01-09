@@ -13,9 +13,7 @@ CSS file import statements remain unchanged during the compilation. However, the
 
 Sample input compiled by less.js-1.3.3:
 <table class="code-example" cellpadding="0">
-  <tr><td>
-  <pre class="less-example">
-  <code>h1 {
+  <tr><td><pre class="less-example"><code>h1 {
   color: red;
 }
 
