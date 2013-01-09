@@ -145,42 +145,43 @@ TODO
 #### Import-once
 Import-once statement imports the same less file only once. It does not matter whether you place it on style sheet top level or inside a ruleset nor whether it has media query attached to it or not nor whether it uses string or `url(...)`. The same file is included only once.
 
-Example: <table class="code-example" cellpadding="0">
-<tr><td><pre class="less-example"><code>// LESS input
-@import-once "import\imported-1.less" handheld and (max-width: 400px);
-@import-once "import\imported-1.less" screen; //this will be ignored
-@import-once url(import\imported-1.less); //this will be ignored
+Sample input:
 
-#namespace {
-  @import-once "import\imported-1.less"; //this will be ignored
-}</code></pre></td><td><pre class="css-output"><code>// CSS output
-@media handheld and (max-width: 400px) {
-  // imported-1.less content
-}</code></pre></td></tr>
-</table>
-
-Import once of css files works differently. This:
-
-    @import-once "import\imported-1.css" handheld and (max-width: 400px);
-    @import-once "import\imported-1.css" handheld and (max-width: 400px);
-    @import-once "import\imported-1.css" screen; //this will be ignored
-    @import-once url(import\imported-1.css); //this will be ignored
+    @import-once "import\imported-1.less" handheld and (max-width: 400px);
+    @import-once "import\imported-1.less" screen; //this will be ignored
+    @import-once url(import\imported-1.less); //this will be ignored
 
     #namespace {
-      @import-once "import\imported-1.css"; //this will be ignored
+      @import-once "import\imported-1.less"; //this will be ignored
     }
 
 is compiled into:
 
-    @import "import\imported-1.css" handheld and (max-width: 400px);
-    @import "import\imported-1.css" handheld and (max-width: 400px);
-    @import "import\imported-1.css" screen; //this will be ignored
-    @import url(import\imported-1.css); //this will be ignored
-
-    #namespace {
-      @import "import\imported-1.css"; //this will be ignored
+    @media handheld and (max-width: 400px) {
+      // imported-1.less content
     }
 
+Import once of css files works differently:<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+
+@import-once "import\imported-1.css" handheld and (max-width: 400px);
+@import-once "import\imported-1.css" handheld and (max-width: 400px);
+@import-once "import\imported-1.css" screen; //this will be ignored
+@import-once url(import\imported-1.css); //this will be ignored
+
+#namespace {
+  @import-once "import\imported-1.css"; //this will be ignored
+}</code></pre></td><td><pre class="css-output"><code>// CSS output
+
+@import "import\imported-1.css" handheld and (max-width: 400px);
+@import "import\imported-1.css" handheld and (max-width: 400px);
+@import "import\imported-1.css" screen; //this will be ignored
+@import url(import\imported-1.css); //this will be ignored
+
+#namespace {
+  @import "import\imported-1.css"; //this will be ignored
+}</code></pre></td></tr>
+</table>
 
 TODO: ask less.js whether this is how it should be.
 
