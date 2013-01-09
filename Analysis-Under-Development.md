@@ -161,7 +161,7 @@ Import-once of css files works differently:<table class="code-example" cellpaddi
 @import-once url(import\imported-1.css); 
 
 &#35;namespace {
-  @import-once "import\imported-1.css"; //this will be ignored
+  @import-once "import\imported-1.css"; 
 }</code></pre></td><td><pre class="css-output"><code>// CSS output
 @import "import\imported-1.css" screen and (max-width: 400px);
 @import "import\imported-1.css" screen and (max-width: 400px);
