@@ -11,7 +11,7 @@ Attempts to import css and less files are treated differently and so it is impor
 ### CSS File Import
 CSS file import statements remain unchanged during the compilation. However, they may change the location during the compilation. All top-level CSS file import statements are printed at the beginning of the style sheet right after the `charset` declarations.
 
-Sample input compiled by less.js-1.3.3:
+Sample input/output as compiled by less.js-1.3.3:
 <table class="code-example" cellpadding="0">
   <tr><td><pre class="less-example"><code>h1 {
   color: red;
