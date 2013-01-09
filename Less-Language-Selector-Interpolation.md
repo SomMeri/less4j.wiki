@@ -83,7 +83,7 @@ compiles into:
 </code></pre>
 
 ## Illegal Examples and Workarounds
-Selector interpolation is supported only inside element names, class names, ids and as a pseudo class parameters. their usage anywhere else is illegal.
+Selector interpolation is supported only inside element names, class names, ids and as a pseudo class parameters. Their usage anywhere else is illegal.
 
 Illegal selector interpolation, causes compile error: 
 <pre><code>@pseudoClass: ~"nth-child";
