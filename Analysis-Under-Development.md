@@ -125,11 +125,9 @@ importedSelector {
 }</code></pre></td></tr>
 </table>
 
-Finally, if the import statement contains media query and is placed inside a ruleset, @media statement will bubble up as usually:
-
-Example:<table class="code-example" cellpadding="0">
+Finally, if the import statement contains media query and is placed inside a ruleset, @media statement will bubble up as usually:<table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
-#namespace {
+&#35;namespace {
   @import "import\imported-1.less" screen;
 }
 </code></pre></td><td><pre class="css-output"><code>// CSS output
