@@ -55,41 +55,41 @@ First example shows import statement with and without media queries. Import\impo
       color: red;
     }
 
-main file:
+main file as compiled by less.js-1.3.3:
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+h1 {
+  color: red;
+}
 
-    h1 {
-      color: red;
-    }
+@import "import\imported-1.less" handheld and (max-width: 400px);
+@import "import\imported-1.less" screen;
+@import "import\imported-1.less";
 
-    @import "import\imported-1.less" handheld and (max-width: 400px);
-    @import "import\imported-1.less" screen;
-    @import "import\imported-1.less";
-
-    #namespace {
-      @import "import\imported-1.less";
-    }
-
-compiled by less.js-1.3.3:
-
-    h1 {
-      color: red;
-    }
-    @media handheld and (max-width: 400px) {
-      h1 {
-        content: 1;
-      }
-    }
-    @media screen {
-      h1 {
-        content: 1;
-      }
-    }
-    h1 {
-      content: 1;
-    }
-    #namespace h1 {
-      content: 1;
-    }
+#namespace {
+  @import "import\imported-1.less";
+}</code></pre></td><td><pre class="css-output"><code>// CSS output
+h1 {
+  color: red;
+}
+@media handheld and (max-width: 400px) {
+  h1 {
+    content: 1;
+  }
+}
+@media screen {
+  h1 {
+    content: 1;
+  }
+}
+h1 {
+  content: 1;
+}
+#namespace h1 {
+  content: 1;
+}</code></pre>
+</td></tr>
+</table>
 
 Second example shows referencing between imported and main files. Imported file import\needs-main-mixin.less file:
 
@@ -102,28 +102,28 @@ Second example shows referencing between imported and main files. Imported file 
     }
     @variable: 3; // main file contains variable with the same name
 
-main file:
-
-    @variable: 2; // imported file contains variable with the same name
-    .mainMixin() {
-      padding: @variable @variable @variable @variable;
-    }
-    mainSelector {
-      .mainMixin();
-      .importedMixin(); // mixin is defined in imported file 
-    }
-    @import url(import/needs-main-mixin.less);
-
-compiled by less.js-1.3.3:
-
-    mainSelector {
-      padding: 3 3 3 3; // imported file redefined the variable (last definition wins strategy)
-      content: "imported mixin";
-    }
-    importedSelector {
-      padding: 3 3 3 3;
-      content: "imported mixin";
-    }
+main file as compiled by less.js-1.3.3:
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+@variable: 2; // imported file contains variable with the same name
+.mainMixin() {
+  padding: @variable @variable @variable @variable;
+}
+mainSelector {
+  .mainMixin();
+  .importedMixin(); // mixin is defined in imported file 
+}
+@import url(import/needs-main-mixin.less);
+</code></pre></td><td><pre class="css-output"><code>// CSS output
+mainSelector {
+  padding: 3 3 3 3; // imported file redefined the variable (last definition wins strategy)
+  content: "imported mixin";
+}
+importedSelector {
+  padding: 3 3 3 3;
+  content: "imported mixin";
+}</code></pre></td></tr>
+</table>
 
 Finally, if the import statement contains media query and is placed inside a ruleset, @media statement will bubble up as usually:
 
