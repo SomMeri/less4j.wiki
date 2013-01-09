@@ -183,7 +183,19 @@ TODO: ask less.js whether this is how it should be.
 
 
 #### Import-multiple
+Import-multiple statement will be available after 1.4.0 comes out. It imports the same less file any number of times. 
 
+Sample input:
+
+    @import-multiple "import\imported-1.less" handheld and (max-width: 400px);
+    @import-multiple "import\imported-1.less" screen; 
+    @import-multiple url(import\imported-1.less); 
+
+    #namespace {
+      @import-multiple "import\imported-1.less"; 
+    }
+
+compiles into:
 
     @media handheld and (max-width: 400px) {
       // imported-1.less content
@@ -195,9 +207,14 @@ TODO: ask less.js whether this is how it should be.
       // imported-1.less content
     }
 
+#### Import
+The import statement in current less.js acts as `@import-multiple`. This will change in 1.4.0. The import statement will be modified to act as `@import-once`.
 
+#### Combinations 
+TODO
 
 ### Limitations
+TODO import-once and import-multiple on css files
 TODO variables and escaped values
 TODO less4j supports only top-level imports for now.
 
