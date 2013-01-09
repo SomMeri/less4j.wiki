@@ -134,7 +134,27 @@ compiles into:
       }
     }
 
-### Import, Import-once and Import-multiple
+### Import vs Import-once vs Import-multiple
+
+
+#### Import-once
+Import-once statement imports the same file only once. It does not matter whether you place it on style sheet top level or inside a ruleset nor whether it has media query attached to it or not. The same file is included only once.
+
+Sample input:
+
+    @import-once "import\imported-1.less" handheld and (max-width: 400px);
+    @import-once "import\imported-1.less" screen;
+    @import-once "import\imported-1.less";
+
+    #namespace {
+      @import-once "import\imported-1.less";
+    }
+
+compiles into:
+
+    @media handheld and (max-width: 400px) {
+      // imported-1.less content
+    }
 
 
 ### Limitations
