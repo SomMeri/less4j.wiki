@@ -40,7 +40,7 @@ compiled by less.js-1.3.3:
     }
 
 ### Less File Import
-Less file import statements import content of the less file into the main file. All mixins, namespaces, variables etc. are going to be available and can used inside the main file. If the import statement contains also media queries, file content is enclosed in into the body of `@media` statement.
+Content of imported less file is copied into the main file. All mixins, namespaces, variables etc. are going to be available and can used inside the main file. If the import statement contains also media queries, file content is enclosed in into the body of `@media` statement.
 
 Sample input consist of two files. Import\imported-1.less file:
 
