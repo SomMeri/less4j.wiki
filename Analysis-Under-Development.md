@@ -13,7 +13,8 @@ CSS file import statements remain unchanged during the compilation. However, the
 
 Sample input/output as compiled by less.js-1.3.3:
 <table class="code-example" cellpadding="0">
-  <tr><td><pre class="less-example"><code>h1 {
+  <tr><td><pre class="less-example"><code>//LESS input
+h1 {
   color: red;
 }
 
@@ -26,7 +27,8 @@ Sample input/output as compiled by less.js-1.3.3:
   @import "import\imported-1.css";
 }</code></pre>
   </td><td>
-  <pre class="css-output"><code>@import "import\imported-1.css" handheld and (max-width: 400px);
+  <pre class="css-output"><code>//CSS output
+@import "import\imported-1.css" handheld and (max-width: 400px);
 @import "import\imported-1.css" screen;
 @import "import\imported-1.css?id=123";
 @import "import\imported-1.css";
