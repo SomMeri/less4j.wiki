@@ -17,12 +17,10 @@ Sample input/output as compiled by less.js-1.3.3:
 h1 {
   color: red;
 }
-
 @import "import\imported-1.css" handheld and (max-width: 400px);
 @import "import\imported-1.css" screen;
 @import "import\imported-1.css?id=123";
 @import "import\imported-1.css";
-
 #namespace {
   @import "import\imported-1.css";
 }</code></pre>
