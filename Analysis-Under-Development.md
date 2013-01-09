@@ -36,7 +36,7 @@ h1 {
   color: red;
 }
 #namespace {
-  //NOTE: the next import statement does not follow CSS specification
+  //NOTE: not a valid CSS
   @import "import\imported-1.css";
 }
 
