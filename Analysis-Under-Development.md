@@ -112,7 +112,7 @@ main file:
 compiled by less.js-1.3.3:
 
     mainSelector {
-      padding: 3 3 3 3;
+      padding: 3 3 3 3; // imported file redefined the variable (last definition wins strategy)
       content: "imported mixin";
     }
     importedSelector {
