@@ -11,7 +11,78 @@ Attempts to import css and less files are treated differently and so it is impor
 ### CSS File Import
 CSS file import statements remain unchanged during the compilation. However, they may change the location during the compilation. All top-level CSS file import statements are printed at the beginning of the style sheet right after the `charset` declarations.
 
+Sample input:
 
+    h1 {
+      color: red;
+    }
+
+    @import "import\imported-1.css" handheld and (max-width: 400px);
+    @import "import\imported-1.css" screen;
+    @import "import\imported-1.css?id=123";
+    @import "import\imported-1.css";
+
+    #namespace {
+      @import "import\imported-1.css";
+    }
+
+compiled by less.js-1.3.3:
+
+    @import "import\imported-1.css" handheld and (max-width: 400px);
+    @import "import\imported-1.css" screen;
+    @import "import\imported-1.css?id=123";
+    @import "import\imported-1.css";
+    h1 {
+      color: red;
+    }
+    #namespace {
+      @import "import\imported-1.css";
+    }
+
+### Less File Import
+Less file import statements import content of the less file into the main file. All mixins, namespaces, variables etc. are going to be available and can used inside the main file. If the import statement contains also media queries, file content is enclosed in into the body of `@media` statement.
+
+Sample input consist of two files. Import\imported-1.less file:
+
+    h1 {
+      color: red;
+    }
+
+main file:
+
+    h1 {
+      color: red;
+    }
+
+    @import "import\imported-1.less" handheld and (max-width: 400px);
+    @import "import\imported-1.less" screen;
+    @import "import\imported-1.less";
+
+    #namespace {
+      @import "import\imported-1.less";
+    }
+
+compiled by less.js-1.3.3:
+
+    h1 {
+      color: red;
+    }
+    @media handheld and (max-width: 400px) {
+      h1 {
+        content: 1;
+      }
+    }
+    @media screen {
+      h1 {
+        content: 1;
+      }
+    }
+    h1 {
+      content: 1;
+    }
+    #namespace h1 {
+      content: 1;
+    }
 
 TODO variables and escaped values
 TODO less4j supports only top-level imports for now.
