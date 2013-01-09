@@ -169,7 +169,7 @@ Import once of css files works differently:<table class="code-example" cellpaddi
 @import-once "import\imported-1.css" screen; //this will be ignored
 @import-once url(import\imported-1.css); //this will be ignored
 
-#namespace {
+&#35;namespace {
   @import-once "import\imported-1.css"; //this will be ignored
 }</code></pre></td><td><pre class="css-output"><code>// CSS output
 
@@ -178,13 +178,12 @@ Import once of css files works differently:<table class="code-example" cellpaddi
 @import "import\imported-1.css" screen; //this will be ignored
 @import url(import\imported-1.css); //this will be ignored
 
-#namespace {
+&#35;namespace {
   @import "import\imported-1.css"; //this will be ignored
 }</code></pre></td></tr>
 </table>
 
 TODO: ask less.js whether this is how it should be.
-
 
 #### Import-multiple
 Import-multiple statement will be available after 1.4.0 comes out. It imports the same less file any number of times. 
