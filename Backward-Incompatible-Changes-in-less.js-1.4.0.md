@@ -1,6 +1,9 @@
 # Deprecated - Unknown Future
 
 ## Selector Escaping Deprecated 
+The import statement will be modified to act as @import-once https://github.com/cloudhead/less.js/pull/1010
+
+## Selector Escaping Deprecated 
 Selector escaping `(~"h1 @{escapedVariable}")` syntax is deprecated in less.js. They will use `@{escapedVariable}` placed directly in the selector.
 
 Less.js references:
