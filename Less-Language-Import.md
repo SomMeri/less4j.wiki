@@ -17,4 +17,4 @@ As in CSS, the import statement must be followed by a string or url and optional
     @import "import/some-file-1.css" screen and (max-width: 400px);
     @import 'import/some-file-2.less' handheld;
 
-File separator: Less4j supports "/" as file separator on any platform. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
+File separator: Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
