@@ -10,13 +10,13 @@ Less supports three import statements: `@import`, `@import-once` and `@import-mu
 
 As in CSS, the import statement must be followed by a string or url and optional media queries. All these are correct import statements:
 
-    @import url("import/some-file-3.css?id=123");
-    @import-once url('import/some-file-4.less');
-    @import-multiple url(import/some-file-5.css) screen and (max-width: 400px);
+    @import url("import/blue-theme.css?id=123");
+    @import-once url('import/blue-theme.less');
+    @import-multiple url(import/blue-theme.css) screen and (max-width: 400px);
 
-    @import "import/some-file-1.css" screen and (max-width: 400px);
-    @import 'import/some-file-2.less' handheld;
-    @import 'import/some-file-3.less';
+    @import "import/blue-theme.css" screen and (max-width: 400px);
+    @import 'import/blue-theme.less' handheld;
+    @import 'import/blue-theme.less';
 
 Names of files to be imported are always relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less".
 
