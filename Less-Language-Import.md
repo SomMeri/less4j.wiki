@@ -53,11 +53,14 @@ Main file:
 
 compiles into:
 
+    //corresponds to @import-multiple "library.less" screen and (max-width: 400px);
     @media screen and (max-width: 400px) {
       h1 { color: green; }
     }
+    //corresponds to @import-multiple "library.less";
     h1 { color: green; }
     .class {
+      //imported variable was available
       color: #ff0000;
     }
 
