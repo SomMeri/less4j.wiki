@@ -27,6 +27,12 @@ There is only one difference between `@import`, `@import-once` and `@import-mult
 
 The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name.
 
+    @import-once 'lib1.less' handheld; // will be imported
+    @import-once 'lib1.less'; // will be ignored
+
+    @import-once "lib2.less"; // will be imported
+    @import-once url(lib2.less); // will be ignored
+
 The statement `@import-multiple` imports the file whether it was already included or not.
 
 The statement `@import` acts differently before and after 1.4.0. It acts as `@import-multiple` in all older versions and as `@import-once` in all less.js versions after 1.4.0. Current version of less4j supports the older pre-1.4.0 behavior, but this WILL change in the future.
