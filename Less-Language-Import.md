@@ -17,6 +17,8 @@ Names of files to be imported are always relative to current file. If the file "
 
 File separator: Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
 
+Note: the import statement does not support variables as parameters.
+
 ## Css vs Less
 If the file name ends with suffix ".css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. 
 
