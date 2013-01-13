@@ -1,2 +1,6 @@
 Less import statements allow style sheets to import other style sheets. Less supports both CSS and less files import. Imported CSS and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
 
+## Recognizing Css vs Less Imports
+If the file name ends with suffix ".css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name.
+
+Less supports three import statements 
