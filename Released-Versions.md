@@ -1,3 +1,9 @@
+## less4j-0.0.10
+* less file import on style sheet top level.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.9
 New additions:
 * support for CSS3 @viewports,
