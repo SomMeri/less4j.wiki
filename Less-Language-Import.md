@@ -48,7 +48,7 @@ Main file:
     @import-multiple "library.less" screen and (max-width: 400px);
     @import-multiple "library.less";
     .class {
-      color: @importedColor;
+      color: @importedColor; // use imported variable
     }
 
 compiles into:
@@ -60,7 +60,7 @@ compiles into:
     //corresponds to @import-multiple "library.less";
     h1 { color: green; }
     .class {
-      //imported variable was available
+      //use imported variable
       color: #ff0000;
     }
 
