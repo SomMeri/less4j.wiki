@@ -27,18 +27,34 @@ There is only one difference between `@import`, `@import-once` and `@import-mult
 
 The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name.
 
-    @import-once 'lib1.less' handheld; // will be imported
-    @import-once 'lib1.less'; // will be ignored
-
-    @import-once "lib2.less"; // will be imported
-    @import-once url(lib2.less); // will be ignored
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+@import-once 'lib1.css' handheld; // imported
+@import-once 'lib1.css'; // ignored
+@import-once "lib2.css"; // imported
+@import-once url(lib2.css); // ignored
+</code></pre></td><td><pre class="css-output"><code>// CSS output
+@import-once 'lib1.css' handheld; // imported
+// statement was ignored
+@import-once "lib2.css"; // imported
+// statement was ignored
+</code></pre></td></tr>
+</table>
 
 The statement `@import-multiple` imports the file whether it was already included or not.
 
-    @import-multiple 'lib1.less' handheld; // will be imported
-    @import-multiple 'lib1.less'; // will be imported
-
-    @import-multiple "lib2.less"; // will be imported
-    @import-multiple url(lib2.less); // will be imported
+<table class="code-example" cellpadding="0">
+<tr><td><pre class="less-example"><code>// LESS input
+@import-multiple 'lib1.css' handheld; // imported
+@import-multiple 'lib1.css'; // imported
+@import-multiple "lib2.css"; // imported
+@import-multiple url(lib2.css); // imported
+</code></pre></td><td><pre class="css-output"><code>// CSS output
+@import 'lib1.css' handheld;
+@import 'lib1.css';
+@import "lib2.css";
+@import url(lib2.css);
+</code></pre></td></tr>
+</table>
 
 The statement `@import` acts differently before and after 1.4.0. It acts as `@import-multiple` in all older versions and as `@import-once` in all less.js versions after 1.4.0. Current version of less4j supports the older pre-1.4.0 behavior, but this WILL change in the future.
