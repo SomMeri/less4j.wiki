@@ -28,11 +28,11 @@ Css files imports are copied into output as they are, without being modified. Co
 Sample input:
 
     h1 { color: green; }
-    @import-once "import/official-branding.less";
+    @import-once "import/official-branding.css";
 
 Compiles into:
 
-    @import "import/official-branding.less";
+    @import "import/official-branding.css";
     h1 { color: green; }
 
 ### Less
