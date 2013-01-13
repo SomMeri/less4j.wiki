@@ -16,6 +16,7 @@ As in CSS, the import statement must be followed by a string or url and optional
 
     @import "import/some-file-1.css" screen and (max-width: 400px);
     @import 'import/some-file-2.less' handheld;
+    @import 'import/some-file-3.less';
 
 Names of files to be imported are always relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less".
 
