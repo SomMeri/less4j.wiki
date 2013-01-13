@@ -38,7 +38,28 @@ Compiles into:
 ### Less
 Content of imported less file is copied into importing style sheet and compiled together with it. Importing and imported files share all mixins, namespaces, variables and other structures. In addition, if the import statement had media queries, imported content is enclosed in @Media declaration.
 
+Imported "library.less":
+    
+    @importedColor: red;
+    h1 {color: green; }
 
+Main file:
+
+    @import-multiple "library.less" screen and (max-width: 400px);
+    @import-multiple "library.less";
+    .class {
+      color: @importedColor;
+    }
+
+compiles into:
+
+    @media screen and (max-width: 400px) {
+      h1 { color: green; }
+    }
+    h1 { color: green; }
+    .class {
+      color: #ff0000;
+    }
 
 ## Different Import Kinds
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
