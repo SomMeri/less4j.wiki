@@ -8,7 +8,7 @@ In addition, if the import statement lack any suffix at all, the compiler adds "
 ## Syntax
 Less supports three import statements: `@import`, `@import-once` and `@import-multiple` (the last one is available only in 1.4.0). They all share the same syntax.
 
-As in CSS, the import statement must followed by a string or url and optional media queries. All these are correct import statements:
+As in CSS, the import statement must be followed by a string or url and optional media queries. All these are correct import statements:
 
     @import url("import/some-file-3.css?id=123");
     @import-once url('import/some-file-4.less');
