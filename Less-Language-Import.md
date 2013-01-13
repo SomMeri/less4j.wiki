@@ -35,4 +35,10 @@ The statement `@import-once` will not import file that was already imported. It 
 
 The statement `@import-multiple` imports the file whether it was already included or not.
 
+    @import-multiple 'lib1.less' handheld; // will be imported
+    @import-multiple 'lib1.less'; // will be imported
+
+    @import-multiple "lib2.less"; // will be imported
+    @import-multiple url(lib2.less); // will be imported
+
 The statement `@import` acts differently before and after 1.4.0. It acts as `@import-multiple` in all older versions and as `@import-once` in all less.js versions after 1.4.0. Current version of less4j supports the older pre-1.4.0 behavior, but this WILL change in the future.
