@@ -25,25 +25,21 @@ File separator: Less4j supports "/" as file separator on any platform - use it i
 ## Different Import Kinds
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
 
-The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name.
-
-<table class="code-example" cellpadding="0">
+The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 @import-once 'lib1.css' handheld; // imported
 @import-once 'lib1.css'; // ignored
 @import-once "lib2.css"; // imported
 @import-once url(lib2.css); // ignored
 </code></pre></td><td><pre class="css-output"><code>// CSS output
-@import-once 'lib1.css' handheld; // imported
+@import-once 'lib1.css' handheld; 
 // statement was ignored
-@import-once "lib2.css"; // imported
+@import-once "lib2.css"; 
 // statement was ignored
 </code></pre></td></tr>
 </table>
 
-The statement `@import-multiple` imports the file whether it was already included or not.
-
-<table class="code-example" cellpadding="0">
+The statement `@import-multiple` imports the file whether it was already included or not. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 @import-multiple 'lib1.css' handheld; // imported
 @import-multiple 'lib1.css'; // imported
