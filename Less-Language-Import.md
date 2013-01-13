@@ -25,4 +25,11 @@ File separator: Less4j supports "/" as file separator on any platform - use it i
 ## Different Import Kinds
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
 
-The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not.
+The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name.
+
+The statement `@import-multiple` imports the file whether it was already included or not.
+
+The statement `@import` acts differently before and after 1.4.0:
+
+* before 1.4.0: `@import` statement acts as `@import-multiple`,
+* after 1.4.0: `@import` statement acts as `@import-once`.
