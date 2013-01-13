@@ -14,5 +14,5 @@ As in CSS, the import statement must followed by a string or url and optional me
     @import-once url('import/some-file-4.less');
     @import-multiple url(import/some-file-5.css) screen and (max-width: 400px);
 
-    @import "import\some-file-1.css" screen and (max-width: 400px);
-    @import 'import\some-file-2.less' handheld;
+    @import "import/some-file-1.css" screen and (max-width: 400px);
+    @import 'import/some-file-2.less' handheld;
