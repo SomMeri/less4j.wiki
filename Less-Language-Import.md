@@ -5,5 +5,5 @@ If the file name ends with suffix ".css", then the file is considered to be CSS 
 
 In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
-## Import Kinds
+## Syntax
 Less supports three import statements 
