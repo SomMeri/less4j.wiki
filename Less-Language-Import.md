@@ -6,4 +6,13 @@ If the file name ends with suffix ".css", then the file is considered to be CSS 
 In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
 ## Syntax
-Less supports three import statements: `@import`, `@import-once` and `@import-multiple` (the last one is available only in 1.4.0).
+Less supports three import statements: `@import`, `@import-once` and `@import-multiple` (the last one is available only in 1.4.0). They all share the same syntax.
+
+As in CSS, the import statement must followed by a string or url and optional media queries. All these are correct import statements:
+
+    @import url("import/some-file-3.css?id=123");
+    @import-once url('import/some-file-4.less');
+    @import-multiple url(import/some-file-5.css) screen and (max-width: 400px);
+
+    @import "import\some-file-1.css" screen and (max-width: 400px);
+    @import 'import\some-file-2.less' handheld;
