@@ -29,6 +29,9 @@ Just as it is possible to interpolate variables in strings, it is also possible 
 
 Note: interpolated selectors can not be used as mixins.
 
+## Import
+Less import statements allow style sheets to import other style sheets. Less supports both CSS and less files import. Imported CSS and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
+
 ## Other Compiler Features
 Less compilers performs few additional output optimizations. Those are described in [Other Compiler Features](https://github.com/SomMeri/less4j/wiki/_new?wiki[name]=Less%20Language%20Other%20Compiler%20Features) wiki page.
 
