@@ -23,6 +23,17 @@ If the file name ends with suffix ".css", then the file is considered to be CSS 
 In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
 ### Css
+Css files imports are copied into output as they are, without being modified. Compilation process makes only one change: top level css file imports are moved on top of the sheet, right after @charset declarations. 
+
+Sample input:
+
+    h1 { color: green; }
+    @import-once "import/official-branding.less";
+
+Compiles into:
+
+    @import "import/official-branding.less";
+    h1 { color: green; }
 
 ### Less
 
