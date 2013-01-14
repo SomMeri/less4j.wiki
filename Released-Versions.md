@@ -1,3 +1,6 @@
+## less4j-0.0.11
+Bugfix release, no new features.
+
 ## less4j-0.0.10
 * less file import on style sheet top level.
 
