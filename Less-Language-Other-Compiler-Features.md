@@ -27,8 +27,6 @@ Two declarations are considered equal if they would result in exactly the same l
       padding: /* different */ 2;
     }
 
-Only declarations in rulesets are optimized this way, font-face declarations are kept as they are.
-
 ## Cycle Detection For Variables
 As variable can reference any variable accessible in its scope, it is possible to create variable cycles:
 
