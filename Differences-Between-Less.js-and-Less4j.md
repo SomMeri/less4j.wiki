@@ -263,6 +263,20 @@ Example:
 &nbsp;&nbsp;...
 }</code></pre>
 
+### Whitespaces in Empty Media 
+Empty media bodies are printed differently by less4j and less.js
+
+Less4j:
+
+    @media screen {
+    }
+
+Less.js:
+
+    @media screen {
+       
+    }
+
 ## Selector Ending With Combinator
 If the selector ends up with a combinator, less.js ignores the last combinator. Less4j throws an exception on it. 
 
