@@ -76,4 +76,27 @@ compiles into:
       }
     }
 
+Any media type can describe multiple mediums. If this is the case, then each medium described by inner media type is combined with each medium described by outer media:
 
+    @media print, screen { 
+      .class {
+        // ... whatever ...
+        @media (max-width: 117px), (max-device-aspect-ratio: 1367/768) {
+          margin: 1 1 1 1;
+        }
+      }
+    }
+
+compiles into:
+
+    @media print, handheld {
+      .class {
+        // ... whatever ...  
+      }
+    }
+    @media print and (max-width: 117px), handheld and (max-width: 117px), 
+    print and (max-device-aspect-ratio: 1367/768), handheld and (max-device-aspect-ratio: 1367/768) {
+     .class {
+        margin: 1 1 1 1;
+      }
+    }
