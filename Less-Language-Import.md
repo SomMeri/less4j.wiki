@@ -16,9 +16,7 @@ The import statement must be followed by a string or url expression and can have
     @import 'import/blue-theme.less' handheld;
     @import 'import/blue-theme.less';
 
-Names of files to be imported are always relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less".
-
-File separator: Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
+File names are relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less". Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
 
 Note: the import statement does not support variables as parameters.
 
