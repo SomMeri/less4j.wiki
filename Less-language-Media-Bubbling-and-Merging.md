@@ -115,7 +115,7 @@ Sample input:
       }
     }
 
-Less.js output: 
+Less.js generated style sheet: 
 
     @media print and screen and (max-width: 117px) {
       .class {
@@ -123,7 +123,7 @@ Less.js output:
       }
     }
 
-Less4j output:
+Less4j generated style sheet:
 
     @media print and (max-width: 117px) {
       .class {
