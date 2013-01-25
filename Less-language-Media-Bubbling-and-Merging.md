@@ -56,7 +56,7 @@ Sample input:
       .class {
         margin: 3 3 3 3;
         color: black;
-        @media (max-width: 117px) {
+        @media (max-width: 117px) { // margin should be smaller in small media
           margin: 1 1 1 1;
         }
       }
@@ -70,7 +70,7 @@ compiles into:
         color: black;
       }
     }
-    @media print and (max-width: 117px) {
+    @media print and (max-width: 117px) { // margin should be smaller in small media
       .class {
         margin: 1 1 1 1;
       }
