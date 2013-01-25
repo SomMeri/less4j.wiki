@@ -6,20 +6,22 @@ Media types nested into rulesets "bubble" on top of style sheet, collect all sel
 Example input:
 
     #a {
-      @media screen { 
-        color: green;
-      }
       color: blue;
+      padding: 2 2 2 2;
+      @media print { // print color should be different 
+        color: black;
+      }
     }
 
 compiles into:
 
     #a {
       color: blue;
+      padding: 2 2 2 2;
     }
-    @media screen {
+    @media print { // all is good except the color
       #a {
-        color: green;
+        color: black;
       }
     }
 
