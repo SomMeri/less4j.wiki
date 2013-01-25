@@ -103,7 +103,7 @@ compiles into:
 
 Note: CSS specification allows only one media type inside each media query. That media type can be followed by any number of media expressions joined by "and". If inner media type starts with a media type, resulting less style sheet is invalid. Such input is treated differently by less4j and less.js. 
 
-Less.js combines inner and outer media queries as they are and thus produce invalid CSS. Less4j ignore media type in inner media query and produce a warning.
+Less.js combines inner and outer media queries as they are and thus produce invalid CSS. Less4j ignores media type in inner media query and produces a warning.
 
 Sample input:
 
