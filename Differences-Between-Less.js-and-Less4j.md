@@ -323,3 +323,34 @@ Workaround for less.js:
 
 ## Duplicate Declaration Detection
 Less.js does not detect duplicate declarations inside body of @viewport. Less4j detects them and leaves only the last declaration in place.
+
+## Media Merging
+CSS specification allows only one media type inside each media query. That media type can be followed by any number of media expressions joined by "and". 
+
+Media merging uses `and` to combine queries of nested media declarations. This leads to invalid css if inner media query starts with media type. Such input is treated differently by less4j and less.js. 
+
+Sample input:
+
+    @media print { 
+      .class {
+        @media screen and (max-width: 117px){
+          margin: 1 1 1 1;
+        }
+      }
+    }
+
+Less.js combines inner and outer media queries as they are and thus produce invalid CSS: 
+
+    @media print and screen and (max-width: 117px) {
+      .class {
+        margin: 1 1 1 1;
+      }
+    }
+
+Less4j ignores media type in inner media query and produces a warning.:
+
+    @media print and (max-width: 117px) {
+      .class {
+        margin: 1 1 1 1;
+      }
+    }
