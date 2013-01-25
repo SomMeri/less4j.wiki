@@ -1,4 +1,4 @@
-Less import statements allow style sheets to import both CSS and less style sheets. Imported CSS and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
+Less import statements allow style sheets to import both CSS and less style sheets. However, imported CSS and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
 
 ## Syntax
 Less supports three import statements: `@import`, `@import-once` and `@import-multiple` (the last one is available only in 1.4.0). They all share the same syntax.
