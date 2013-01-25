@@ -23,6 +23,28 @@ compiles into:
       }
     }
 
+It is also possible to nest rulesets inside nested media:
+
+    #a {
+      @media screen { 
+        nested {
+          color: green;
+        }
+      }
+      color: blue;
+    }
+
+compiles into:
+
+    #a {
+      color: blue;
+    }
+    @media screen {
+      #a nested {
+        color: green;
+      }
+    }
+
 TODO nested ruleset example
 
 TODO example with mixin
