@@ -4,7 +4,7 @@ Less import statements allow style sheets to import both CSS and less style shee
 Less supports three import statements: 
 * `@import`, 
 * `@import-once`, 
-* `@import-multiple` - available only since 1.4.0). 
+* `@import-multiple` - available only since 1.4.0. 
 
 The import statement must be followed by a string or url expression and can have media queries. All these are correct import statements:
 
