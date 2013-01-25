@@ -76,7 +76,7 @@ compiles into:
       }
     }
 
-Any media type can describe multiple mediums. If this is the case, then each medium described by inner media type is combined with each medium described by outer media:
+Any media can describe multiple mediums. If this is the case, then each medium query described by inner media type is combined with each medium query described by outer media:
 
     @media print, screen { 
       .class {
@@ -100,3 +100,5 @@ compiles into:
         margin: 1 1 1 1;
       }
     }
+
+Note: CSS speci
