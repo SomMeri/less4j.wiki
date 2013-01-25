@@ -6,7 +6,7 @@ Less supports three import statements:
 * `@import-multiple` - available only since 1.4.0. 
 
 ## Syntax
-The import syntax is exactly the same as described by css specification. Import statement must be followed by string or url containing location of file to be imported and can have media queries:
+The import syntax is exactly the same as described by css specification. Import statement must be followed by string or url containing location of file to be imported and can have media queries. File location must be written either inside string or url, neither variables, nor functions nor any other expression types are supported.
 
     @import url("import/blue-theme.css?id=123");
     @import-once url('import/blue-theme.less');
@@ -19,8 +19,6 @@ The import syntax is exactly the same as described by css specification. Import 
 File names are relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less". 
 
 Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
-
-Note: the import statement does not support variables as parameters.
 
 ## Css vs Less
 If the file name ends with suffix ".css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
