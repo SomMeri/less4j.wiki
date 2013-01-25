@@ -8,7 +8,7 @@ Example input:
     #a {
       color: blue;
       padding: 2 2 2 2;
-      @media print { // print color should be different 
+      @media print { // all is good except the color
         color: black;
       }
     }
