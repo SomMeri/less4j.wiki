@@ -1,5 +1,8 @@
 # Deprecated - Unknown Future
 
+## Operations are interpreted only if enclosed in brackets
+https://github.com/cloudhead/less.js/pull/1151
+
 ## Import Statement
 The import statement will be modified to act as @import-once https://github.com/cloudhead/less.js/pull/1010
 
