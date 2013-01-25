@@ -6,7 +6,7 @@ Less supports three import statements:
 * `@import-once`, 
 * `@import-multiple` - available only since 1.4.0). 
 
-The import statement must be followed by a string or url and can have media queries. All these are correct import statements:
+The import statement must be followed by a string or url expression and can have media queries. All these are correct import statements:
 
     @import url("import/blue-theme.css?id=123");
     @import-once url('import/blue-theme.less');
