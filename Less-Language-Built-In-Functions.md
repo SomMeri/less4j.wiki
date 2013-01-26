@@ -3,14 +3,14 @@ Functions names are case sensitive, you have to use lower case letters.
 # Strings
 A list of supported strings and escaping functions ported into less4j.
 
-## Escape
+###Escape
 The escape function `escape(string)` takes string as an argument and converts it into URI. Most special characters are encoded it into their UTF-8 `%xx`format. However, the function does not encode characters that might be legitimately used in URI e.g., `,/?@&+'~!$`. Space is encoded as `%20`.
 
 Example: `escape("question: ?")` returns `question%3A%20?`;
 
 Function behavior on non-string parameters is not defined. In practice, color arguments return `undefined` and all other kinds of arguments are returned back as their are.
 
-## E
+###E
 The e function `e(string)` is very similar to [values escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping). It takes string as a parameter and return it as is, but without quotes. Only strings, escaped values and numbers are allowed as parameters. Anything else returns an error.
 
 Examples:
@@ -19,7 +19,7 @@ Examples:
 * `declaration: e("question: ?");` compiles into `declaration: question: ?;`
 * `declaration: e(11+22);` compiles into `declaration: 33;`
 
-## Format
+###Format
 The format function `%("format", arguments ...)` formats a string. The first argument is string with placeholders. All placeholders start with percentage symbol `%` followed by letter `s`,`S`,`d`,`D`,`a`, or `A`. Remaining arguments contain expressions to replace placeholders. If you need to print the percentage symbol, escape it by another percentage `%%`.
 
 Use uppercase placeholders if you need to escape special characters into their utf-8 escape codes. 
@@ -52,7 +52,7 @@ Note: the function always returns double quoted string. However, the first argum
 # Math
 Less contains four built-in math functions: percentage, round, ceil, floor. 
 
-## Percentage
+###Percentage
 The function `percentage(number)` converts doubles into their corresponding percentage values. The parameter is multiplied by 100 and its units are changed into %. For example, the input 0 is converted to 0%, 0.3 is converted to 30% and so on. If the parameter is a string, the function attempts to convert it into a number first. If it does not succeed or a parameter is neither a number nor a string, the function returns `NaN%` and produces a warning.
 
 Sample input:
@@ -77,7 +77,7 @@ compiles into:
   padding7: 130%;
 }</code></pre>
 
-## Round
+###Round
 The function `round(number)` returns the closest integer to the argument. If it is a tie, the function rounds up. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
 Sample input:
@@ -97,7 +97,7 @@ compiles into:
 </code></pre>
 
 Returns the closest long to the argument, with ties rounding up. 
-## Floor
+###Floor
 The function `floor(number)` returns the closest integer value lower then the argument. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
 Sample input:
@@ -116,7 +116,7 @@ compiles into:
 }
 </code></pre>
 
-## Ceil
+###Ceil
 The function `ceil(number)` returns the closest integer value higher then the argument. Units are are left as they are. If the parameter is not a number, the function reports an error. 
 
 Sample input:
@@ -134,3 +134,244 @@ compiles into:
   padding3: 3px;
 }
 </code></pre>
+###sqrt
+Calculates square root of a number. Keeps units as they are.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    sqrt(25cm)
+
+Output:
+
+    5cm
+	
+Example:
+
+    sqrt(18.6%)
+
+Output:
+
+    4.312771730569565%;
+
+###abs
+Calculates absolute value of a number. Keeps units as they are.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    abs(25cm)
+
+Output:
+
+    25cm
+	
+Example:
+
+    abs(-18.6%)
+
+Output:
+
+    18.6%;
+
+
+###sin
+Calculates sine function. Assumes radians on numbers without units.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    sin(1); // sine of 1 radian
+    sin(1deg); // sine of 1 degree
+    sin(1grad); // sine of 1 gradian
+
+Output:
+
+    0.8414709848078965; // sine of 1 radian
+    0.01745240643728351; // sine of 1 degree
+    0.015707317311820675; // sine of 1 gradian
+
+###asin
+Calculates arcsine (inverse of sine) function. Returns number in radians e.g. a number between -&pi;/2 and &pi;/2.
+
+Parameters:
+
+* `number`: A floating point number from [-1, 1] interval.
+
+Returns: `number`
+
+Example:
+
+    asin(-0.8414709848078965)
+    asin(0) 
+    asin(2)
+
+Output:
+
+    -1rad
+    0rad
+    NaNrad
+
+###cos
+Calculates cosine function. Assumes radians on numbers without units.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    cos(1) // cosine of 1 radian
+    cos(1deg) // cosine of 1 degree
+    cos(1grad) // cosine of 1 gradian
+
+Output:
+
+    0.5403023058681398 // cosine of 1 radian
+    0.9998476951563913 // cosine of 1 degree
+    0.9998766324816606 // cosine of 1 gradian
+
+###acos
+Calculates arccosine (inverse of cosine) function. Returns number in radians e.g. a number between 0 and &pi;.
+
+Parameters:
+
+* `number`: A floating point number from [-1, 1] interval.
+
+Returns: `number`
+
+Example:
+
+    acos(0.5403023058681398)
+    acos(1) 
+    acos(2)
+
+Output:
+
+    1rad
+    0rad
+    NaNrad
+
+###tan
+Calculates tangent function. Assumes radians on numbers without units.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    tan(1) // tangent of 1 radian
+    tan(1deg) // tangent of 1 degree
+    tan(1grad) // tangent of 1 gradian
+
+Output:
+
+    1.5574077246549023 // tangent of 1 radian
+    0.017455064928217585 // tangent of 1 degree
+    0.015709255323664916 // tangent of 1 gradian
+
+###atan
+Calculates arctangent (inverse of tangent) function. Returns number in radians e.g. a number between -&pi;/2 and &pi;/2.
+
+Parameters:
+
+* `number`: A floating point number.
+
+Returns: `number`
+
+Example:
+
+    atan(-1.5574077246549023)
+    atan(0)
+    round(atan(22), 6) // arctangent of 22 rounded to 6 decimal places
+
+Output:
+
+    -1rad
+    0rad
+    1.525373rad;
+
+###pi
+Returns &pi; (pi);
+
+Parameters:
+
+* none
+
+Returns: `number`
+
+Example:
+
+    pi()
+
+Output:
+
+    3.141592653589793
+
+###pow
+Returns the value of the first argument raised to the power of the second argument. Returned value has the same dimention as the first parameter and the dimension of the second parameter is ignored.
+
+Parameters:
+
+* `number`: base -a floating point number.
+* `number`: exponent - a floating point number.
+
+Returns: `number`
+
+Example:
+
+    pow(0cm, 0px)
+    pow(25, -2)
+    pow(25, 0.5)
+    pow(-25, 0.5)
+    pow(-25%, -0.5)
+
+Output:
+
+    1cm
+    0.0016
+    5
+    NaN
+    NaN%
+
+###mod
+Returns the value of the first argument modulus second argument. Returned value has the same dimention as the first parameter, the dimension of the second parameter is ignored. The function is able to handle also negative and floating point numbers.
+
+Parameters:
+
+* `number`: a floating point number.
+* `number`: a floating point number.
+
+Returns: `number`
+
+Example:
+
+    mod(0cm, 0px)
+    mod(11cm, 6px);
+    mod(-26%, -5);
+
+Output:
+
+    NaNcm;
+    5cm
+    -1%;
