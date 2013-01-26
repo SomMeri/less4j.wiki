@@ -50,7 +50,6 @@ compiles into:
 Note: the function always returns double quoted string. However, the first argument of the format function can use any type of quotes and can represent also escaped value.
  
 # Math
-Less contains four built-in math functions: percentage, round, ceil, floor. 
 
 ###Percentage
 The function `percentage(number)` converts doubles into their corresponding percentage values. The parameter is multiplied by 100 and its units are changed into %. For example, the input 0 is converted to 0%, 0.3 is converted to 30% and so on. If the parameter is a string, the function attempts to convert it into a number first. If it does not succeed or a parameter is neither a number nor a string, the function returns `NaN%` and produces a warning.
