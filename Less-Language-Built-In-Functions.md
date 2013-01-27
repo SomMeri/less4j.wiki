@@ -413,3 +413,48 @@ Output:
 
     9000ms
     140mm
+
+### Extract
+Extracts i-th member of a list. TODO detailed description
+
+# Color functions
+TODO detailed description to all of them
+
+ * rgb,
+ * rgba,
+ * argb,
+ * hsl,
+ * hsla,
+ * hsv,
+ * hsva,
+ * hue,
+ * saturation,
+ * lightness,
+ * red,
+ * green,
+ * blue,
+ * alpha,
+ * luma,
+ * saturate,
+ * desaturate,
+ * lighten,
+ * darken,
+ * fadein,
+ * fadeout,
+ * fade,
+ * spin,
+ * mix,
+ * greyscale,
+ * contrast,
+ * multiply,
+ * screen,
+ * overlay,
+ * softlight,
+ * hardlight,
+ * difference,
+ * exclusion,
+ * average,
+ * negation,
+ * tint,
+ * shade.
+
