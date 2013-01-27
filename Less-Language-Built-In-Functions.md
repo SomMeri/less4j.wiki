@@ -377,6 +377,34 @@ Output:
 
 # Miscellaneous Functions
 
+###Convert
+Converts numbers from one type into another. First argument contains number with units and second argument contains units. If both units are compatible, the number is converted. If they are not compatible, function returns first argument without modifying it.
+
+Compatible unit groups:
+* lengths: `m`, `cm`, `mm`, `in`, `pt` and `pc`,
+* time: `s` and `ms`, 
+* angle: `rad`, `deg`, `grad` and `turn`.
+
+
+Parameters:
+
+* `number`: a floating point number with units.
+* `identifier`, `string` or `escaped value`: units
+
+Returns: `number`
+
+Example:
+
+    convert(9s, "ms")
+    convert(14cm, mm)
+    convert(8, mm) // incompatible unit types
+
+Output:
+
+    9000ms
+    140mm
+    8
+
 ### Color
 Converts a string into a number. TODO detailed description
 
