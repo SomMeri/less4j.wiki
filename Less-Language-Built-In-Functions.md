@@ -405,6 +405,26 @@ Output:
     140mm
     8
 
+### Unit 
+Returns number with different units. Only units are changed, number itself is not converted.
+
+Parameters:
+
+* `number`: a floating point number with units.
+* `identifier` or `escaped value`: units
+
+Returns: `number`
+
+Example:
+
+    unit(9s, ~"ms")
+    unit(-9, m)
+
+Output:
+
+    9ms
+    -9m
+
 ### Color
 Converts a string into a number. TODO detailed description
 
@@ -415,19 +435,6 @@ Example:
 Output:
 
     #445566
-
-### Unit 
-Returns number with different units. TODO detailed description
-
-Example:
-
-    unit(14px, ~"%")
-    unit(14px, cm)
-
-Output:
-
-    14%
-    14cm
 
 ### Extract
 Extracts i-th member of a list. TODO detailed description
