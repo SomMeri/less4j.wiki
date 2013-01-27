@@ -406,12 +406,12 @@ Output:
     8
 
 ### Unit 
-Returns number with different units. Only units are changed, number itself is not converted.
+Returns number with different units. Only units are changed, number itself is not converted. The function assumes that second parameter contains valid unit type.
 
 Parameters:
 
 * `number`: a floating point number with units.
-* `identifier` or `escaped value`: units
+* `identifier` or `escaped value`: units.
 
 Returns: `number`
 
