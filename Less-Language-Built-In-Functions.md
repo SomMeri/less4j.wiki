@@ -429,19 +429,6 @@ Output:
     14%
     14cm
 
-### Convert
-Converts between various unit types. TODO detailed description
-
-Example:
-
-    convert(9s, ms);
-    convert(14cm, mm);
-
-Output:
-
-    9000ms
-    140mm
-
 ### Extract
 Extracts i-th member of a list. TODO detailed description
 
