@@ -374,3 +374,42 @@ Output:
     NaNcm;
     5cm
     -1%;
+
+# Miscellaneous Functions
+
+### Color
+Converts a string into a number. TODO detailed description
+
+Example:
+
+    color("#445566")
+
+Output:
+
+    #445566
+
+### Unit 
+Returns number with different units. TODO detailed description
+
+Example:
+
+    unit(14px, ~"%")
+    unit(14px, cm)
+
+Output:
+
+    14%
+    14cm
+
+### Convert
+Converts between various unit types. TODO detailed description
+
+Example:
+
+    convert(9s, ms);
+    convert(14cm, mm);
+
+Output:
+
+    9000ms
+    140mm
