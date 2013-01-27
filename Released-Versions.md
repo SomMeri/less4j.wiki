@@ -1,3 +1,12 @@
+## less4j-0.0.12
+* less.js built-in functions,
+* font-face supports less language features (variables, mixins, ...),
+* media queries bubbling and merging,
+* abstract less source and url based less source for more flexible import files loading.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.11
 Bugfix release, no new features.
 
