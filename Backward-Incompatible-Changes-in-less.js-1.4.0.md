@@ -3,6 +3,12 @@
 ## Operations are interpreted only if enclosed in brackets
 https://github.com/cloudhead/less.js/pull/1151
 
+Some of related issues:
+* https://github.com/cloudhead/less.js/issues/654
+* https://github.com/cloudhead/less.js/issues/600
+* https://github.com/cloudhead/less.js/issues/974
+* https://github.com/cloudhead/less.js/issues/1116#issuecomment-12338538
+
 ## Import Statement
 The import statement will be modified to act as @import-once https://github.com/cloudhead/less.js/pull/1010
 
