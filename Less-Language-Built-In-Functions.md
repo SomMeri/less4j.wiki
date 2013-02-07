@@ -1,4 +1,27 @@
-Functions names are case sensitive, you have to use lower case letters. 
+Less contains several build-in functions. All their names are case sensitive, you have to use lower case letters. If you use a function with wrong parameter, the function will report either an error or warning.  
+
+Css3 contains both filter functions and general purpose functions. In addition, some browser vendors created their own functions on top of css3 specification. If less4j detects css3 function of vendor specific functions, it will evaluate only its parameters. The functions itself will be left unmodified.
+
+Css3 functions detection:
+* If the function name contains either : or ., then it is considered a css3 function and is not evaluated.
+* Functions using named parameters (name=value) are considered css3 functions.
+* If there is a name clash between css3 and less function, less4j will use parameters types to distinguish between them. 
+
+Known name clashes:
+* saturate(&lt;number&gt; | &lt;percentage&gt;)
+* alpha(&lt;number&gt; | &lt;percentage&gt;)
+* contrast(&lt;number&gt; | &lt;percentage&gt;)
+
+Example saturation:
+
+    @saturation: 10;
+    filter-1: saturate(@saturation); // css3 version takes number or percentage as parameter
+    filter-2: saturate(#29332f, 20%); // less version has two parameters
+
+Compiles into:
+
+    filter-1: saturate(10); // parameter was evaluated, function was not
+    filter-2: #203c31; // function was evaluated
 
 # Strings
 A list of supported strings and escaping functions ported into less4j.
