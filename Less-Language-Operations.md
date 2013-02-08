@@ -18,25 +18,37 @@ Example:
 * Output: `property: 4px`
 
 ## Colors
-Colors are split into their red, green and blue dimensions and the operation is applied to each dimension separately. E.g., if the user added two colors, then the green dimension of the result is equal to sum of green dimensions of input colors. The same goes for red and blue dimensions.
+Colors are split into their red, green, blue and alpha dimensions. The operation is applied to each color dimension separately. E.g., if the user added two colors, then the green dimension of the result is equal to sum of green dimensions of input colors. The same goes for red and blue dimensions.
+
+Alpha is treated differently. No matter what the operations is, colors alphas are always added together.
 
 Example:
 * Input: `color: #112233 + #010203;`
 * Output: `color: #122436;`
 
-An operation on two colors always produces valid color. If some dimension of the result ends up being bigger than 'ff' or smaller than '00', the dimension is rounded to either 'ff' or '00'.
+Example with alpha:
+* Input: `color: rgba(4, 5, 6, 0.2) - rgba(1, 2, 3, 0.1);`
+* Output: `color: rgba(3, 3, 3, 0.30000000000000004);` // the rounding error in the end is the same as less.js has and unimportant
+
+An operation on two colors always produces valid color. If some color dimension of the result ends up being bigger than 'ff' or smaller than '00', the dimension is rounded to either 'ff' or '00'. If alpha ends up being bigger than '1.0' or smaller than '0.0', the alpha is rounded to either '1.0' or '0.0'.
 
 Example:
 * Input1: `color: #fe01fe + #040404;;`
 * Output1: `color: #ff05ff;`
 * Input2: `color: #01fe01 - #040404;`
 * Output2: `color: #00fa00;`
+* Input3: `color: rgba(1, 2, 3, 0.9) * rgba(4, 5, 6, 0.8);` 
+* Output3: `color: #040a12;` // 0.9+0.8=1.7 It is then rounded to 1 which is the same as no alpha.
 
-An operation between color and number results in color too. Similarly to the previous case, the number is applied to each dimension separately. Operations between colors and numbers have two limitations: it is impossible to subtract a color from the number and it is impossible to divide a number by a color.
+An operation between color and number results in color too. Similarly to the previous case, the number is applied to each dimension separately. The only exception is alpha. No matter what number and what operations, the results is always no alpha (e.g. alpha=1). Operations between colors and numbers have two limitations: it is impossible to subtract a color from the number and it is impossible to divide a number by a color.
 
 Example:
 * Input: `color: #112233 + 4;`
 * Output: `color: #152637;`
+
+Example with alpha:
+* Input: `color: rgba(4, 5, 6, 0.2) + 0.6;` 
+* Output: `color: ##050607;` // alpha resulted in 1 
 
 Incorrect Less:
 * Input: `color: 4 - #112233;`
