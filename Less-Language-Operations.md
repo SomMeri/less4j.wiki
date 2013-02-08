@@ -48,7 +48,7 @@ Example:
 
 Example with alpha:
 * Input: `color: rgba(4, 5, 6, 0.2) + 0.6;` 
-* Output: `color: ##050607;` // alpha resulted in 1 
+* Output: `color: #050607;` // alpha resulted in 1 
 
 Incorrect Less:
 * Input: `color: 4 - #112233;`
