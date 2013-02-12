@@ -408,7 +408,7 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 </code></pre>
 
 ### Boolean Functions
-This feature was not implemented yet.
+TODO: document this and create appropriate links
 
 ## Pattern Matching
 Pattern matching is guards predecessor. Its purpose is similar: turn on and off mixins depending on some condition. Any parameter in mixin declaration can be replaced by a pattern. A pattern must be a simple expression: an identifier, a string, a color or a number. Pattern empowered mixin is used the same way as regular mixin. Less then compares supplied values against declared patterns and use it only if they match.
