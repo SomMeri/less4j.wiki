@@ -321,11 +321,11 @@ result:
 ### Comparison Operators
 Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare either numbers or identifiers. It is unable to compare string and colors. Remaining four operators work only with numbers.
 
-In addition, numbers comparison ignores suffixes and types. Only the number part is important:
+In addition, operators: '&gt;', '&gt;=', '=&lt;' and  '&lt;' comparison ignores suffixes and types. Only the number part is important:
 <pre><code>.mixin(@var) when (@var&lt;10%) {
 &nbsp;&nbsp;declare: percents;
 }
-.mixin(@var) when (@var=4px) {
+.mixin(@var) when (@var<5px) {
 &nbsp;&nbsp;declare: pixels;
 }
 #tryNumber {
@@ -339,6 +339,8 @@ result:
 &nbsp;&nbsp;declare: pixels;
 }
 </code></pre>
+
+TODO: Operator '=' behave differently. It compares also dimensions. In addition dimension less number is can be compared to the one with the dimension.
 
 Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
