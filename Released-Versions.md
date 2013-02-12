@@ -1,3 +1,16 @@
+## less4j-0.0.13
+* support for unicode range in font-face,
+* support for ms filter functions,
+* solved name clashes between filter and built-in functions,
+* validations and comments in structures with bodies (media, ruleset, page, ...),
+* the '=' operator compares only numbers with the same dimension and numbers with no dimension.
+
+Special remark:
+* less4j-0.0.13 compiles twitter bootstrap the same way as less-1.3.3.js.
+
+Notes:
+* 1: the range of allowed mixins names is more limited then the one in less.js.
+
 ## less4j-0.0.12
 * less.js built-in functions,
 * font-face supports less language features (variables, mixins, ...),
