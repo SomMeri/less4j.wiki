@@ -2,7 +2,7 @@
 * support for unicode range in font-face,
 * support for ms filter functions,
 * solved name clashes between filter and built-in functions,
-* validations and comments in structures with bodies (media, ruleset, page, ...),
+* fixed validations and comments in structures with bodies (media, ruleset, page, ...),
 * the '=' operator compares only numbers with the same dimension and numbers with no dimension.
 
 Special remark:
