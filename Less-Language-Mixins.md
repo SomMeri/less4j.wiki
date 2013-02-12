@@ -340,7 +340,7 @@ result:
 }
 </code></pre>
 
-TODO: Operator '=' behave differently. It compares also dimensions. In addition dimension less number is can be compared to the one with the dimension.
+Operator '=' behaves differently. It compares also dimensions and they must match perfectly. In addition, a number without explicit dimension can be compared to the one with the dimension.
 
 Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
