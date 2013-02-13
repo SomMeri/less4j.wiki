@@ -18,7 +18,7 @@ compiles into:
     }
 
 ## Difference Between Less.js and Less4j
-Less.js does not support partially replaces media queries. Following input is illegal in less.js:
+Less.js does not support partially replaced media queries. Following input is illegal in less.js:
 
     @partial: ~"(max-width: 600px)";
     @media screen and @partial {
