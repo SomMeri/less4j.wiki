@@ -86,7 +86,8 @@ compiles into:
 }
 </code></pre>
 
-Nested mixin can have leading combinator. The declaration of `.mixin` inside the `#theme` is valid:
+### Nested Mixins
+Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
 <pre><code>#theme {
   // declare mixin
   > .mixin {
@@ -103,6 +104,16 @@ compiles into:
 }
 #theme > .mixin {
   background-color: grey;
+}
+</code></pre>
+
+Nested mixins are not allowed to have appender on any other place then beginning. This is illegal:
+<pre><code>#nested {
+  .nested & {
+    declaration: nested;
+  } 
+
+  .nested(); // illegal line - .nested is undefined
 }
 </code></pre>
 
