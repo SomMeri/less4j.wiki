@@ -1,3 +1,11 @@
+## Top Level Sorting and Removal
+According to css specification, style sheet can have only one `@charset` declaration. In addition, css elements must be in following order:
+* `@charset` statement,
+* `@import` statements,
+* anything else.
+
+Compiler enforce there rules by sorting top level declarations and removing all unnecessary `@charset` declarations.
+
 ## Duplicate Declarations Detection
 If the ruleset contains the same declaration twice, only the last one is printed. 
 
