@@ -124,10 +124,15 @@ Parameters are either *semicolon* or *comma* separated and look like ordinary va
  - without default values: `.name(@param1; @param2; ...; param)`,
  - with default value: `.name(@param1: red; @param2: 4; ...; param: "http://www.google.com")`.
 
-It is recommended to use *semicolon*. The symbol comma has double meaning: it can be interpreted either as a mixin parameters separator or CSS list separator. Using comma as mixin separator makes it impossible to create comma separated lists as an argument.
+It is recommended to use *semicolon*. The symbol comma has double meaning: it can be interpreted either as a mixin parameters separator or CSS list separator. Using comma as mixin separator makes it impossible to create comma separated lists as an argument. On the other hand, if the compiler sees at least one semicolon inside a mixin call or declaration, the compiler assumes that arguments are separated by semicolons and all commas belong to css lists:
+
+ - two arguments and each contains comma separated list: `.name(1, 2, 3; something, else)`,
+ - three arguments and each contains one number: `.name(1, 2, 3)`,
+ - use dummy semicolon to create mixin call with one argument containing comma separated css list: `.name(1, 2, 3;)`,
+ - comma separated default value: `.name(@param1: red, blue;)`.
 
 Declare and use mixin with three parameters. Last parameter is optional:
-<pre><code>.mixin(@color, @padding, @margin: 2) {
+<pre><code>.mixin(@color; @padding; @margin: 2) {
 &nbsp;&nbsp;color: @color;
 &nbsp;&nbsp;padding: @padding;
 &nbsp;&nbsp;margin: @margin @margin @margin @margin;
