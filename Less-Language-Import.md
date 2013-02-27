@@ -21,7 +21,7 @@ File names are relative to current file. If the file "/data/main.less" contains 
 Less4j supports "/" as file separator on any platform - use it if you want to compile the same way anywhere. In addition, it supports whatever file separator is standard on platform it runs on. E.g., you have to use "/" on linux and either "/" or "\" on windows. 
 
 ## Css vs Less
-If the file name ends with suffix ".css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
+If the file name ends with suffix ".css" or "/css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
 ### Css
 Css files import statements are copied into output as they are, without being modified. Compilation process makes only one change: top level css file imports are moved on top of the sheet, right after @charset declarations. 
