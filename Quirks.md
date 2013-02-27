@@ -1,3 +1,15 @@
+## Mixins Parameters
+Mixins parameters are either *semicolon* or *comma* separated. It is recommended to use *semicolon*, comma as mixins parameters separator is kept only for backward compatibility. 
+
+The symbol comma has double meaning: it can be interpreted either as a mixin parameters separator or CSS list separator. Using comma as mixin separator makes it impossible to create comma separated lists as an argument. On the other hand, if the compiler sees at least one semicolon inside a mixin call or declaration, the compiler assumes that arguments are separated by semicolons and all commas belong to css lists:
+
+ - two arguments and each contains comma separated list: `.name(1, 2, 3; something, else)`,
+ - three arguments and each contains one number: `.name(1, 2, 3)`,
+ - use dummy semicolon to create mixin call with one argument containing comma separated css list: `.name(1, 2, 3;)`,
+ - comma separated default value: `.name(@param1: red, blue;)`.
+
+
+
 ## Expression Language aka Operations
 ### Parentheses
 Css uses two types of expressions separators: a space (' ') and a comma (','). Comma is not allowed to be inside a parentheses e.g., this `something: (12 (13 + 10,-23));` throws compile exception.
