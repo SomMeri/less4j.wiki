@@ -449,15 +449,29 @@ Output:
     -9m
 
 ### Color
-Converts a string into a number. TODO detailed description
+Converts a string or escaped value into a color. The input must contain either valid color name or color in 
+hexadecimal representation. 
+
+Parameters:
+
+* `identifier` or `escaped value` with valid color name or color in 
+hexadecimal representation.
+
+Returns: `color`
 
 Example:
 
     color("#445566")
+    color(~"#123")
+    color("beige")
 
 Output:
 
     #445566
+    #112233
+    #f5f5dc
+
+Note: less.js is does not support color names as parameters for this function. 
 
 ### Extract
 Extracts i-th member of a list. TODO detailed description
