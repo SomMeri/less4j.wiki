@@ -132,17 +132,20 @@ Compiled result:
 }
 </code></pre>
 
-### Named Colors
-Named colors are converted into their hex codes before being printed:
+### Named and Shorthand Colors
+Both named and shorthand colors are converted into their hex codes before being printed:
 Sample input:
 <pre><code>#nonString {
   @namedColor: green; 
   named: "@{namedColor}";
+  @shorthandColor: #123; 
+  shorthand: "@{shorthandColor}";
 }
 </code></pre>
 
 Compiled result:
 <pre><code>#nonString {
   named: "#008000";
+  shorthand: "#112233";
 }
 </code></pre>
