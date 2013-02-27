@@ -120,9 +120,11 @@ Nested mixins are not allowed to have appender on any other place then beginning
 ### Explicit Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too. Mixins with parameters have one limitation: they do not allow nested rulesets inside their bodies.
 
-Parameters are comma separated and look like ordinary variables:
- - without default values: `.name(@param1, @param2, ..., param)`,
- - with default value: `.name(@param1: red, @param2: 4, ..., param: "http://www.google.com")`.
+Parameters are either *semicolon* or *comma* separated and look like ordinary variables:
+ - without default values: `.name(@param1; @param2; ...; param)`,
+ - with default value: `.name(@param1: red; @param2: 4; ...; param: "http://www.google.com")`.
+
+It is recommended to use *semicolon*. The symbol comma has double meaning: it can be interpreted either as a mixin parameters separator or CSS list separator. Using comma as mixin separator makes it impossible to create comma separated lists as an argument.
 
 Declare and use mixin with three parameters. Last parameter is optional:
 <pre><code>.mixin(@color, @padding, @margin: 2) {
@@ -131,7 +133,7 @@ Declare and use mixin with three parameters. Last parameter is optional:
 &nbsp;&nbsp;margin: @margin @margin @margin @margin;
 }
 .some .selector div {
-&nbsp;&nbsp;.mixin(#33acfe, 4);
+&nbsp;&nbsp;.mixin(#33acfe; 4);
 }
 </code></pre>
 
