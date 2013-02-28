@@ -1,3 +1,21 @@
+## less4j-0.0.14
+* semicolon as mixins arguments divisor, 
+* allowed variables inside media queries,
+* escaped values in guards should are comparable to identifiers,
+* strings interpolation now uses hexadecimal representation and ignores original color format,
+* appender brought to top level by mixins is removed and does not cause errors anymore,
+* urls ending with "/css" are considered css files by import,
+* import once ignores differences in path format,
+* step up in import directory does not confuse imported file suffix detection,
+* rulesets nested in mixins now inherit mixins calls !important flag,
+* allowed font-face inside a mixin,
+* allowed useless semicolons in bodies,
+* additional @charset declarations are now removed,
+* leading ampersands are now ignored when doing mixins matching.
+
+Notes:
+* 1: mixins and namespaces conventions are not exactly the same as in less.js case. 
+
 ## less4j-0.0.13
 * support for unicode range in font-face,
 * support for ms filter functions,
