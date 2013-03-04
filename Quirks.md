@@ -8,8 +8,6 @@ The symbol comma has double meaning: it can be interpreted either as a mixin par
  - use dummy semicolon to create mixin call with one argument containing comma separated css list: `.name(1, 2, 3;)`,
  - comma separated default value: `.name(@param1: red, blue;)`.
 
-Note: less.js will have this feature only after 1.4.0 version comes out. Less4j already has it in currently released version.
-
 ## Expression Language aka Operations
 ### Parentheses
 Css uses two types of expressions separators: a space (' ') and a comma (','). Comma is not allowed to be inside a parentheses e.g., this `something: (12 (13 + 10,-23));` throws compile exception.
@@ -37,7 +35,7 @@ something: (12 (13 + 5 -23) + 5);  //Compile error: Object doesn't support this 
 </code></pre>
 
 ### Unary Operators
-Only minus is allowed unary operator. Plus is not allowed. TODO this will be  probably fixed in 1.3.2
+Only minus is allowed unary operator. Plus is not allowed. 
 
 <pre><code>correct {
   margin: 3;
