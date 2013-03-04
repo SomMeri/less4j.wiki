@@ -24,3 +24,6 @@ Variable as pseudo class parameter is deprecated. Do not use `:nth-child(@number
 
 Less.js references:
 * found it in selectors.less test case https://github.com/cloudhead/less.js/blob/master/test/less/selectors.less#L129
+
+# Mixins Parameters
+semicolon vs comma
