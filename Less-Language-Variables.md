@@ -17,7 +17,7 @@ Examples:
 * `@differentString: "single quote";`
 
 ## Using a Variable
-Variables can be used either directly, indirectly or to generate parts of style sheet structure.
+Variables can be used either directly, as a reference, inside a string or to generate parts of style sheet structure.
 
 ### Directly
 Use `@<variable name>` syntax to use variable value directly:
@@ -33,7 +33,7 @@ compiles into
       size: 10;
     } 
 
-### Indirectly
+### As Reference
 If the variable contains a string, then it can act as a reference to another variable. Use `@<variable name>` syntax to use variable value indirectly:
 
     @number: 10;
@@ -41,6 +41,9 @@ If the variable contains a string, then it can act as a reference to another var
     h1 {
       size: @@reference;
     } 
+
+### Inside a String
+
 
 ### style sheet structure
 
