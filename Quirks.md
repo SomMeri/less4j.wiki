@@ -60,7 +60,7 @@ Note: if they less.js would allow a space after the function name, the grammar w
 
 ## Variables
 ### Variables Redefinition
-There are some discussions about how variables should behave when being redefined. See https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 issues in less.js project. Less.js currently behave differently than other less language compiler implementations - in less.js the last variable declaration within the same scope wins.
+The last variable declaration within the same scope wins - less was defined this way so it is consistent with how css behaves. See https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 issues in less.js project for related discussions.
 
 Sample input:
 <pre><code>@var: @a;
