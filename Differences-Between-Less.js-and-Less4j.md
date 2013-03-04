@@ -1,6 +1,6 @@
 ## Expressions
 ### Standalone Unary '-'
-Less.js does not allow space between unary minus and a number behind it, less4j currently omits this requirement. When this situation happens, Less.js produces incorrect CSS while less4j produces correct - but very different one. 
+Less.js does not allow space between unary minus and a number behind it. It produces incorrect CSS in such case. Less4j produces correct - but very different style sheet. 
 
 Example Input:
 <pre><code>something {
