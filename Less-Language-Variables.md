@@ -65,12 +65,19 @@ Finally, variables can be used to hold parts of [selectors](https://github.com/S
 
     @mediaQuery: screen;
     @media @mediaQuery { // use normal syntax to place variable value inside media
-     @level: 3;
+      @level: 3;
       h@{level} { // use interpolation syntax to place variable value inside selector
         color: red;
       }
     }
 
+compiles into:
+
+   @media screen {
+     h3 {
+       color: red;
+     }
+   }
 ## Last Declaration Win - Even After Use
 Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage. Otherwise said, variables are officially constants and their value should be defined only once. 
 
