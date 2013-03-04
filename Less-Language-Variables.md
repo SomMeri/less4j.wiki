@@ -11,7 +11,7 @@ Less variables have two additional features worth to know about:
 * lazy loading - variables must be declared, but not necessary before being used,
 * last declaration wins strategy - variable value is replaced by the last declared value within the same scope.
 
-The idea behind these two features was to keep less language behavior as close to css language behavior as possible. Css is declarative language and if the same property is defined twice, the final page will use the value of the last one. Therefore, less have been designed as declarative language too.
+The idea behind these two features was to keep less language behavior as close to css language behavior as possible. Css is declarative language and if the same property is defined twice, the final page will use the value of the last one. Therefore, less have been designed as declarative language too and its variables mimic this css properties.
 
 ## Defining a Variable
 Use `@<variable name>: <variable value>` syntax to define a variable. Variable names are case sensitive and their values can contain any valid css or less value: a number, a string, a list or an [escaped value](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping).
