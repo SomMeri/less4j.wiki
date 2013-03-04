@@ -6,7 +6,7 @@ Less is an extension of css and any valid css file is also valid less file. This
 Variables can be used:
 
 * [as property values](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables),
-* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#wiki-interpolation>) - the feature is called string interpolation,
+* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation) - the feature is called string interpolation,
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
