@@ -8,7 +8,41 @@ Variables can be used:
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
 ## Defining a Variable
+Use `@<variable name>: <variable value>` syntax to define a variable. Variable names are case sensitive and their values can contain any valid css or less value: a number, a string, a list or an [escaped value](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping).
 
+Examples:
+
+* `@number: 10;`
+* `@string: "double quote";`
+* `@differentString: "single quote";`
+
+## Using a Variable
+Variables can be used either directly, indirectly or to generate parts of style sheet structure.
+
+### Directly
+Use `@<variable name>` syntax to use variable value directly:
+
+    @number: 10;
+    h1 {
+      size: @number;
+    } 
+
+compiles into
+
+    h1 {
+      size: 10;
+    } 
+
+### Indirectly
+If the variable contains a string, then it can act as a reference to another variable. Use `@<variable name>` syntax to use variable value indirectly:
+
+    @number: 10;
+    @@reference: "number";
+    h1 {
+      size: @@reference;
+    } 
+
+### style sheet structure
 
 
 They support also:
