@@ -7,6 +7,8 @@ Variables can be used:
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
+## Defining a Variable
+
 
 
 They support also:
@@ -19,9 +21,6 @@ They support also:
 What is not supported:
 * Triple indirection (`@@@variable`) - neither less.js supports it.
 * Nth as a variable value (`@variable:3n+2`) - neither less.js supports it.
-* Using variables inside strings - this feature was not implemented yet: https://github.com/SomMeri/less4j/issues/20. 
-* Lazy loading strategy - this is rather important. 
-* Last-win-even-after-use less.js strategy - theoretically, this should not matter because less variables are officially ‘constants’ in that they can only be defined once. Practically, it probably does matter.
 
 ## Last Declaration Win - Even After Use
 Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage. Otherwise said, variables are officially constants and their value should be defined only once. 
