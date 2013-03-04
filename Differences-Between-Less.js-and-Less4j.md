@@ -61,13 +61,6 @@ Example:
 }
 </pre></code>
 
-## Aspect-ratio in Media
-Less.js does not support aspect-ratio in css3 media. Less4j accepts it.
-
-Illegal in less.js but legal in Less4j:<pre><code>@media (aspect-ratio: 59/80) {
-&nbsp;&nbsp;font-size: 3em;
-}</pre></code>
-
 ## Percentage as a Class Name
 Less.js does not accept percentage as a class name. Less4j accepts it.
 
