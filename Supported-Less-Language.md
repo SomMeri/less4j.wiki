@@ -25,7 +25,7 @@ Some browsers accept additional proprietary non-standard non-css syntax on top o
 [Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary content inside as property value or as variable. 
 
 ## Selectors Interpolation
-Just as it is possible to interpolate variables in strings, it is also possible to [interpolate variables in selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation). The selector can reference any variable available in its scope and is build during the compile time. This feature cuts down on repetition a bit and is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
+It is also possible to [interpolate variables in selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation). The selector can reference any variable available in its scope and is build during the compile time. This feature cuts down on repetition a bit and is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
 
 Note: interpolated selectors can not be used as mixins.
 
