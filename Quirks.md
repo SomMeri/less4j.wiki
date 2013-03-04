@@ -1,5 +1,5 @@
 ## Mixins Parameters
-Mixins parameters are either *semicolon* or *comma* separated. It is recommended to use *semicolon*, comma as mixins parameters separator is kept only for backward compatibility. 
+Mixins parameters are either *semicolon* or *comma* separated. It is recommended to use *semicolon*. Comma as mixins parameters separator is kept only for backward compatibility. 
 
 The symbol comma has double meaning: it can be interpreted either as a mixin parameters separator or CSS list separator. Using comma as mixin separator makes it impossible to create comma separated lists as an argument. On the other hand, if the compiler sees at least one semicolon inside a mixin call or declaration, the compiler assumes that arguments are separated by semicolons and all commas belong to css lists:
 
