@@ -1,6 +1,13 @@
-Variables are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. Variables are allowed as either pseudo-classes parameters, function parameters, declarations and media expressions.
+Variables are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheet to change all 'blue' into new main theme color is not needed anymore.
 
-They can be defined as a top-level style sheet elements or inside rulesets.
+Variables can be used:
+
+* [as property values](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables),
+* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#wiki-interpolation>) - the feature is called string interpolation,
+* [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
+* [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
+
+
 
 They support also:
 * indirection - @@variable,
