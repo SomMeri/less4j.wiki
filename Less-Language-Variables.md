@@ -106,8 +106,6 @@ Less.js output:
 }
 </code></pre>
 
-Note: Behavior of Less.js variables was under discussion in less.js issue list, see https://github.com/cloudhead/less.js/issues/297 and https://github.com/cloudhead/less.js/issues/905 . The community concluded that variables should be constants and this behavior will not change in the future. 
-
 ## Lazy Loading
 Less language requires variables to be declared, but it does not require them to  be declared before being used. The variable has to be declared in the current scope. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
 
