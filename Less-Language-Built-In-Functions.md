@@ -1,7 +1,7 @@
 Less contains several build-in functions. All their names are case sensitive, you have to use lower case letters. If you use a function with wrong parameter, the function will report either an error or a warning.  
 
 # Conflicts With CSS
-Css3 contains both filter functions and general purpose functions. In addition, some browser vendors created their own functions on top of css3 specification. If less4j detects css3 function of vendor specific functions, it will evaluate only its parameters. The functions itself will be left unmodified.
+Css3 contains both filter functions and general purpose functions. In addition, some browser vendors created their own functions on top of css3 specification. If less4j detects css3 function or vendor specific functions, it will evaluate only its parameters. The functions itself will be left unmodified.
 
 Css3 functions detection:
 * If the function name contains either : or ., then it is considered a css3 function and is not evaluated.
