@@ -283,11 +283,6 @@ Example:
 
  - Less4j: syntax error.
 
-## Mix of Named and Unnamed Parameters
-Mixin references containing both named and unnamed parameters are treated differently by less.js and less4j. Less.js behavior is under discussion in this issue: https://github.com/cloudhead/less.js/issues/1036 and less4j behavior is described in [mixins wiki page](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins). 
-
-Since the right behavior is still under the discussion we will not describe them here. We also recommend not to mix named and unnamed argument calls within one mixin reference.
-
 ## String Interpolation: Incorrect Variables Name
 Less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
 
