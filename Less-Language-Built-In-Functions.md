@@ -4,7 +4,7 @@ Less contains several build-in functions. All their names are case sensitive, yo
 Css3 contains both filter functions and general purpose functions. In addition, some browser vendors created their own functions on top of css3 specification. If less4j detects css3 function or vendor specific functions, it will evaluate only its parameters. The functions itself will be left unmodified.
 
 Css3 functions detection:
-* If the function name contains either : or ., then it is considered a css3 function and is not evaluated.
+* If the function name contains either colon `:` or dot `.`, then it is considered a css3 function and is not evaluated.
 * Functions using named parameters (name=value) are considered css3 functions.
 * If there is a name clash between css3 and less function, less4j will use parameters types to distinguish between them. 
 
