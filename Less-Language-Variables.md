@@ -61,9 +61,15 @@ Compiled css:
 </code></pre>
 
 ### Style Sheet Structure
-Finally, variables can be used to hold parts of selectors and media queries. 
+Finally, variables can be used to hold parts of [selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) and [media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query). Since both of these features are explained on separate pages, we will show only one use case:
 
-
+    @mediaQuery: screen;
+    @media @mediaQuery { // use normal syntax to place variable value inside media
+     @level: 3;
+      h@{level} { // use interpolation syntax to place variable value inside selector
+        color: red;
+      }
+    }
 
 ## Last Declaration Win - Even After Use
 Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage. Otherwise said, variables are officially constants and their value should be defined only once. 
