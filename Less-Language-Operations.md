@@ -9,6 +9,8 @@ Only operations on numbers and colors are supported. Operations on strings, iden
 ## Units
 Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
 
+Note: this will be changed in 1.4.0 less.js release. 
+
 Example:
 * Input: `property: 2 + 5px - 3cm`
 * Output: `property: 4px`
