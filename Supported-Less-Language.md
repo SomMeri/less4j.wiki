@@ -1,7 +1,7 @@
 Less is an extension of css and any valid css file is also valid less file. This page describes only less language additions into css. The original style sheet language is out of this page scope.
 
 ## Variables
-[Variables](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables) are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheet to change all 'blue' into new main theme color is no longer needed.
+[Variables](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables) are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheet to change all 'blue' into new main theme color is not needed anymore.
 
 Variables can be used:
 
