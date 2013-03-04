@@ -1,4 +1,6 @@
-A ruleset can be nested into another ruleset. Outer ruleset is then compiled as usually, nested rulesets make no difference to it. However, selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+A ruleset can be nested into another ruleset. Nested rulesets make no difference to the outer ruleset, it will be compiled the same way as usually. 
+
+Selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
 
 Nested ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
 
