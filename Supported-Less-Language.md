@@ -6,9 +6,9 @@ Less is an extension of css and any valid css file is also valid less file. This
 Variables can be used:
 
 * [as property values](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables),
-* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#wiki-interpolation">),
-* [inside selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation">),
-* [inside media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query).
+* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#wiki-interpolation>) - the feature is called string interpolation,
+* [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
+* [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
