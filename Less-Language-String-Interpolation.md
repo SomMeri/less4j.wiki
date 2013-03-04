@@ -1,7 +1,5 @@
 Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
 
-This feature is called string interpolation.
-
 Sample input:
 <pre><code>@variable: 32;
 #stringInterpolation {
