@@ -136,7 +136,6 @@ compiles into:
 }
 </code></pre>
 
-## Variables Value in String - Interpolation
 ## Not Supported
 What is not supported:
 * triple indirection (`@@@variable`),
