@@ -34,18 +34,6 @@ something: (12 * (13 + 5 -23)); //Compiles into NaN
 something: (12 (13 + 5 -23) + 5);  //Compile error: Object doesn't support this property or method
 </code></pre>
 
-### Unary Operators
-Only minus is allowed unary operator. Plus is not allowed. 
-
-<pre><code>correct {
-  margin: 3;
-}
-wrong {
-  margin: +3;
-  something: 12 +(10-23);
-}
-</code></pre>
-
 ### Operations and Negative Numbers
 Less.js adds four arithmetic operations into CSS: addition (+), subtaction (-),  multiplication (*) and division (/). You can use spaces inside those expressions e.g., following two expressions are equivalent: 
 * `2 + 3 * 4`
