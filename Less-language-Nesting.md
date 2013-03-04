@@ -1,4 +1,4 @@
-A ruleset can be nested into another ruleset. The compiler then combines inner ruleset and com
+A ruleset can be nested into another ruleset. The compiler then combines the selector of inner ruleset with the selector of the outer selector.
 
 Nested rulesets make no difference to the outer ruleset, it will be compiled the same way as usually. 
 
