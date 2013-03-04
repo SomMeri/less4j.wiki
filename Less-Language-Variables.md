@@ -12,7 +12,7 @@ Use `@<variable name>: <variable value>` syntax to define a variable. Variable n
 
 Examples:
 
-* `@number: 10;`
+* `@list: 10 12;`
 * `@string: "double quote";`
 * `@differentString: "single quote";`
 
@@ -42,22 +42,89 @@ If the variable contains a string, then it can act as a reference to another var
       size: @@reference;
     } 
 
-### Inside a String
+### Inside a String<a name="interpolation"></a>
+Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
+
+This feature is called string interpolation.
+
+Sample input:
+<pre><code>@variable: 32;
+#stringInterpolation {
+  text: "@{variable} @{not a variable name}";
+}
+</code></pre>
+
+Compiled css:
+<pre><code>#stringInterpolation {
+  text: "32 @{not a variable name}";
+}
+</code></pre>
+
+Note: less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
+
+#### Nested Interpolation
+If referenced variable contains another string, that string is interpolated just before being used:
+<pre><code>@chained: "outer";
+@different: "@{chained}";
+@variable: "@{different}";
+#workingChain {
+  @chained: "inner";
+  text: "@{variable}";
+}
+</code></pre>
+
+Compiled css:
+<pre><code>#workingChain {
+  text: "inner";
+}
+</code></pre>
+
+Only referenced variable value is interpolated, not the whole string:
+Sample input:
+<pre><code>#faultyChain {
+  @bbb: "ccc";
+  @aaa: "bbb";
+  text: "@{@{aaa}}";
+}
+
+#anotherTrick {
+  @bbb: "ccc";
+  @aaa: "@{";
+  text: "@{aaa}bbb}";
+}
+</code></pre>
+
+Compiled result:
+<pre><code>#faultyChain {
+  text: "@{bbb}";
+}
+#anotherTrick {
+  text: "@{bbb}";
+}
+</code></pre>
+
+#### Named and Shorthand Colors
+Both named and shorthand colors are converted into their hex codes before being printed:
+Sample input:
+<pre><code>#nonString {
+  @namedColor: green; 
+  named: "@{namedColor}";
+  @shorthandColor: #123; 
+  shorthand: "@{shorthandColor}";
+}
+</code></pre>
+
+Compiled result:
+<pre><code>#nonString {
+  named: "#008000";
+  shorthand: "#112233";
+}
+</code></pre>
+
 
 
 ### style sheet structure
 
-
-They support also:
-* indirection - @@variable,
-* list of values -`@variable: 12 23 44;` is a valid declaration,
-* scoping - variable defined in ruleset is valid only there and hides top-level variable of the same name,
-* redefinition - same variable can defined twice, effectively changing its meaning,
-* redefinition vs scope - redefinition of the same variable in a smaller scope will never override the meaning of the outer-scope variable of the same name.
-
-What is not supported:
-* Triple indirection (`@@@variable`) - neither less.js supports it.
-* Nth as a variable value (`@variable:3n+2`) - neither less.js supports it.
 
 ## Last Declaration Win - Even After Use
 Less.js uses last declaration wins strategy. Variable value is replaced by the last declared value withing the same scope - even if the declaration was written after variable usage. Otherwise said, variables are officially constants and their value should be defined only once. 
@@ -116,79 +183,8 @@ compiles into:
 }
 </code></pre>
 
-## Variables Value in String - Interpolation<a name="interpolation"></a>
-Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
-
-Sample input:
-<pre><code>@variable: 32;
-#stringInterpolation {
-  text: "@{variable} @{not a variable name}";
-}
-</code></pre>
-
-Compiled css:
-<pre><code>#stringInterpolation {
-  text: "32 @{not a variable name}";
-}
-</code></pre>
-
-Note: less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
-
-### Nested Interpolation
-If referenced variable contains another string, that string is interpolated just before being used:
-<pre><code>@chained: "outer";
-@different: "@{chained}";
-@variable: "@{different}";
-#workingChain {
-  @chained: "inner";
-  text: "@{variable}";
-}
-</code></pre>
-
-Compiled css:
-<pre><code>#workingChain {
-  text: "inner";
-}
-</code></pre>
-
-Only referenced variable value is interpolated, not the whole string:
-Sample input:
-<pre><code>#faultyChain {
-  @bbb: "ccc";
-  @aaa: "bbb";
-  text: "@{@{aaa}}";
-}
-
-#anotherTrick {
-  @bbb: "ccc";
-  @aaa: "@{";
-  text: "@{aaa}bbb}";
-}
-</code></pre>
-
-Compiled result:
-<pre><code>#faultyChain {
-  text: "@{bbb}";
-}
-#anotherTrick {
-  text: "@{bbb}";
-}
-</code></pre>
-
-### Named and Shorthand Colors
-Both named and shorthand colors are converted into their hex codes before being printed:
-Sample input:
-<pre><code>#nonString {
-  @namedColor: green; 
-  named: "@{namedColor}";
-  @shorthandColor: #123; 
-  shorthand: "@{shorthandColor}";
-}
-</code></pre>
-
-Compiled result:
-<pre><code>#nonString {
-  named: "#008000";
-  shorthand: "#112233";
-}
-</code></pre>
+## Variables Value in String - Interpolation
+## Not Supported
+What is not supported:
+* triple indirection (`@@@variable`),
+* Nth as a variable value (`@variable:3n+2`).
