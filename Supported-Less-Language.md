@@ -6,7 +6,7 @@ Less is an extension of css and any valid css file is also valid less file. This
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
-Less supports also several [build-in functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions). Current less4j contains three different rounding functions and one function able to convert numbers into percentages.
+Less supports also several [build-in functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions). 
 
 ## Nesting
 A ruleset can be [nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) into another ruleset. Outer ruleset is then compiled as usually, nested rulesets make no difference to it. However, selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
