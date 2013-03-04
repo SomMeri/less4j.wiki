@@ -7,6 +7,10 @@ Variables can be used:
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
+Less variables have two additional features worth to know about:
+* lazy loading - variables must be declared, but not necessary before being used,
+* last declaration wins strategy - variable value is replaced by the last declared value within the same scope.
+
 ## Defining a Variable
 Use `@<variable name>: <variable value>` syntax to define a variable. Variable names are case sensitive and their values can contain any valid css or less value: a number, a string, a list or an [escaped value](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping).
 
