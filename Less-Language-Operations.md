@@ -65,6 +65,8 @@ Example:
 * Output2: `color: #ffffff;`
 
 ## Empty Separator and Whitespaces
+<b>Important</b>: the content of this chapter will not be valid after less.js 1.4.0 comes out. Expressions in that language version are going to be treated in cleaner, but backward incompatible way.
+
 Less language allows spaces inside mathematical expressions and those spaces are considered insignificant: this `10 - 5` is equivalent to `10-5`. 
 
 This is very reasonable feature, but it has an unfortunate conflict with CSS separators. CSS allows spaces as separators - this is called an empty separator. For example, following declaration uses an empty separator: `declaration: 10 23;`. CSS allows also negative numbers as parameters and valid declaration can contain two negative numbers separated by an empty separator `10 -5`.
