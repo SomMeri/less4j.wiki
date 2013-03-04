@@ -3,8 +3,8 @@ Variables are named values. Each number, color, string or any value can be assig
 Variables can be used:
 
 * [as property values](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables),
-* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#wiki-interpolation>) - the feature is called string interpolation,
-* [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
+* [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation) - the feature is called string interpolation,
+* [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
 ## Defining a Variable
@@ -45,7 +45,7 @@ If the variable contains a string, then it can act as a reference to another var
 ### Inside a String<a name="interpolation"></a>
 Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
 
-This feature is called string interpolation.
+This feature is called string interpolation and its details are explained on separate [wiki page](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation).
 
 Sample input:
 <pre><code>@variable: 32;
@@ -60,70 +60,9 @@ Compiled css:
 }
 </code></pre>
 
-Note: less4j and less.js behave differently if parentheses contains valid variable name, but such variable does not exist. Less4j leaves the expression as it is and less.js throws an exception.
+### Style Sheet Structure
+Finally, variables can be used to hold parts of selectors and media queries. 
 
-#### Nested Interpolation
-If referenced variable contains another string, that string is interpolated just before being used:
-<pre><code>@chained: "outer";
-@different: "@{chained}";
-@variable: "@{different}";
-#workingChain {
-  @chained: "inner";
-  text: "@{variable}";
-}
-</code></pre>
-
-Compiled css:
-<pre><code>#workingChain {
-  text: "inner";
-}
-</code></pre>
-
-Only referenced variable value is interpolated, not the whole string:
-Sample input:
-<pre><code>#faultyChain {
-  @bbb: "ccc";
-  @aaa: "bbb";
-  text: "@{@{aaa}}";
-}
-
-#anotherTrick {
-  @bbb: "ccc";
-  @aaa: "@{";
-  text: "@{aaa}bbb}";
-}
-</code></pre>
-
-Compiled result:
-<pre><code>#faultyChain {
-  text: "@{bbb}";
-}
-#anotherTrick {
-  text: "@{bbb}";
-}
-</code></pre>
-
-#### Named and Shorthand Colors
-Both named and shorthand colors are converted into their hex codes before being printed:
-Sample input:
-<pre><code>#nonString {
-  @namedColor: green; 
-  named: "@{namedColor}";
-  @shorthandColor: #123; 
-  shorthand: "@{shorthandColor}";
-}
-</code></pre>
-
-Compiled result:
-<pre><code>#nonString {
-  named: "#008000";
-  shorthand: "#112233";
-}
-</code></pre>
-
-
-
-### style sheet structure
 
 
 ## Last Declaration Win - Even After Use
