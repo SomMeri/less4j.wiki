@@ -2,10 +2,14 @@ Namespaces encapsulate a group of mixins under common name. They have two purpos
 * avoid naming conflicts in bigger projects,
 * encapsulate/isolate a group of mixins from outside world. 
 
-Rulesets with simple names acts also as namespaces. Only class and id rulesets can be used as a namespace e.g., the selector must have form `#name` or `.name`.  
+## Basics
+Any rulesets or mixin whose name consists of a single class `.id` or id `#name` can be used as a namespace. All mixins nested inside a namespace belong to that namespace. You have two options if you want to access a mixin defined inside a namespace:
+* an explicit `namespace > mixin(param1, ..., paramn)` syntax,
+* a slightly shorter `namespace mixin(param1, ..., paramn)` syntax.
 
-Any mixin nested inside a namespace ruleset belongs to that namespace and can be called using `namespace > mixin(param1, ..., paramn)` syntax. The symbol greater `>` is optional, slightly shorter `namespace mixin(param1, ..., paramn)` syntax is valid too. 
+The symbol greater `>` is optional. 
 
+### Simple Example
 Declare namespace and use its mixins:
 
     //declare namespace with two mixins
@@ -33,6 +37,7 @@ Compiles to:
       color: #ff00ff;
     }
 
+### Nested Namespace Example
 It is legal to nest a namespace inside another one. In addition, mixins inside the namespace are matched as usually, e.g. all matching mixins are going to be used. Following less is equivalent to the previous one:
 
     //declare namespace with one mixin
@@ -59,6 +64,7 @@ Compiles to:
       height: 10px;
     }
 
+### Top Level Namespace Call
 Top level namespace references are legal as long as the referenced mixin contains only nested rulesets and no declarations:
 <pre><code>#namespace {
   //mixin without declarations
