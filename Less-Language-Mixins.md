@@ -28,6 +28,7 @@ Declare and use simple mixin:
 
     // declare mixin
     .name() { declaration: value; }
+    // use mixin inside a ruleset
     body {
       .name();
     }
