@@ -1,6 +1,6 @@
-The selector can reference any variable available in its scope. This feature is called selector interpolation. The selector is the build during the compile time. 
+The selector can reference any variable available in its scope. The selector is then build during the compile time. 
 
-Selector interpolation cuts down on repetition a bit and is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
+This feature is called selector interpolation and cuts down on repetition a bit. It is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
 
 Note: interpolated selectors can not be used as mixins.
 
