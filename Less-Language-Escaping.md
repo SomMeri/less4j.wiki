@@ -2,8 +2,11 @@ Some browsers accept additional proprietary non-standard non-css syntax on top o
 
 Escaping allows you to use any arbitrary string as property or variable value. It can be used also to dynamically build selectors, but that feature is deprecated and replaced by different more powerful option.
 
+## Syntax
+Use either `~"whatever"` or `~'whatever'` syntax to escape property values. Anything between quotes is used as is with almost no changes. The "as is" rule has one exception: [string interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation) works with the usual `@{variableName}` syntax.
+
 ## Property Values
-Use either `~"whatever"` or `~'whatever'` syntax to escape property values. Anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
+Anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
 
 Sample input:
 <pre><code>@variable: "dynamic";
