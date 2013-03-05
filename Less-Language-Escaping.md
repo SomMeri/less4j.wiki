@@ -5,9 +5,7 @@ Escaping allows you to use any arbitrary string as property or variable value. I
 ## Syntax
 Use either `~"whatever"` or `~'whatever'` syntax to escape property values. Anything between quotes is used as is with almost no changes. The "as is" rule has one exception: [string interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation) works with the usual `@{variableName}` syntax.
 
-## Property Values
-Anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
-
+### Used as Property Value
 Sample input:
 <pre><code>@variable: "dynamic";
 h1 {
@@ -23,10 +21,10 @@ compiles into:
   text: dynamic;
 }</code></pre>
 
-## Variables 
+### Used as Variable Value
 You can use escaping to put value inside a variable. Use the same escaping syntax as for property values: `@escapedVariable: ~".whatever";`. 
 
-## Selectors
+### Used to Dynamically Build Selectors
 WARNING: selectors escaping has been added into less.js-1.3.0 and deprecated soon after https://github.com/cloudhead/less.js/issues/36. The alternative syntax is described on [selectors interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) wiki page. This chapter describes the old syntax which is currently implemented in less4j, but produces a warning.
 
 Use either `(~"whatever")` or `(~'whatever')` syntax to escape selectors. As it was with property values, anything between quotes is placed into final css as is with almost no changes. The "as is" rule has one exception: string interpolation works with the usual `@{variableName}` syntax.
