@@ -10,6 +10,11 @@ Variables can be used:
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
+## Escaping
+Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors and media queries interpolation).
+
+[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to place an arbitrary content into a variable or use it as a property value. 
+
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
@@ -29,11 +34,6 @@ Mixins are a solution to all these "code repetition" problems. Mixin is a named 
 [Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulate a group of mixins under common name. They have two purposes:
 * avoid naming conflicts in bigger projects,
 * encapsulate/isolate a group of mixins from outside world. 
-
-## Escaping
-Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors interpolation).
-
-[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary content inside as property value or as variable. 
 
 ## Selectors Interpolation
 It is also possible to [interpolate variables in selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation). The selector can reference any variable available in its scope and is build during the compile time. This feature cuts down on repetition a bit and is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
