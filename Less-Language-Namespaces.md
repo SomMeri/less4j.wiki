@@ -1,4 +1,4 @@
-Namespace encapsulates a group of mixins under common name. They have two purposes:
+Namespaces encapsulate a group of mixins under common name. They have two purposes:
 * avoid naming conflicts in bigger projects,
 * encapsulate/isolate a group of mixins from outside world. 
 
