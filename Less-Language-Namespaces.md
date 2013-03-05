@@ -1,4 +1,6 @@
-Rulesets with simple names acts also as namespaces. Namespace encapsulates a group of mixins under common name. They are used to avoid naming conflicts in bigger projects and to encapsulate/isolate a group of mixins from outside world. 
+Rulesets with simple names acts also as namespaces. Namespace encapsulates a group of mixins under common name. They have two purposes:
+* avoid naming conflicts in bigger projects,
+* encapsulate/isolate a group of mixins from outside world. 
 
 Only class and id rulesets can be used as a namespace e.g., the selector must have form `#name` or `.name`.  
 
