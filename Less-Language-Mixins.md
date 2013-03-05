@@ -96,40 +96,6 @@ This section describes how to deal with mixins parameters. It is split into mult
  - special collector parameter,
  - default all arguments variable.
 
-### Mixin Without Parameters
-Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as mixin with parentheses. As it is also a ruleset, its declaration is also copied into final css.
-
-Mixin declaration with parentheses acts as mixin only. It can be called, but its declaration is never copied into the output.
-
-Both forms are correct:
- - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
- - `.mixin {...}` - mixin is also a ruleset and will be copied into the output.
-
-The parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
-
-Create and use two mixins without parameters:
-<pre><code>.mixin() {
-&nbsp;&nbsp;color: #33acfe;
-}
-.mixinNoParentheses {
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-.some .selector div {
-&nbsp;&nbsp;.mixin;
-&nbsp;&nbsp;.mixinNoParentheses ();
-}
-</code></pre>
-
-compiles into:
-<pre><code>.mixinNoParentheses {
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-.some .selector div {
-&nbsp;&nbsp;color: #33acfe;
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-</code></pre>
-
 ### Explicit Parameters
 Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too. Mixins with parameters have one limitation: they do not allow nested rulesets inside their bodies.
 
@@ -647,6 +613,38 @@ selector {
 is compiled into:
 <pre><code>selector {
 &nbsp;&nbsp;declaration: 5;
+}
+</code></pre>
+
+### Mixin Without Parameters
+Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as mixin with parentheses. As it is also a ruleset, its declaration is also copied into final css.
+
+Mixin declaration with parentheses acts as mixin only. It can be called, but its declaration is never copied into the output.
+ - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
+ - `.mixin {...}` - mixin is also a ruleset and will be copied into the output.
+
+The parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
+
+Create and use two mixins without parameters:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+.mixinNoParentheses {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin;
+&nbsp;&nbsp;.mixinNoParentheses ();
+}
+</code></pre>
+
+compiles into:
+<pre><code>.mixinNoParentheses {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+&nbsp;&nbsp;margin: 2 2 2 2;
 }
 </code></pre>
 
