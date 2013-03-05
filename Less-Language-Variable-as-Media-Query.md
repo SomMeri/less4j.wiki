@@ -1,4 +1,4 @@
-Media query can be placed into a variable and reused on multiple places. It is very similar to selectors escaping.
+Media query can be placed into a variable and reused on multiple places. 
 
 Sample input:
 
