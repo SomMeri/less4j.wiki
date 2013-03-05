@@ -15,15 +15,29 @@ Mixin declaration has four parts: name, parameters, guard condition and body. Th
 
 ### Declaring Mixins
 Both parameters and guard condition are optional. The body is enclosed in curly braces '{}' and contains a list of declarations.
- - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
- - `#mixinsName(parameters) when (guard condition) { declaration: value; }`
+ - `name(parameters) when (guard condition) { declaration: value; }`
 
 ### Calling Mixins
 Place mixins name wherever you want to include its properties and nested rulesets. The name can be followed by parentheses with list of parameters and by the !important keyword. It must end with semicolon ';'.
- - `.mixinsName(parameters) !important;`
- - `#mixinsName(parameters) !important;`
+ - `name(parameters) !important;`
 
 Note: the discussions about what kind of mixins names should and should not be allowed are still going on. See: https://github.com/cloudhead/less.js/issues/1048
+
+### Simple Example
+Declare and use simple mixin:
+
+    // declare mixin
+    .name() { declaration: value; }
+    body {
+      .name();
+    }
+
+compiles into:
+
+    body {
+      declaration: value;
+    }
+
 ## Parameters
 This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
  - mixin with no parameters,
