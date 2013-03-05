@@ -36,7 +36,7 @@ Mixins are a solution to all these "code repetition" problems. Mixin is a named 
 * encapsulate/isolate a group of mixins from outside world. 
 
 ## Media Bubbling and Merging
-Media type can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Media-Bubbling-and-Merging). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors inside multiple media types. 
+Css @media rule can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Media-Bubbling-and-Merging). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors inside multiple media types. 
 
 In practice, Media types nested into rulesets "bubble" on top of style sheet, collect all selectors encountered on the way up and copy them inside itself. All declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
