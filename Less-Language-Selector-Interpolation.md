@@ -1,4 +1,8 @@
-The selector can reference any variable available in its scope. Variable reference is then replaced by variable value at compile time. This feature is called selector interpolation.
+The selector can reference any variable available in its scope. This feature is called selector interpolation. The selector is the build during the compile time. 
+
+Selector interpolation cuts down on repetition a bit and is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
+
+Note: interpolated selectors can not be used as mixins.
 
 ## Syntax
 Variable name must be placed inside curly braces preceded by at symbol `@{variable}`. You can use variable as a part of element name, class name, id and as a pseudo class parameter. Putting it into any other place is not legal. 
