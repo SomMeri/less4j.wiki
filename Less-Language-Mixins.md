@@ -39,6 +39,39 @@ compiles into:
       declaration: value;
     }
 
+### Mixin Without Parameters
+Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as mixin with parentheses. As it is also a ruleset, its declaration is also copied into final css.
+
+Mixin declaration with parentheses acts as mixin only. It can be called, but its declaration is never copied into the output.
+ - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
+ - `.mixin {...}` - mixin is also a ruleset and will be copied into the output.
+
+The parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
+
+Create and use two mixins without parameters:
+<pre><code>.mixin() {
+&nbsp;&nbsp;color: #33acfe;
+}
+.mixinNoParentheses {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;.mixin;
+&nbsp;&nbsp;.mixinNoParentheses ();
+}
+</code></pre>
+
+compiles into:
+<pre><code>.mixinNoParentheses {
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+.some .selector div {
+&nbsp;&nbsp;color: #33acfe;
+&nbsp;&nbsp;margin: 2 2 2 2;
+}
+</code></pre>
+
+### Name Conflicts
 It is legal to declare multiple mixins with the same name. Later definition does not redefine previous one, all of them are valid. Less will join all their properties into one big group:
 <pre><code>.mixin() {
 &nbsp;&nbsp;color: #33acfe;
