@@ -1,21 +1,5 @@
-## Cycle Detection
-### Variables
-
-Combination of lazy variable evaluation and last win strategy leads to stack overflow errors on some inputs. As variable can reference any variable accessible in its scope, it is possible to create variable cycles:
-
-    // variables cycle
-    @first: @second;
-    @second: @first + 1;
-
-Fortunately, expression evaluation in less has no side effects and does not influence the state in any way. If the evaluation algorithm encounters the same variable second time, variables are in cycle and less4j produces an error. 
-
-    ERROR 6:12 Cyclic references among variables: @second (6:12) -> @third (2:10) -> @first (3:9) -> @second (1:9)
-
-If it would be possible to write a to change a value of less variable during the evaluation, variables cycle detection would not be that easy. I think it would be NP-hard, but I have not done formal proof so I may be wrong.
-
-### Mixins
-
-Mixins can lead into cycles too:
+## Cycle Detection - Mixins
+Mixins can lead into cycles:
 
     .mixin {
       .mixin();
