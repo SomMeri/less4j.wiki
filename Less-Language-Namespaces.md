@@ -109,12 +109,13 @@ Namespace is defined after being used and split into two parts:
     }
 
 compiles into:
+
     nested {
       color: blue;
     }
 
 ## Scoping
-Namespace scoping chapter address two different issues:
+The last thing we need to deal with is scoping. You have to understand two things in order to properly use namespaces:
  - Which variables and mixins are available inside the namespace.
  - If multiple scopes contains namespaces with conflicting names, which one is going to be used.
 
