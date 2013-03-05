@@ -16,7 +16,9 @@ Less language supports four [arithmetical operations](https://github.com/SomMeri
 Less supports also several [build-in functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions). 
 
 ## Nesting
-A ruleset can be [nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) into another ruleset. Outer ruleset is then compiled as usually, nested rulesets make no difference to it. However, selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+
+[Nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
 
 ## Mixins
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change the shared part, then you have to change it on all those copied places.
