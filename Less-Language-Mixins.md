@@ -97,7 +97,9 @@ This section describes how to deal with mixins parameters. It is split into mult
  - default all arguments variable.
 
 ### Mixin Without Parameters
-Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without the parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as a mixin mixin with parameters. 
+Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as mixin with parentheses. As it is also a ruleset, its declaration is also copied into final css.
+
+Mixin declaration with parentheses acts as mixin only. It can be called, but its declaration is never copied into the output.
 
 Both forms are correct:
  - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
