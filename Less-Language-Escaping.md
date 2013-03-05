@@ -11,7 +11,7 @@ Sample input:
 h1 {
   margin: 1 ~"2 2" 3;
   padding: ~'ms:special.syntax()';
-  text: ~'@{variable}';
+  text: ~'@{variable}'; //interpolation works
 }</code></pre>
 
 compiles into:
