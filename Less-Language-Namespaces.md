@@ -1,8 +1,8 @@
-Rulesets with simple names acts also as namespaces. Namespace encapsulates a group of mixins under common name. They have two purposes:
+Namespace encapsulates a group of mixins under common name. They have two purposes:
 * avoid naming conflicts in bigger projects,
 * encapsulate/isolate a group of mixins from outside world. 
 
-Only class and id rulesets can be used as a namespace e.g., the selector must have form `#name` or `.name`.  
+Rulesets with simple names acts also as namespaces. Only class and id rulesets can be used as a namespace e.g., the selector must have form `#name` or `.name`.  
 
 Any mixin nested inside a namespace ruleset belongs to that namespace and can be called using `namespace > mixin(param1, ..., paramn)` syntax. The symbol greater `>` is optional, slightly shorter `namespace mixin(param1, ..., paramn)` syntax is valid too. 
 
