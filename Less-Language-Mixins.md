@@ -142,7 +142,7 @@ It is recommended to use *semicolon*. The symbol comma has double meaning: it ca
  - comma separated default value: `.name(@param1: red, blue;)`.
 
 Declare and use mixin with three parameters. Last parameter is optional:
-<pre><code>.mixin(@color; @padding; @margin: 2, 2, 2 ,2) {
+<pre><code>.mixin(@color; @padding; @margin: 2, 2, 2, 2) {
 &nbsp;&nbsp;color: @color;
 &nbsp;&nbsp;padding: @padding;
 &nbsp;&nbsp;margin: @margin;
