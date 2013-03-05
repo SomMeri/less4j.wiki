@@ -45,7 +45,7 @@ In practice, media rule nested into rulesets "bubble" on top of style sheet, col
 Media merging happens when the compiler encounters media nested into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
 
 ## Import
-Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) allow style sheets to import both css and less style sheets. Imported css and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
+Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) are able to import both css and less style sheets. However, imported css and less files are treated differently. While the compiler does not modify css import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
 
 ## Other Compiler Features
 Less compilers performs few additional output optimizations. Those are described in [Other Compiler Features](https://github.com/SomMeri/less4j/wiki/Less-Language-Other-Compiler-Features) wiki page.
