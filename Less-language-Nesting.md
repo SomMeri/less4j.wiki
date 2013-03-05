@@ -1,13 +1,28 @@
-A ruleset can be nested into another ruleset. The compiler then combines the selector of inner ruleset with the selector of the outer selector.
-
-Nested rulesets make no difference to the outer ruleset, it will be compiled the same way as usually. 
-
-Selectors of the nested ruleset are combined with outer selectors. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
 
 Nested ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
 
-## Default Combination
-Unless specified otherwise, all nested selectors are considered to be descendants of all outer selectors:
+## Simplest Case
+Unless specified otherwise, inner and outer selectors are combined with the descendant combiner:
+<pre><code>h1 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+&nbsp;&nbsp;p {
+&nbsp;&nbsp;&nbsp;&nbsp;h: 3 3 3 3;
+&nbsp;&nbsp;}
+}
+</code></pre>
+
+Output:
+<pre><code>h1 {
+&nbsp;&nbsp;padding: 2 2 2 2;
+}
+h1 p {
+&nbsp;&nbsp;margin: 3 3 3 3;
+}
+</code></pre>
+
+## Multiple Selectors
+All nested selectors are considered to be descendants of all outer selectors:
 <pre><code>h1, h2 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;:nested, p {
