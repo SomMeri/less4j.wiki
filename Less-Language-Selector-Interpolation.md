@@ -66,7 +66,7 @@ compiles into:
 </code></pre>
 
 ## Combined With Mixin
-Selector interpolation is especially useful in combination with mixins. Mixin can add almost any kind of dynamically built selectors into its caller:
+Selector interpolation is especially useful in combination with mixins and nesting. Mixin can add almost any kind of dynamically built selectors into its caller:
 <pre><code>.mixin(@className) {
   .@{className} {
     padding: 2 2 2 2;
