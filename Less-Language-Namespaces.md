@@ -86,7 +86,7 @@ compiles into:
 </code></pre>
 
 ## Matching Namespaces
-As usually, a namespace is valid withing the whole scope where it has been defined and can be used before it has been defined. If multiple namespaces match the reference, all of them are going to be used.
+A namespace is valid withing the whole scope where it has been defined and can be used before it has been defined. If multiple namespaces match the reference, all of them are going to be used.
 
 Next less snipped it compiled into the same result as all previous:
 
