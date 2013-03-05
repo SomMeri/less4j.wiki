@@ -88,7 +88,7 @@ compiles into:
 ## Matching Namespaces
 A namespace is valid withing the whole scope where it has been defined and can be used before it has been defined. If multiple namespaces match the reference, all of them are going to be used.
 
-Next less snipped it compiled into the same result as all previous:
+Namespace is defined after being used and split into two parts:
 
     .box {
       //use the namespace
@@ -106,6 +106,11 @@ Next less snipped it compiled into the same result as all previous:
       .square(@param) {
         height: @param;
       }
+    }
+
+compiles into:
+    nested {
+      color: blue;
     }
 
 ## Scoping
