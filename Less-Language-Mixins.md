@@ -124,8 +124,8 @@ Nested mixins are not allowed to have appender on any other place then beginning
 
 ## Parameters
 This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
- - mixin with no parameters,
- - mixins with parameters,
+ - explicite parameters,
+ - named parameters,
  - special collector parameter,
  - default all arguments variable.
 
