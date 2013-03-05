@@ -130,7 +130,7 @@ This section describes how to deal with mixins parameters. It is split into mult
  - default all arguments variable.
 
 ### Explicit Parameters
-Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too. Mixins with parameters have one limitation: they do not allow nested rulesets inside their bodies.
+Parameters do not have types and act as local variables inside the mixin. It is possible to give them default value and thus declare them as optional. Of course, if some parameter has a default value, then all following parameters must have one too. 
 
 Parameters are either *semicolon* or *comma* separated and look like ordinary variables:
  - without default values: `.name(@param1; @param2; ...; param)`,
