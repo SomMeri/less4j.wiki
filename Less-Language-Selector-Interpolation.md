@@ -1,6 +1,4 @@
-The selector can reference any variable available in its scope. The selector is then build during the compile time. 
-
-This feature is called selector interpolation and cuts down on repetition a bit. It is especially useful in combination with mixins. As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
+The selector can reference any variable available in its scope. The selector is then build during the compile time. This feature is called selector interpolation and cuts down on repetition a bit. It is especially useful in combination with [mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins). As mixins parameter can be placed into its nested ruleset selector, mixin can be used to add almost any kind of dynamically built selectors into their callers.
 
 Note: interpolated selectors can not be used as mixins.
 
