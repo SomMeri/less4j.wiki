@@ -27,7 +27,9 @@ You can use escaping to put value inside a variable e.g: `@escapedVariable: ~".w
 ### Used to Dynamically Build Selectors
 WARNING: selectors escaping has been added into less.js-1.3.0 and deprecated soon after https://github.com/cloudhead/less.js/issues/36. The alternative syntax is described on [selectors interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) wiki page. This chapter describes the old syntax which is currently implemented in less4j, but produces a warning.
 
-Use either `(~"whatever")` or `(~'whatever')` syntax to escape selectors. Selector escaping has to be used for the whole selector. You can not escape only part of it. However, ruleset with multiple selectors can use both escaped and non-escaped selectors.
+Use either `(~"whatever")` or `(~'whatever')` syntax to escape selectors. Selector escaping has to be used for the whole selector, you can not escape only part of it.
+
+Ruleset with multiple selectors can use both escaped and non-escaped selectors.
 
 Sample input:
 <pre><code>// escaped selector
