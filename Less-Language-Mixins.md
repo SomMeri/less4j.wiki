@@ -46,7 +46,7 @@ Mixin declaration with parentheses acts as mixin only. It can be called, but its
  - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
  - `.mixin {...}` - mixin is also a ruleset and will be copied into the output.
 
-The parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
+Empty parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
 
 Create and use two mixins without parameters:
 <pre><code>.mixin() {
