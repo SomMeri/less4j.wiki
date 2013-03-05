@@ -156,7 +156,7 @@ compiles into:
 <pre><code>.some .selector div {
 &nbsp;&nbsp;color: #33acfe;
 &nbsp;&nbsp;padding: 4;
-&nbsp;&nbsp;margin: 2 2 2 2;
+&nbsp;&nbsp;margin: 2, 2, 2, 2;
 }
 </code></pre>
 
