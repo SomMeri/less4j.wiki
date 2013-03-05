@@ -1,7 +1,15 @@
-Media type can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors inside multiple media types. 
+Css @media rule is used to define rulesets valid only on certain media types, for example only when printing document or on small screen. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
 
-## Bubbling
-Media types nested into rulesets "bubble" on top of style sheet, collect all selectors encountered on the way up and copy them inside itself. All declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
+Less @media rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types.
+
+Nested media rules bubble on to of style sheet and:
+* copy all encountered selectors into their own bodies,
+* merge their own media queries with all media queries encountered on the way up.
+
+Media merging happens when the compiler encounters media nested into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
+
+## Bubbling Through Selectors
+As media rule "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
 Example input:
 
