@@ -13,11 +13,13 @@ Each of these features is described in a separate section. In addition, last two
 ## Syntax Overview
 Mixin declaration has four parts: name, parameters, guard condition and body. The name must start either with a dot '.' or a hash '#' and must be without whitespaces or special symbols other then a dot '.' or a hash '#'. Otherwise said, mixins name must be composed of valid css class names or element ids. Valid names: `.mixin`, `#id123`, `.mixin.extended`, `#id123.something#98`.
 
-Both parameters and a guard condition are optional and explained in their own sections. The body is enclosed in curly braces '{}' and contains a list of declarations.
+### Declaring Mixins
+Both parameters and guard condition are optional. The body is enclosed in curly braces '{}' and contains a list of declarations.
  - `.mixinsName(parameters) when (guard condition) { declaration: value; }`
  - `#mixinsName(parameters) when (guard condition) { declaration: value; }`
 
-Place mixins name wherever you want to include its properties and nested rulesets. The name can be followed by a parentheses with a list of parameters and by the !important keyword. It must end with semicolon ';'.
+### Calling Mixins
+Place mixins name wherever you want to include its properties and nested rulesets. The name can be followed by parentheses with list of parameters and by the !important keyword. It must end with semicolon ';'.
  - `.mixinsName(parameters) !important;`
  - `#mixinsName(parameters) !important;`
 
