@@ -40,7 +40,7 @@ Css @media rule is used to define rulesets valid only on certain media types, fo
 
 Less @media rule can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Media-Bubbling-and-Merging). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
 
-In practice, media rule nested into rulesets "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. All declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
+In practice, media rule nested into rulesets "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
 Media merging happens when the compiler encounters media nested into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
 
