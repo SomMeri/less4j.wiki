@@ -26,7 +26,9 @@ Standard css does not have an easy way to say: I want this ruleset to be just li
 Mixins are a solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. All ported mixins features are described in [Mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins) page.
 
 ## Namespaces
-[Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulates a group of mixins under common name. They are used to avoid naming conflicts and to encapsulate and isolate a group of mixins from outside world.
+[Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulate a group of mixins under common name. They have two purposes:
+* avoid naming conflicts in bigger projects,
+* encapsulate/isolate a group of mixins from outside world. 
 
 ## Escaping
 Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors interpolation).
