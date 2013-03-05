@@ -40,8 +40,6 @@ Media type can be [nested into rulesets, mixins or any other less structures](ht
 
 Media merging happens when the compiler encounters media nested into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
 
-Finally, media query can be [placed into a variable](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) and reused on multiple places. It is very similar to selectors escaping.
-
 ## Import
 Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) allow style sheets to import other style sheets. Less supports both CSS and less files import. Imported CSS and less files are treated differently. While the compiler does not modify CSS import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
 
