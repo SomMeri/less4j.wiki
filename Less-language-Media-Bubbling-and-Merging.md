@@ -14,7 +14,8 @@ Example input:
     #a {
       color: blue;
       padding: 2 2 2 2;
-      @media print { // all is good except the color
+      // printed document should be rendered differently - it should not be colored
+      @media print { 
         color: black;
       }
     }
