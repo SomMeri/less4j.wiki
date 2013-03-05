@@ -77,7 +77,7 @@ compiles into:
         color: black;
       }
     }
-    @media print and (max-width: 117px) { // margin should be smaller in small media
+    @media print and (max-width: 117px) { // print on small media should use smaller margin
       .class {
         margin: 1 1 1 1;
       }
