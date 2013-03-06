@@ -113,32 +113,32 @@ Less.js output:
 </code></pre>
 
 ## Lazy Loading
-Less language requires variables to be declared, but it does not require them to  be declared before being used. The variable has to be declared in the current scope. Since this behavior is probably related to the previous point, we will adjust our implementation once two issues mentioned in the above sections close.
+Less language requires variables to be declared, but it does not require them to  be declared before being used. 
 
-This is OK:
-<pre><code>@var: @a;
-@a: 100%;
+valid less snippet:
 
-.lazy-eval {
-  width: @var;
-}
-</code></pre>
+    lazy-eval {
+      width: @var;
+    }
 
-Lazy loading applies also across scopes:
-<pre><code>@var: @a;
-@a: 100%;
+    @var: @a;
+    @a: 9%;
 
-.lazy-eval-scope {
-  @a: 9%;
-  width: @var;
-}
-</code></pre>
+this is valid less too:
 
-compiles into:
-<pre><code>.lazy-eval-scope {
-  width: 9%;
-}
-</code></pre>
+    .lazy-eval-scope {
+      width: @var;
+      @a: 9%;
+    }
+
+    @var: @a;
+    @a: 100%;
+
+both compile into:
+
+    .lazy-eval-scope {
+      width: 9%;
+    }
 
 ## Not Supported
 What is not supported:
