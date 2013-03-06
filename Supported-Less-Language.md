@@ -87,15 +87,35 @@ compiled css:
       padding: 1;
     }
 
-## Nesting
-A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
-
-[Nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
-
 ## Namespaces
 [Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulate a group of mixins under common name. They have two purposes:
 * avoid naming conflicts in bigger projects,
 * encapsulate/isolate a group of mixins from outside world. 
+
+## Nesting
+A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+
+[Nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) ruleset will not contain outer selector css properties.
+
+Simple example:
+
+    // style for wish list
+    .wish-list { // outer ruleset
+       background-color: blue;
+      .unavailable-item { // nested ruleset
+         // special rules for wished but unavailable items
+         background-color: red;
+      }
+    }
+
+compiled css:
+
+    .wish-list {
+      color: blue;
+    }
+    .wish-list .unavailable-item {
+      color: red;
+    }
 
 ## Media Bubbling and Merging
 Css @media rule is used to define rulesets valid only on certain media types, for example only when printing document or on small screen. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
