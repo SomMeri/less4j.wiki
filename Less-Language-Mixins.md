@@ -161,50 +161,50 @@ compiles into:
 </code></pre>
 
 As before, it is legal to define multiple mixins with the same. Less will join properties of all that can apply. If you used the mixin with one parameter e.g. `.mixin(green);`, then properties of all mixins with exactly one mandatory parameter will be used:
-<pre><code>.mixin(@color) {
-&nbsp;&nbsp;color: @color;
-}
-.mixin(@color, @padding:2) {
-&nbsp;&nbsp;color: @color;
-&nbsp;&nbsp;padding: @padding;
-}
-.mixin(@color, @padding, @margin: 2) {
-&nbsp;&nbsp;color: @color;
-&nbsp;&nbsp;padding: @padding;
-&nbsp;&nbsp;margin: @margin @margin @margin @margin;
-}
-.some .selector div {
-&nbsp;&nbsp;.mixin(#008000);
-}
-</code></pre>
+
+    .mixin(@color) {
+      color-1: @color;
+    }
+    .mixin(@color; @padding:2) {
+      color-2: @color;
+      padding: @padding;
+    }
+    .mixin(@color; @padding; @margin: 2) {
+      color-3: @color;
+      padding: @padding;
+      margin: @margin @margin @margin @margin;
+    }
+    .some .selector div {
+      .mixin(#008000);
+    }
 
 compiles into:
-<pre><code>.some .selector div {
-  color: #008000;
-  color: #008000;
-  padding: 2;
-}
-</code></pre>
+
+    .some .selector div {
+      color-1: #008000;
+      color-2: #008000;
+      padding: 2;
+    }
 
 ### Named Parameters
 A mixin reference can supply parameters values by their names instead of just positions. Any parameter can be referenced by its name and they do not have to be in any special order:
-<pre><code>.mixin(@color: black, @padding: 2, @margin: 2) {
+<pre><code>.mixin(@color: black; @padding: 2; @margin: 2) {
 &nbsp;&nbsp;...
 }
 .some .selector div {
 &nbsp;&nbsp;//use named parameters to call the mixin
-&nbsp;&nbsp;.mixin(@margin:4, @color: #33acfe);
+&nbsp;&nbsp;.mixin(@margin:4; @color: #33acfe);
 }
 </code></pre>
 
 If reference contains both positional and named parameters, less assigns named parameters first. Unnamed parameters are then used to fill values for all remaining arguments starting at the left:
 
 Input:
-<pre><code>.mixin(@a:defA, @b:defB, @c:defC, @d:defD) {
+<pre><code>.mixin(@a:defA; @b:defB; @c:defC; @d:defD) {
 &nbsp;&nbsp;arguments: @a, @b, @c, @d;
 }
 .some .selector div {
-&nbsp;&nbsp;.mixin(1, @a:a, 2);
+&nbsp;&nbsp;.mixin(1; @a:a; 2);
 }
 </code></pre>
 
@@ -221,11 +221,11 @@ Named collector parameter:
 <pre><code>.mixin(@collected...) {
 &nbsp;&nbsp;declaration: @collected;
 }
-.mixin(@a, @collected...) {
+.mixin(@a; @collected...) {
 &nbsp;&nbsp;declaration: @collected;
 }
 #collector {
-&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+&nbsp;&nbsp;.mixin(0; 1; 2; 3; 'end');
 }
 </code></pre>
 
@@ -240,11 +240,11 @@ Unnamed collector parameter:
 <pre><code>.mixin(...) {
 &nbsp;&nbsp;declaration: value;
 }
-.mixin(@a, ...) {
+.mixin(@a; ...) {
 &nbsp;&nbsp;declaration: @a;
 }
 #collector {
-&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+&nbsp;&nbsp;.mixin(0; 1; 2; 3; 'end');
 }
 </code></pre>
 
@@ -262,11 +262,11 @@ All mixins arguments are collected in a list and stored inside the `@arguments` 
 <pre><code>.mixin(...) {
 &nbsp;&nbsp;declaration: @arguments;
 }
-.mixin(@a, ...) {
+.mixin(@a; ...) {
 &nbsp;&nbsp;declaration: @a @arguments;
 }
 #collector {
-&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+&nbsp;&nbsp;.mixin(0; 1; 2; 3; 'end');
 }
 </code></pre>
 
@@ -282,11 +282,11 @@ Note: the @arguments variable name is not reserved. You can create custom parame
 @arguments: 10;
 &nbsp;&nbsp;declaration: @arguments;
 }
-.mixin(@a, @b, @arguments...) {
+.mixin(@a; @b; @arguments...) {
 &nbsp;&nbsp;declaration: @arguments;
 }
 #collector {
-&nbsp;&nbsp;.mixin(0, 1, 2, 3, 'end');
+&nbsp;&nbsp;.mixin(0; 1; 2; 3; 'end');
 }
 </code></pre>
 
@@ -324,17 +324,15 @@ compiled into:
 }
 </code></pre>
 
-Note: less.js implementation of this feature has a bug does not work with nested mixins (https://github.com/cloudhead/less.js/issues/740)
-
 ## Guards
 A guard contains condition attached to a mixin. Each mixin can have multiple guards separated by comma ',' and condition inside the guard must be enclosed in parentheses `.mixin(...) when guard1, guard2, ..., guardn`. A mixin with multiple guards is used only if at least one guard is satisfied. Otherwise said, the comma does 'or'.
 
 Mixin with two guards, each guard have one condition:
-<pre><code>.mixin(@a, @b) when (@a&lt;10),(@b&lt;10) {
+<pre><code>.mixin(@a; @b) when (@a&lt;10),(@b&lt;10) {
 &nbsp;&nbsp;declaration: @a @b;
 }
 #guarded {
-&nbsp;&nbsp;.mixin(100, 1);
+&nbsp;&nbsp;.mixin(100; 1);
 }
 </code></pre>
 
@@ -457,7 +455,7 @@ Example:
 Pattern matching is guards predecessor. Its purpose is similar: turn on and off mixins depending on some condition. Any parameter in mixin declaration can be replaced by a pattern. A pattern must be a simple expression: an identifier, a string, a color or a number. Pattern empowered mixin is used the same way as regular mixin. Less then compares supplied values against declared patterns and use it only if they match.
 
 Mixin declaration, first and third parameters have been replaced by patterns:
-<pre><code>.mixin(pattern, @a, 4px) { 
+<pre><code>.mixin(pattern; @a; 4px) { 
 &nbsp;&nbsp;declaration: @a;
 }
 </code></pre>
@@ -470,17 +468,17 @@ Example, quote type:
 <pre><code>.mixin(...) { 
 &nbsp;&nbsp;//catch all mixin to avoid "No matching definition" compiler complains
 }
-.mixin(@a, 'value') { 
+.mixin(@a; 'value') { 
 &nbsp;&nbsp;declaration: single quote;
 }
-.mixin(@a, "value") { 
+.mixin(@a; "value") { 
 &nbsp;&nbsp;declaration: double quote;
 }
 #singleQuote { 
-&nbsp;&nbsp;.mixin(2, 'value'); 
+&nbsp;&nbsp;.mixin(2; 'value'); 
 }
 #doubleQuote { 
-&nbsp;&nbsp;.mixin(2, "value"); 
+&nbsp;&nbsp;.mixin(2; "value"); 
 }
 </code></pre>
 
@@ -497,14 +495,14 @@ Example, number suffix:
 <pre><code>.mixin(...) { 
 &nbsp;&nbsp;//catch all mixin to avoid "No matching definition" compiler complains
 }
-.mixin(@a, 4px) { 
+.mixin(@a; 4px) { 
 &nbsp;&nbsp;declaration: @a;
 }
 #rightPattern { 
-&nbsp;&nbsp;.mixin(2, 4px); 
+&nbsp;&nbsp;.mixin(2; 4px); 
 }
 #wrongPattern { 
-&nbsp;&nbsp;.mixin(2, 4%); 
+&nbsp;&nbsp;.mixin(2; 4%); 
 }
 </code></pre>
 
