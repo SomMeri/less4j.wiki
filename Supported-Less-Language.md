@@ -99,7 +99,6 @@ A ruleset can be written inside another ruleset. The compiler then removes inner
 
 Simple example:
 
-    // style for wish list
     .wish-list { // outer ruleset
        background-color: blue;
       .unavailable-item { // nested ruleset
