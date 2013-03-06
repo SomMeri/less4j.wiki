@@ -24,9 +24,15 @@ Less supports also several [build-in functions](https://github.com/SomMeri/less4
 
 Simple example:
 
+    // general theme settings
     @themeColor: green; 
+    @themePadding: 3; 
+
+    // No matter how is the theme defined, code examples are going to be 
+    // darker then the rest of the page and have bigger padding.
     pre {
-      background-color: darken(@themeColor, 10%); // 
+      background-color: darken(@themeColor, 10%); // darker then usual color
+      padding: (@themePadding+1) // bigger then usual padding
     }
 
 ## Escaping
