@@ -123,7 +123,60 @@ Less @media rule can be [nested into rulesets, mixins or any other less structur
 
 In practice, media rule nested into rulesets "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
+Simple example:
+
+    .wish-list { 
+      padding: 4;
+      @media mobile { // mobile version uses smaller padding
+        padding: 2;
+      }
+    }
+
+compiled css:
+
+    // wish list styles on desktop or anything else that is not mobile are not affected
+    .wish-list { 
+      padding: 4;
+    }
+    // wish list styles on mobile use special styles
+    @media mobile { 
+      .wish-list { // selectors encountered on the way up have been copied into the media clause
+        padding: 2;
+      }
+    }
+
 Media merging happens when the compiler encounters media nested into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
+
+Simple example:
+
+    .wish-list { 
+      padding: 4;
+      @media mobile { // mobile version uses smaller padding
+        padding: 2;
+        @media (max-width: 80px) { // really small phones need to adjust also margin
+          margin: 2;
+       } 
+      }
+    }
+
+compiled css:
+
+    // wish list styles on desktop or anything else that is not mobile are not affected
+    .wish-list {
+      padding: 4;
+    }
+    // wish list styles on mobile use special styles 
+    @media mobile {
+      .wish-list { // selectors encountered on the way up have been copied into the media clause - as before
+        padding: 2;
+      }
+    }
+    // wish list styles on small mobiles use yet another styles 
+    @media mobile and (max-width: 80px) { // all media queries encountered on the way up have to be satisfied
+      .wish-list { // selectors encountered on the way up have been copied into the media clause
+        margin: 2;
+      }
+    }
 
 ## Import
 Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) are able to import both css and less style sheets. However, imported css and less files are treated differently. While the compiler does not modify css import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
