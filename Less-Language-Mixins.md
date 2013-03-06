@@ -122,6 +122,48 @@ Nested mixins are not allowed to have appender on any other place then beginning
 }
 </code></pre>
 
+## Mixins With Rulesets
+Nesting rulesets into mixins is allowed. Nested rulesets are placed into the caller the same way as all mixins property declarations.
+
+Example input:
+<pre><code>.mixin() {
+  color: #33acfe;
+  //ruleset nested inside mixin
+  nested ruleset {
+    margin: 2 2 2 2;
+  }
+}
+div {
+  .mixin;
+}
+</code></pre>
+
+compiles into:
+<pre><code>div {
+  color: #33acfe;
+}
+div nested ruleset {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
+If the mixin contains only nested rulesets and no property declaration, then it can be called from the style sheet top level:
+<pre><code>.mixin() {
+  //ruleset nested inside mixin
+  nested ruleset {
+    margin: 2 2 2 2;
+  }
+}
+//call the mixin from style sheet top level
+.mixin;
+</code></pre>
+
+compiles into:
+<pre><code>nested ruleset {
+  margin: 2 2 2 2;
+}
+</code></pre>
+
 ## Parameters
 This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
  - explicite parameters,
@@ -640,79 +682,5 @@ selector {
 is compiled into:
 <pre><code>selector {
 &nbsp;&nbsp;declaration: 5;
-}
-</code></pre>
-
-### Mixin Without Parameters
-Simplest possible mixin has no parameters and no guard condition. Since there are no parameters, the parentheses after its name is optional. Mixin declaration without parentheses acts as both ruleset and mixin. It can be included into other structures and its properties are going to be copied there, exactly the same way as mixin with parentheses. As it is also a ruleset, its declaration is also copied into final css.
-
-Mixin declaration with parentheses acts as mixin only. It can be called, but its declaration is never copied into the output.
- - `.mixin() {...}` - mixin declaration is removed and does not appear in the final css,
- - `.mixin {...}` - mixin is also a ruleset and will be copied into the output.
-
-The parentheses can be omitted also when calling mixins. Calls `.mixin();` and `.mixin;` are equivalent and there is no difference between them.
-
-Create and use two mixins without parameters:
-<pre><code>.mixin() {
-&nbsp;&nbsp;color: #33acfe;
-}
-.mixinNoParentheses {
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-.some .selector div {
-&nbsp;&nbsp;.mixin;
-&nbsp;&nbsp;.mixinNoParentheses ();
-}
-</code></pre>
-
-compiles into:
-<pre><code>.mixinNoParentheses {
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-.some .selector div {
-&nbsp;&nbsp;color: #33acfe;
-&nbsp;&nbsp;margin: 2 2 2 2;
-}
-</code></pre>
-
-## Nesting
-Nesting rulesets into mixins is allowed. Nested rulesets are placed into the caller the same way as all mixins property declarations.
-
-Example input:
-<pre><code>.mixin() {
-  color: #33acfe;
-  //ruleset nested inside mixin
-  nested ruleset {
-    margin: 2 2 2 2;
-  }
-}
-div {
-  .mixin;
-}
-</code></pre>
-
-compiles into:
-<pre><code>div {
-  color: #33acfe;
-}
-div nested ruleset {
-  margin: 2 2 2 2;
-}
-</code></pre>
-
-If the mixin contains only nested rulesets and no property declaration, then it can be called from the style sheet top level:
-<pre><code>.mixin() {
-  //ruleset nested inside mixin
-  nested ruleset {
-    margin: 2 2 2 2;
-  }
-}
-//call the mixin from style sheet top level
-.mixin;
-</code></pre>
-
-compiles into:
-<pre><code>nested ruleset {
-  margin: 2 2 2 2;
 }
 </code></pre>
