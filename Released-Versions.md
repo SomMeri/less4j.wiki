@@ -1,3 +1,7 @@
+## less4j-1.0.0
+* floating numbers format bug fix,
+* support for @-moz-document
+
 ## less4j-0.0.14
 * semicolon as mixins arguments divisor, 
 * allowed variables inside media queries,
