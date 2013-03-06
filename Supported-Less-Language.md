@@ -65,15 +65,32 @@ compiled css:
       content: ^//* some horrible but needed css hack;
     }
 
+## Mixins
+Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change the shared part, then you have to change it on all those copied places.
+
+Mixins are a solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. Mixins features are described in [Mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins) page.
+
+Simple example:
+
+    .mixin() {
+      margin: 2;
+      padding: 1;
+    }
+    pre {
+      .mixin();
+    }
+
+compiled css:
+
+    pre {
+      margin: 2;
+      padding: 1;
+    }
+
 ## Nesting
 A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
 
 [Nested](https://github.com/SomMeri/less4j/wiki/Less-language-Nesting) ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
-
-## Mixins
-Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change the shared part, then you have to change it on all those copied places.
-
-Mixins are a solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. All ported mixins features are described in [Mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins) page.
 
 ## Namespaces
 [Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulate a group of mixins under common name. They have two purposes:
