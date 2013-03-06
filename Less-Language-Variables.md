@@ -113,7 +113,7 @@ Less.js output:
 </code></pre>
 
 ## Lazy Loading
-Less language requires variables to be declared, but it does not require them to  be declared before being used. 
+Less variables are lazy loaded and do not have to be declared before being used. 
 
 Valid less snippet:
 
