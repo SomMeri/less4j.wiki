@@ -187,7 +187,7 @@ compiles into:
 </code></pre>
 
 ### Named Parameters
-A mixin reference can supply parameters values by their names instead then just positions. Any parameter can be referenced by its name and they do not have to be in any special order:
+A mixin reference can supply parameters values by their names instead of just positions. Any parameter can be referenced by its name and they do not have to be in any special order:
 <pre><code>.mixin(@color: black, @padding: 2, @margin: 2) {
 &nbsp;&nbsp;...
 }
