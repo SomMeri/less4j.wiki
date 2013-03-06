@@ -1,4 +1,4 @@
-Less is an attempt to make css style sheets easier to read and maintain while keeping the syntax and behavior as close to css as possible. Less is an extension of css and adds multiple dynamic features into it. Any valid css file is also valid less file, so no one has to rewrite all his style sheets into an entirely different language.
+Less is an attempt to make css style sheets easier to read and maintain while keeping the syntax and behavior as close to css as possible. It is an extension of css and adds multiple dynamic features into standard style sheets. As any valid css file is also valid less file, no one has to rewrite all his sheets into an entirely different language.
 
 This page describes less additions into css.
 
