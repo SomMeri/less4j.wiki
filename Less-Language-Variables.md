@@ -115,7 +115,7 @@ Less.js output:
 ## Lazy Loading
 Less language requires variables to be declared, but it does not require them to  be declared before being used. 
 
-valid less snippet:
+Valid less snippet:
 
     lazy-eval {
       width: @var;
