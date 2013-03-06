@@ -10,10 +10,24 @@ Variables can be used:
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
+Simple example:
+
+    @variable: 2; //declare variable
+    pre {
+      padding: @variable; //use variable
+    }
+
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
 Less supports also several [build-in functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions). 
+
+Simple example:
+
+    @themeColor: green; 
+    pre {
+      background-color: darken(@themeColor, 10%); // 
+    }
 
 ## Escaping
 Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors and media queries interpolation).
@@ -49,4 +63,3 @@ Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Im
 
 ## Other Compiler Features
 Less compilers performs few additional output optimizations. Those are described in [Other Compiler Features](https://github.com/SomMeri/less4j/wiki/Less-Language-Other-Compiler-Features) wiki page.
-
