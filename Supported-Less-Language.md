@@ -111,10 +111,10 @@ Simple example:
 
 compiled css:
 
-    .wish-list {
+    .wish-list { // outer ruleset is unchanged
       color: blue;
     }
-    .wish-list .unavailable-item {
+    .wish-list .unavailable-item { // special rules for wished but unavailable items
       color: red;
     }
 
