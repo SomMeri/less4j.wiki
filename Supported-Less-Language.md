@@ -17,6 +17,12 @@ Simple example:
       padding: @variable; //use variable
     }
 
+compiled css:
+
+    pre {
+      padding: 2;
+    }
+
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
@@ -35,10 +41,29 @@ Simple example:
       padding: (@themePadding+1) // bigger then usual padding
     }
 
+compiled css:
+
+    pre {
+      background-color: #004d00;
+      padding: 4;
+    }
+
 ## Escaping
 Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors and media queries interpolation).
 
 [Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary string as property or variable value.
+
+Simple example:
+
+    .weird-element {
+      content: ~"^//* some horrible but needed css hack";
+    }
+
+compiled css:
+
+    .weird-element {
+      content: ^//* some horrible but needed css hack;
+    }
 
 ## Nesting
 A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
