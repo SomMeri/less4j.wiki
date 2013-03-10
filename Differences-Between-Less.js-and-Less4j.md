@@ -359,3 +359,43 @@ Less4j is able to compile it, but it produces a warning:
     }
 
     WARNING 2:8 Usage of less4j only feature - input is incompatible with less.js. Variable can not be used to replace only part of media query, it must contain the whole query.
+
+## Supports At-Rule 
+Less.js does not parse nor translates supports condition found in @supports at-rule. It prints it into output as is. Less4j parses and translates it. 
+
+### Evaluation
+Less.js does not support expression evaluation inside supports conditions. Supports at rule in less will be unchanged by less.js:
+
+    @size: (3+4); 
+    @supports (width: (@size+1)) {
+        /* ... */
+    }
+
+Less.js output:
+
+    @supports (width: (@size+1)) {
+      /* ... */
+    }
+
+Less4j output:
+
+    @supports (width: 8) {
+      /* ... */
+    }
+
+### Validation
+
+### Formatting
+Less.js prints supports condition as is, less4j may change its formatting.
+
+Less.js makes no modification to this input:
+
+    @supports (  color: #ff00ff    ) {
+      width: 397px;
+    }
+
+Less4j formats it:
+
+    @supports (color: #ff00ff) {
+      width: 397px;
+    }
