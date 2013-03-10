@@ -163,7 +163,7 @@ is compiled into:
 }
 </code></pre>
 
-### Caller Scope Polluted By Called Mixins
+### Caller Scope Polluted By Called Mixins <a name="Scope-Polluted-By-Called-Mixins"></a>
 Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect, each is shown in separate section. 
 
 If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
