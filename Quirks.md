@@ -164,7 +164,9 @@ is compiled into:
 </code></pre>
 
 ### Caller Scope Polluted By Called Mixins
-Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect.
+Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect, each is shown in separate section. 
+
+If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
 
 #### Less.js-1.3.3
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
