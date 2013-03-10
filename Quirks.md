@@ -167,11 +167,34 @@ is compiled into:
 Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect.
 
 #### Workaround
+If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
+
+Sample input: 
+
+    #encapsulation {
+      @size: 2;
+      .defaultPadding() {
+        padding: @size;
+      }
+    }
+
+    class {
+      @size: 3; 
+      margin: @size;
+      #encapsulation &gt; .defaultPadding(); 
+    }
+
+compiles into:
+   
+    class {
+      margin: 3;
+      padding: 2;
+    }
 
 #### Less.js-1.3.3
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
 
-Mixin rewrites caller variable. 
+Mixin rewrites caller variable:
 
     .defaultPadding() {
       @size: 2; 
@@ -191,9 +214,9 @@ Compiles into:
     }
 
 #### Less.js-1.4.x
-Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers variables.
+Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers variables. 
 
-Mixin rewrites caller variable. 
+Mixin does not rewrite caller variable, but variables not present in the callers scope are still copied there:
 
     .defaultPadding() {
       @size: 2; 
@@ -201,7 +224,7 @@ Mixin rewrites caller variable.
     }
 
     .class {
-      @size: 3; //irrelevant declaration
+      @size: 3;
       margin: @size @definedInMixin;
       .defaultPadding(); 
     }
@@ -211,3 +234,26 @@ Compiles into:
     .class {
       margin: 3 10;
     }
+
+#### Less4j
+Variables defined in mixin are not usable and do not rewrite variables defined in caller.
+
+Callers scope is unaffected by mixin call:
+
+    .defaultPadding() {
+      @size: 2; 
+      @definedInMixin: 10;
+    }
+
+    .class {
+      @size: 3; 
+      margin: @size ; //you can not use @definedInMixin variable
+      .defaultPadding(); 
+    }
+
+Compiles into:
+
+    .class {
+      margin: 3;
+    }
+
