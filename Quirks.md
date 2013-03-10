@@ -118,3 +118,52 @@ and compiles into:
 ## Order of Media Statements
 Less.js reorders statements in @media. It prints declarations first and rulesets second. The last declaration does not have a new line, following ruleset starts at the same line.
 
+## Scoping
+### Variables and Mixins Accessible Inside the Mixin
+Any mixin can use all variables and mixins accessible on place where it is *called*. Both *definition* and *caller* scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence.
+
+
+Mixin can use variables and mixins declared in the caller scope:
+<pre><code>.mixin() {
+&nbsp;&nbsp;declaration: @callerVariable;
+&nbsp;&nbsp;.callerMixin();
+}
+
+selector {
+&nbsp;&nbsp;@callcallerVariableerScope: 10;
+&nbsp;&nbsp;.callerMixin() {
+&nbsp;&nbsp;&nbsp;&nbsp;variable: declaration;
+&nbsp;&nbsp;}
+&nbsp;&nbsp;.mixin();
+}
+</code></pre>
+
+is compiled into:
+<pre><code>selector {
+&nbsp;&nbsp;declaration: 10;
+&nbsp;&nbsp;variable: declaration;
+}
+</code></pre>
+
+Declaration scope value takes precedence:
+<pre><code>.mixin() {
+&nbsp;&nbsp;@scope: 5;
+&nbsp;&nbsp;declaration: @scope;
+}
+
+selector {
+&nbsp;&nbsp;@scope: 10;
+&nbsp;&nbsp;.mixin();
+}
+</code></pre>
+
+is compiled into:
+<pre><code>selector {
+&nbsp;&nbsp;declaration: 5;
+}
+</code></pre>
+
+### Caller Scope Polluted By Called Mixins
+TODO
+Less.js-1.3.3: Variables defined in mixin are usable and can rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so the mixin can rewrite callers variable value.
+
