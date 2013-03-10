@@ -52,3 +52,16 @@ Test Case:
 Links:
 - W3c specification: http://dev.w3.org/csswg/css3-page/
 - W3c test cases: not available yet
+
+## Supports At-Rule
+Less4j translates CSS3 Supports At-Rule
+
+Test Case:
+- Since w3c did not released test suite and specification is not finished yet, we created test cases from examples in chapter 6. of the CSS Conditional Rules Module Level 3 Editor's Draft 21 February 2013 version of the specification.
+- An additional tests set created from from Mozilla and Opera specifications is located in StrictComplianceTest test case.
+
+Links:
+- W3c specification: http://dev.w3.org/csswg/css3-conditional/#at-supports
+- W3c test cases: not available yet
+- Mozilla specification: https://developer.mozilla.org/en-US/docs/CSS/@supports
+- Opera specification: http://dev.opera.com/articles/view/native-css-feature-detection-via-the-supports-rule/
