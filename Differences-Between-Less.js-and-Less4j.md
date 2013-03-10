@@ -410,3 +410,12 @@ Less4j formats it:
     @supports (color: #ff00ff) {
       width: 397px;
     }
+
+## Mixins
+### Mixins Scope Treatment
+Variables and mixins defined inside mixins are treated differently by less.js-1.3.3, less.js-1.4.x  and less4j:  
+* less.js-1.3.3: Variables defined in mixin are usable and can rewrite values of variables defined in caller.
+* less.js-1.4.x: Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite values of callers variables. 
+* less4j: Variables defined in mixin are not usable and do not rewrite variables defined in caller.
+
+Details, examples and also [workaround](https://github.com/SomMeri/less4j/wiki/Quirks#wiki-pollute-workaround) are located on [quirks page](https://github.com/SomMeri/less4j/wiki/Quirks#wiki-Scope-Polluted-By-Called-Mixins).This difference is tracked here: https://github.com/SomMeri/less4j/issues/85 .
