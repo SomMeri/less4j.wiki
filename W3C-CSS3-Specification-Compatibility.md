@@ -54,7 +54,7 @@ Links:
 - W3c test cases: not available yet
 
 ## Supports 
-Less4j translates CSS3 Supports At-Rule
+Less4j translates CSS3 Supports At-Rule.
 
 Test Case:
 - Since w3c did not released test suite and specification is not finished yet, we created test cases from examples in chapter 6. of the CSS Conditional Rules Module Level 3 Editor's Draft 21 February 2013 version of the specification.
