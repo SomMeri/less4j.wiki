@@ -191,4 +191,23 @@ Compiles into:
     }
 
 #### Less.js-1.4.x
+Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers variables.
 
+Mixin rewrites caller variable. 
+
+    .defaultPadding() {
+      @size: 2; 
+      @definedInMixin: 10;
+    }
+
+    .class {
+      @size: 3; //irrelevant declaration
+      margin: @size @definedInMixin;
+      .defaultPadding(); 
+    }
+
+Compiles into:
+
+    .class {
+      margin: 3 10;
+    }
