@@ -384,6 +384,17 @@ Less4j output:
     }
 
 ### Validation
+CSS specification does not allow mixing of 'and', 'or', and 'not' operators without a layer of parentheses. Both less.js and less4j are able to translate such input, but less4j throws a warning on it.
+
+Less example:
+
+    @supports (color: #ff00ff) and (size: 2) or (padding: 3) {
+      /* ... */
+    }
+
+Less4j warning:
+
+    WARNING 1:42 CSS specification does not allow mixing of 'and', 'or', and 'not' operators without a layer of parentheses. Operators 'or' at 1:42' and 'and' at 1:28 are in the same layer of parentheses.
 
 ### Formatting
 Less.js prints supports condition as is, less4j may change its formatting.
