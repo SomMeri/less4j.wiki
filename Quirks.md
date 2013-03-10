@@ -166,31 +166,6 @@ is compiled into:
 ### Caller Scope Polluted By Called Mixins
 Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect.
 
-#### Workaround
-If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
-
-Sample input: 
-
-    #encapsulation {
-      @size: 2;
-      .defaultPadding() {
-        padding: @size;
-      }
-    }
-
-    class {
-      @size: 3; 
-      margin: @size;
-      #encapsulation &gt; .defaultPadding(); 
-    }
-
-compiles into:
-   
-    class {
-      margin: 3;
-      padding: 2;
-    }
-
 #### Less.js-1.3.3
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
 
@@ -255,5 +230,30 @@ Compiles into:
 
     .class {
       margin: 3;
+    }
+
+#### Workaround <a name="pollute-workaround"></a>
+If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
+
+Sample input: 
+
+    #encapsulation {
+      @size: 2;
+      .defaultPadding() {
+        padding: @size;
+      }
+    }
+
+    class {
+      @size: 3; 
+      margin: @size;
+      #encapsulation &gt; .defaultPadding(); 
+    }
+
+compiles into:
+   
+    class {
+      margin: 3;
+      padding: 2;
     }
 
