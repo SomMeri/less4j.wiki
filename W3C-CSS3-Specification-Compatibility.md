@@ -22,7 +22,7 @@ Links:
 - W3c specification: http://www.w3.org/TR/css3-selectors/
 - W3c test cases: http://www.w3.org/Style/CSS/Test/CSS3/Selectors/current/
 
-## @keyframes Animations
+## Keyframes Animations At-Rule
 Less4j translates CSS3 @keyframes Animations.
 
 Test Case:
@@ -32,7 +32,7 @@ Links:
 - W3c specification: http://www.w3.org/TR/css3-animations/
 - W3c test cases: not available yet
 
-## @document At-Rules
+## Document At-Rules
 Less4j translates CSS3 @document at-rules. W3c specification was still work in progress at the time of implementation, future changes are possible.
 
 Test Case:
