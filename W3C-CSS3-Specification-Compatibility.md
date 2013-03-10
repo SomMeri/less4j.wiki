@@ -32,8 +32,8 @@ Links:
 - W3c specification: http://www.w3.org/TR/css3-animations/
 - W3c test cases: not available yet
 
-## Document At-Rules
-Less4j translates CSS3 @document at-rules. W3c specification was still work in progress at the time of implementation, future changes are possible.
+## Document At-Rule
+Less4j translates CSS3 @document at-rule. W3c specification was still work in progress at the time of implementation, future changes are possible.
 
 Test Case:
 - Since w3c did not released test cases for this, the test case is part of basic StrictComplianceTest CSS compatibility test.
