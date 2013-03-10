@@ -164,6 +164,31 @@ is compiled into:
 </code></pre>
 
 ### Caller Scope Polluted By Called Mixins
-TODO
-Less.js-1.3.3: Variables defined in mixin are usable and can rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so the mixin can rewrite callers variable value.
+Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect.
+
+#### Workaround
+
+#### Less.js-1.3.3
+Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
+
+Mixin rewrites caller variable. 
+
+    .defaultPadding() {
+      @size: 2; 
+      @definedInMixin: 10;
+    }
+
+    .class {
+      @size: 3; //irrelevant declaration
+      margin: @size @definedInMixin;
+      .defaultPadding(); 
+    }
+
+Compiles into:
+
+    .class {
+      margin: 2 10;
+    }
+
+#### Less.js-1.4.x
 
