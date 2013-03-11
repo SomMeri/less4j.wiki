@@ -43,7 +43,7 @@ compiles into
 If the variable contains a string, then it can act as a reference to another variable. Use `@<variable name>` syntax to use variable value indirectly:
 
     @number: 10;
-    @@reference: "number";
+    @reference: "number";
     h1 {
       size: @@reference;
     } 
