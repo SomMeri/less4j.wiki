@@ -2,6 +2,23 @@ Less is an attempt to make css style sheets easier to read and maintain while ke
 
 This page describes less additions into css.
 
+## Escaping
+Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors and media queries interpolation).
+
+[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary string as property or variable value.
+
+Simple example:
+
+    .weird-element {
+      content: ~"^//* some horrible but needed css hack";
+    }
+
+compiled css:
+
+    .weird-element {
+      content: ^//* some horrible but needed css hack;
+    }
+
 ## Variables
 [Variables](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables) are named values. Each number, color, string or any value can be assigned to a variable and the rest of the sheet then references variable instead of the original value. This makes style sheet maintenance much easier - use them right and each color or margin change will done on one place only. Searching through all style sheets to change all 'blue' into new main theme color is not needed anymore.
 
@@ -12,17 +29,28 @@ Variables can be used:
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation>) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
 
-Simple example:
+All in one example:
 
-    @variable: 2; //declare variable
-    pre {
-      padding: @variable; //use variable
+    // declare three variables
+    @property-value: 1px;
+    @selector: ~"div.some-class"; // selector must be escaped
+    @media-query: ~"tablet"; // media query must be escaped
+
+    // use variables
+    @media @media-query { // in media query
+      @{selector} { // in selector
+        padding: @property-value; // as property value
+        in-string: "Padding was set to: @{property-value}"; // in string
+      }
     }
 
 compiled css:
 
-    pre {
-      padding: 2;
+    @media tablet {
+      div.some-class {
+        padding: 1px;
+        in-string: "Padding was set to: 1px";
+      }
     }
 
 ## Operations & Functions
@@ -48,23 +76,6 @@ compiled css:
     pre {
       background-color: #004d00;
       padding: 4;
-    }
-
-## Escaping
-Some browsers accept additional proprietary non-standard non-css syntax on top of the usual css. Less is build on top of standard css and therefore may not recognize it. You may also need to put an otherwise non-parseable value inside a variable and use it to dynamically build selector or other css part during compilation time (see selectors and media queries interpolation).
-
-[Escaping](https://github.com/SomMeri/less4j/wiki/Less-Language-Escaping) allows you to use any arbitrary string as property or variable value.
-
-Simple example:
-
-    .weird-element {
-      content: ~"^//* some horrible but needed css hack";
-    }
-
-compiled css:
-
-    .weird-element {
-      content: ^//* some horrible but needed css hack;
     }
 
 ## Mixins
