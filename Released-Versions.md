@@ -1,3 +1,8 @@
+## less4j-1.0.1
+* support for @supports,
+* jCommander dependency was made optional,
+* various bug fixes.
+
 ## less4j-1.0.0
 * floating numbers format bug fix,
 * support for @-moz-document.
