@@ -164,7 +164,7 @@ is compiled into:
 </code></pre>
 
 ### Mixin Variables Act as Return Values <a name="Scope-Polluted-By-Called-Mixins"></a>
-Variables and mixins defined inside mixins act as return values. This features behavior changed between 1.3.x and 1.4.x versions. Each is shown in separate section. 
+Variables and mixins defined inside mixins act as return values. Since return values in 1.3.x have been made in potentially dangerous way, the exact behavior of this feature changed between 1.3.x and 1.4.x versions. 
 
 #### Less.js-1.3.3
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
@@ -196,9 +196,10 @@ Variables defined in mixin acts as return values and are usable in caller, but t
 Mixin does not rewrite callers local variables, but variables not present in the callers local scope are still copied there:
 
     @nonLocal: original-value;
+
     .defaultPadding() {
-      @size: 2; 
-      @definedInMixin: 10;
+      @size: in-mixin-value; 
+      @definedInMixin: in-mixin-value;
       @nonLocal: in-mixin-value;
     }
 
@@ -211,7 +212,7 @@ Mixin does not rewrite callers local variables, but variables not present in the
 Compiles into:
 
     .class {
-      margin: 3 10 in-mixin-value;
+      margin: 3 in-mixin-value in-mixin-value;
     }
 
 #### Less4j
