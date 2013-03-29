@@ -1,3 +1,7 @@
+## less4j-1.0.2
+* added return values for mixins (1.3.x compatible behavior),
+* removed unused dependencies on slf4j.
+
 ## less4j-1.0.1
 * support for @supports,
 * jCommander dependency was made optional,
