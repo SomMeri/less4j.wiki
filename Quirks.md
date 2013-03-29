@@ -166,7 +166,7 @@ is compiled into:
 ### Mixin Variables Act as Return Values <a name="Scope-Polluted-By-Called-Mixins"></a>
 Variables and mixins defined inside mixins act as return values. Since return values in 1.3.x have been made in potentially dangerous way, the exact behavior of this feature changed between 1.3.x and 1.4.x versions. 
 
-#### Less.js-1.3.3
+#### Less.js-1.3.x
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
 
 Mixin rewrites caller variable:
@@ -189,6 +189,31 @@ Compiles into:
     }
 
 If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
+
+#### Workaround 1.3.x <a name="pollute-workaround"></a>
+If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
+
+Sample input: 
+
+    #encapsulation {
+      @size: 2;
+      .defaultPadding() {
+        padding: @size;
+      }
+    }
+
+    class {
+      @size: 3; 
+      margin: @size;
+      #encapsulation &gt; .defaultPadding(); 
+    }
+
+compiles into:
+   
+    class {
+      margin: 3;
+      padding: 2;
+    }
 
 #### Less.js-1.4.x
 Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers local variables. 
@@ -213,30 +238,5 @@ Compiles into:
 
     .class {
       margin: 3 in-mixin-value in-mixin-value;
-    }
-
-#### Workaround <a name="pollute-workaround"></a>
-If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
-
-Sample input: 
-
-    #encapsulation {
-      @size: 2;
-      .defaultPadding() {
-        padding: @size;
-      }
-    }
-
-    class {
-      @size: 3; 
-      margin: @size;
-      #encapsulation &gt; .defaultPadding(); 
-    }
-
-compiles into:
-   
-    class {
-      margin: 3;
-      padding: 2;
     }
 
