@@ -113,7 +113,7 @@ Compiles into:
       margin: in-mixin in-mixin;
     }
 
-This behavior will change in 1.4.x version: future mixin will not rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there:
+This behavior will change in 1.4.x version: future mixin will not rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there.
 
 ### Nested Mixins
 Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
