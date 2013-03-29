@@ -215,28 +215,6 @@ Compiles into:
       margin: 3 in-mixin-value in-mixin-value;
     }
 
-#### Less4j
-Variables defined in mixin are not usable and do not rewrite variables defined in caller.
-
-Callers scope is unaffected by mixin call:
-
-    .defaultPadding() {
-      @size: 2; 
-      @definedInMixin: 10;
-    }
-
-    .class {
-      @size: 3; 
-      margin: @size ; //you can not use @definedInMixin variable
-      .defaultPadding(); 
-    }
-
-Compiles into:
-
-    .class {
-      margin: 3;
-    }
-
 #### Workaround <a name="pollute-workaround"></a>
 If you want to be sure that your mixin will not pollute its callers scope, define it in a separate namespace and declare all its variables and mixins in that namespace. No matter what language variant, mixin will be able to access them, but they will not be copied into mixins caller.
 
