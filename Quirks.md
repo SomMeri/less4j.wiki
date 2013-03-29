@@ -163,7 +163,8 @@ is compiled into:
 }
 </code></pre>
 
-### Mixin Variables Act as Return Values <a name="Scope-Polluted-By-Called-Mixins"></a>
+<a name="Scope-Polluted-By-Called-Mixins"></a>
+### Mixin Variables Act as Return Values 
 Variables and mixins defined inside mixins act as return values. Since return values in 1.3.x have been made in potentially dangerous way, the exact behavior of this feature changed between 1.3.x and 1.4.x versions. 
 
 #### Less.js-1.3.x
