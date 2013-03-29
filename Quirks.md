@@ -164,9 +164,7 @@ is compiled into:
 </code></pre>
 
 ### Mixin Variables Act as Return Values <a name="Scope-Polluted-By-Called-Mixins"></a>
-Variables and mixins defined inside mixins act as return values. This features behavior changed between 1.3.x and 1.4.x versions, so each is shown in separate section. 
-
-If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
+Variables and mixins defined inside mixins act as return values. This features behavior changed between 1.3.x and 1.4.x versions. Each is shown in separate section. 
 
 #### Less.js-1.3.3
 Variables defined in mixin are usable and rewrite variables defined in caller, so it looks like the whole mixins body is copied into the caller. The last variable declaration win rule is then used to solve variables, so mixin will rewrite callers variable value.
@@ -189,6 +187,8 @@ Compiles into:
     .class {
       margin: 2 10;
     }
+
+If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
 
 #### Less.js-1.4.x
 Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers local variables. 
