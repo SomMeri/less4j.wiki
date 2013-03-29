@@ -91,7 +91,7 @@ compiles into:
 }
 </code></pre>
 
-### Return values
+### Return Values
 Variables and mixins defined inside mixins act as return values and are usable in caller. Be careful: they do rewrite variables defined in caller. Since last variable declaration win rule is used, mixin will rewrite all variables defined before its call. 
 
 Variable defined in mixin acts as return value:
