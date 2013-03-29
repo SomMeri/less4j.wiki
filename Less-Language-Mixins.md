@@ -91,6 +91,30 @@ compiles into:
 }
 </code></pre>
 
+### Return values
+Variables and mixins defined inside mixins act as return values and are usable in caller. Be careful: they do rewrite variables defined in caller. Since last variable declaration win rule is used, mixin will rewrite all variables defined before its call. 
+
+Variable defined in mixin acts as return value:
+
+    .mixin() {
+      @size: in-mixin; 
+      @definedOnlyInMixin: in-mixin;
+    }
+
+    .class {
+      @size: localy-defined-value; //irrelevant declaration
+      margin: @size @definedOnlyInMixin;
+      .mixin(); 
+    }
+
+Compiles into:
+
+    .class {
+      margin: in-mixin in-mixin;
+    }
+
+This behavior will change in 1.4.x version: future mixin will not rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there:
+
 ### Nested Mixins
 Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
 <pre><code>#theme {
