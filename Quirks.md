@@ -163,8 +163,8 @@ is compiled into:
 }
 </code></pre>
 
-### Caller Scope Polluted By Called Mixins <a name="Scope-Polluted-By-Called-Mixins"></a>
-Variables and mixins defined inside mixins can pollute callers scope. How much depends on less language dialect, each is shown in separate section. 
+### Mixin Variables Act as Return Values <a name="Scope-Polluted-By-Called-Mixins"></a>
+Variables and mixins defined inside mixins act as return values. This features behavior changed between 1.3.x and 1.4.x versions, so each is shown in separate section. 
 
 If it is a problem, last section contains [workaround](#wiki-pollute-workaround).
 
@@ -191,25 +191,27 @@ Compiles into:
     }
 
 #### Less.js-1.4.x
-Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers variables. 
+Variables defined in mixin acts as return values and are usable in caller, but they will not rewrite callers local variables. 
 
-Mixin does not rewrite caller variable, but variables not present in the callers scope are still copied there:
+Mixin does not rewrite callers local variables, but variables not present in the callers local scope are still copied there:
 
+    @nonLocal: original-value;
     .defaultPadding() {
       @size: 2; 
       @definedInMixin: 10;
+      @nonLocal: in-mixin-value;
     }
 
     .class {
       @size: 3;
-      margin: @size @definedInMixin;
+      margin: @size @definedInMixin @nonLocal;
       .defaultPadding(); 
     }
 
 Compiles into:
 
     .class {
-      margin: 3 10;
+      margin: 3 10 in-mixin-value;
     }
 
 #### Less4j
