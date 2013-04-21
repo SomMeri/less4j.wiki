@@ -2,6 +2,9 @@
 * fixed scoping issue that caused incorrect bootstrap responsive compilation,
 * added support for vendor specific `@viewport` dialects.
 
+Special remark:
+* less4j-1.0.3 compiles twitter bootstrap responsive the same way as less-1.3.3.js.
+
 ## less4j-1.0.2
 * added return values for mixins (1.3.x compatible behavior),
 * removed unused dependencies on slf4j.
