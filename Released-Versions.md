@@ -1,3 +1,7 @@
+## less4j-1.0.3
+* fixed scoping issue that caused incorrect bootstrap responsive compilation,
+* added support for vendor specific `@viewport` dialects.
+
 ## less4j-1.0.2
 * added return values for mixins (1.3.x compatible behavior),
 * removed unused dependencies on slf4j.
