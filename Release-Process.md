@@ -1,9 +1,12 @@
-## 1. Documentation
+## 1. Release Tests
+* Run release tests. Less4j can not be released if they do not pass. Release tests are located in [release tests](https://github.com/SomMeri/less4j-release-tests) repository. 
+
+## 2. Documentation
 * Update wiki and readme.md.
 * Add the next version to the [released versions](https://github.com/SomMeri/less4j/wiki/Released-Versions) page.
 * Update maven dependency version number in readme.md.
 
-## 2. Maven Central Release
+## 3. Maven Central Release
 Create, tag and upload jar:
 * `mvn clean release:prepare -Dusername=<Github Username> -Dpassword=<Github Password>`
 * `mvn release:perform -Dgpg.passphrase=<pgp passphrase>`
@@ -14,12 +17,12 @@ Finish release in maven central:
 * Close the artifact.
 * Release the artifact.
 
-## 3. Tag Wiki
+## 4. Tag Wiki
 * Download wiki `git clone https://github.com/SomMeri/less4j.wiki.git`.
 * Tag wiki `git tag less4j-<version>`.
 * Push all tags `git push --tags`.
 
-## 4. Command Line Version
+## 5. Command Line Version
 * Clone repository somewhere: `git clone https://github.com/SomMeri/less4j.git`.
 * Enter repository.
 * Checkout last tag: `git checkout less4j-<version>`.
