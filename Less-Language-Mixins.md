@@ -115,6 +115,72 @@ Compiles into:
 
 This behavior will change in 1.4.x version: future mixin will not rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there.
 
+### Unlocking Mixins
+Mixin defined in mixin acts as return value too:
+````css
+.unlock(@value) { // outer mixin
+  .doSomething() { // nested mixin
+    declaration: @value;
+  }
+}
+
+#namespace {
+  .unlock(5); // unlock doSomething mixin
+  .doSomething(); //nested mixin was copied here and is usable 
+}
+
+#use-namespace { 
+  #namespace > .doSomething(); // it works also with namespaces
+}
+````
+
+compiles into:
+````css
+#namespace {
+  declaration: 5;
+}
+#use-namespace {
+  declaration: 5;
+}
+````
+
+The outer 'unlocking' mixin must be called first. This would throw syntax error:
+````css
+.doSomething(); // syntax error: nested mixin is not available yet
+.unlock(5); // too late
+````
+
+Both variables and mixins returned by other mixins are available inside unlocked mixins:
+````css
+.defineSpecialTheme() { 
+  @theme: special; 
+  .themeMixin() {
+    special-theme-mixin: running;
+  }
+}
+
+.unlock() {
+  .showTheme() {  
+    theme-used-by-unlocked-mixin: @theme;
+    .themeMixin();
+  }
+}
+
+#namespace {
+  .unlock();
+  .defineSpecialTheme(); // return @theme variable and unlock .themeMixin mixin
+  .showTheme(); 
+}
+````
+
+compiles into:
+````css
+#namespace {
+  theme-used-by-unlocked-mixin: special;
+  special-theme-mixin: running;
+}
+````
+
 ### Nested Mixins
 Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
 <pre><code>#theme {
