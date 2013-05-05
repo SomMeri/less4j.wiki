@@ -150,37 +150,6 @@ The outer 'unlocking' mixin must be called first. This would throw syntax error:
 .unlock(5); // too late
 ````
 
-Both variables and mixins returned by other mixins are available inside unlocked mixins:
-````css
-.defineSpecialTheme() { 
-  @theme: special; 
-  .themeMixin() {
-    special-theme-mixin: running;
-  }
-}
-
-.unlock() {
-  .showTheme() {  
-    theme-used-by-unlocked-mixin: @theme;
-    .themeMixin();
-  }
-}
-
-#namespace {
-  .unlock();
-  .defineSpecialTheme(); // return @theme variable and unlock .themeMixin mixin
-  .showTheme(); 
-}
-````
-
-compiles into:
-````css
-#namespace {
-  theme-used-by-unlocked-mixin: special;
-  special-theme-mixin: running;
-}
-````
-
 ### Nested Mixins
 Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
 <pre><code>#theme {
@@ -774,3 +743,56 @@ is compiled into:
 &nbsp;&nbsp;declaration: 5;
 }
 </code></pre>
+
+Non-local declaration scope takes precedence too:
+````css
+@scope: 5;
+.mixin() {
+  declaration: @scope;
+}
+
+selector {
+  @scope: 10;
+  .mixin();
+}
+````
+
+compiles into:
+````css
+selector {
+  declaration: 5;
+}
+````
+
+## Variables and Mixins Accessible Inside Unlocked Mixin
+Both variables and mixins returned by other mixins are available inside unlocked mixins:
+````css
+.defineSpecialTheme() { 
+  @theme: special; 
+  .themeMixin() {
+    special-theme-mixin: running;
+  }
+}
+
+.unlock() {
+  .showTheme() {  
+    theme-used-by-unlocked-mixin: @theme;
+    .themeMixin();
+  }
+}
+
+#namespace {
+  .unlock();
+  .defineSpecialTheme(); // return @theme variable and unlock .themeMixin mixin
+  .showTheme(); 
+}
+````
+
+compiles into:
+````css
+#namespace {
+  theme-used-by-unlocked-mixin: special;
+  special-theme-mixin: running;
+}
+````
+
