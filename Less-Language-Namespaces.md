@@ -112,8 +112,9 @@ Namespace is defined after being used and split into two parts:
 
 compiles into:
 
-    nested {
-      color: blue;
+    .box {
+      width: 10px;
+      height: 10px;
     }
 
 ## Scoping
