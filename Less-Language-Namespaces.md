@@ -207,3 +207,65 @@ Result:
     .box {
       declaration: "local namespace";
     }
+
+### Unlocking Mixins
+You can "import" nested mixins into namespace by calling their owner mixin. Since nested mixins act as return values, all nested mixins are copied into namespace and available from there:
+
+````css
+.unlock(@value) { // outer mixin
+  .doSomething() { // nested mixin
+    declaration: @value;
+  }
+}
+
+#namespace() {
+  .unlock(5); // unlock doSomething mixin
+  .doSomething(); //nested mixin was copied here and is usable 
+}
+
+#use-namespace { 
+  #namespace > .doSomething(); // it works also with namespaces
+}
+````
+
+compiles into:
+````css
+#use-namespace {
+  declaration: 5;
+}
+````
+
+Namespaces dependency cycles are solved differently by less.js and less4j. Dependency cycle happens when two namespaces attempt to import each others mixins. For example, `#space2` imports mixins from `#abc2` which imports mixins from `#space2`:
+````css
+#space2 {
+ .test2() { 
+   .nested() {
+     available: not;
+   }
+  }
+  // use and import mixins from #abc2
+  #abc2 > .dependency(); 
+}
+#abc2 { 
+  .dependency() {
+    voila: voila;
+    .nested();
+  }
+  // use and import mixins from #space2
+  #space2 > .test2(); 
+}
+````
+
+Less4j cuts the evaluation if the cycle is detected. Cycle detection ignores variable states, evaluation is cut whenever namespace compilation requires itself to be compiled. The `#abc2 > .dependency()` will not see the `.nested` mixin, cause the `#space2 > .test2()` call leads to cycle. Evaluation will end with error:
+````css
+Errors produced by compilation of testCase
+ERROR 12:6 Could not find mixin named ".nested".
+````
+
+Less.js requires namespaces to be defined before being used. The above situation represents error too, but on line 7:
+````css
+SyntaxError: .nested is undefined in test.less on line 7, column 3:
+6   }
+7   #abc2 > .dependency();
+8 }
+````
