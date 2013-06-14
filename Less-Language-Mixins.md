@@ -125,7 +125,7 @@ Only local variables are protected. Variables inherited from parent scopes are o
   .mixin(); 
 }
 
-@size: localy-defined-value; // non-local declaration - irrelevant
+@size: globaly-defined-value; // non-local declaration - irrelevant
 ````
 
 Compiles into:
