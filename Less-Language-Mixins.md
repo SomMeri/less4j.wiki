@@ -113,6 +113,28 @@ Compiles into:
       margin: localy-defined-value in-mixin;
     }
 
+Only local variables are protected. Variables inherited from parent scopes are overridden:
+````css
+.mixin() {
+  @size: in-mixin; 
+  @definedOnlyInMixin: in-mixin;
+}
+
+.class {
+  margin: @size @definedOnlyInMixin;
+  .mixin(); 
+}
+
+@size: localy-defined-value; // non-local declaration - irrelevant
+````
+
+Compiles into:
+````css
+.class {
+  margin: in-mixin in-mixin;
+}
+````
+
 ### Unlocking Mixins
 Mixin defined in mixin acts as return value too:
 ````css
