@@ -159,11 +159,11 @@ Imported mixins act as if they have been defined at the place where they have be
 }
 
 .selector {
-  .doSomething() { // nested mixin
+  .doSomething() { 
     first: first;
   }
   .unlock(); // unlock doSomething mixin
-  .doSomething() { // nested mixin
+  .doSomething() { 
     last: last;
   }
   //all three mixins are called 
