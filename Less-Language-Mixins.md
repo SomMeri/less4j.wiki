@@ -92,7 +92,7 @@ compiles into:
 </code></pre>
 
 ### Return Values
-Variables and mixins defined inside mixins act as return values and are usable in caller. Be careful: they do rewrite variables defined in caller. Since last variable declaration win rule is used, mixin will rewrite all variables defined before its call. 
+Variables and mixins defined inside mixins act as return values and are usable in caller. Variables never rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there.
 
 Variable defined in mixin acts as return value:
 
@@ -102,7 +102,7 @@ Variable defined in mixin acts as return value:
     }
 
     .class {
-      @size: localy-defined-value; //irrelevant declaration
+      @size: localy-defined-value; //local declaration - protected
       margin: @size @definedOnlyInMixin;
       .mixin(); 
     }
@@ -110,10 +110,8 @@ Variable defined in mixin acts as return value:
 Compiles into:
 
     .class {
-      margin: in-mixin in-mixin;
+      margin: localy-defined-value in-mixin;
     }
-
-This behavior will change in 1.4.x version: future mixin will not rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there.
 
 ### Unlocking Mixins
 Mixin defined in mixin acts as return value too:
