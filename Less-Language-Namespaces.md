@@ -256,7 +256,9 @@ Namespaces dependency cycles are solved differently by less.js and less4j. Depen
 }
 ````
 
-Less4j cuts the evaluation if the cycle is detected. Cycle detection ignores variable states, evaluation is cut whenever namespace compilation requires itself to be compiled. The `#abc2 > .dependency()` will not see the `.nested` mixin, cause the `#space2 > .test2()` call leads to cycle. Evaluation will end with error:
+Less4j cuts the evaluation if the cycle is detected. Cycle detection ignores variable states, evaluation is cut whenever namespace compilation requires itself to be compiled. Cycle detection ignores variable state, the evaluation stops even if the cycling would not be infinite.
+
+The `#abc2 > .dependency()` in previous example will not see the `.nested` mixin, cause the `#space2 > .test2()` call leads to cycle. Evaluation will end with error:
 ````css
 Errors produced by compilation of testCase
 ERROR 12:6 Could not find mixin named ".nested".
@@ -269,3 +271,4 @@ SyntaxError: .nested is undefined in test.less on line 7, column 3:
 7   #abc2 > .dependency();
 8 }
 ````
+
