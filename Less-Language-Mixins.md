@@ -150,6 +150,35 @@ The outer 'unlocking' mixin must be called first. This would throw syntax error:
 .unlock(5); // too late
 ````
 
+Imported mixins act as if they have been defined at the place where they have been unlocked:
+````css
+.unlock() { // outer mixin
+  .doSomething() { // nested mixin
+    imported: imported;
+  }
+}
+
+.selector {
+  .doSomething() { // nested mixin
+    first: first;
+  }
+  .unlock(); // unlock doSomething mixin
+  .doSomething() { // nested mixin
+    last: last;
+  }
+  //all three mixins are called 
+  .doSomething(); 
+}
+````
+
+results in:
+````css
+.selector {
+  first: first;
+  imported: imported;
+  last: last;
+}
+````
 ### Nested Mixins
 Nested mixin can have leading combinator or appender. The declaration of `.mixin` inside the `#theme` is valid:
 <pre><code>#theme {
