@@ -1,3 +1,10 @@
+## less4j-1.0.4
+* mixin return values do not rewrite local scope variables,
+* added mixins unlocking.
+
+Special remark:
+* created a suite of release tests to ensure correct compilation of twitter bootstrap.
+
 ## less4j-1.0.3
 * fixed scoping issue that caused incorrect bootstrap responsive compilation,
 * added support for vendor specific `@viewport` dialects.
