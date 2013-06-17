@@ -235,7 +235,7 @@ compiles into:
 }
 ````
 
-Namespaces dependency cycles are solved differently by less.js and less4j. Dependency cycle happens when two namespaces attempt to import each others mixins. For example, `#space2` imports mixins from `#abc2` which imports mixins from `#space2`:
+Less4j cuts the evaluation if it detects dependency cycle. Dependency cycle happens when two namespaces reference each other.  For example, `#space2` references mixins from `#abc2` which references mixins from `#space2`:
 ````css
 #space2 {
  .test2() { 
@@ -256,13 +256,13 @@ Namespaces dependency cycles are solved differently by less.js and less4j. Depen
 }
 ````
 
-Less4j cuts the evaluation if the cycle is detected. Cycle detection ignores variable states, evaluation is cut whenever namespace compilation requires itself to be compiled. Cycle detection ignores variable state, the evaluation stops even if the cycling would not be infinite.
-
 The `#abc2 > .dependency()` in previous example will not see the `.nested` mixin, cause the `#space2 > .test2()` call leads to cycle. Evaluation will end with error:
 ````css
 Errors produced by compilation of testCase
 ERROR 12:6 Could not find mixin named ".nested".
 ````
+
+Cycle detection ignores variable states, evaluation is cut whenever namespace compilation requires itself to be compiled. It stops even if the cycling would not be infinite due to guards around mixins.
 
 Less.js requires namespaces to be defined before being used. The above situation represents error too, but on line 7:
 ````css
