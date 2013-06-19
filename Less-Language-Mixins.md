@@ -92,7 +92,7 @@ compiles into:
 </code></pre>
 
 ### Return Values
-Variables and mixins defined inside mixins act as return values and are usable in caller. Returned variables never rewrite callers local variables. Only variables not present in the callers local scope are going to be copied there.
+Variables and mixins defined inside mixins act as return values and are usable in caller. Returned variables never rewrite callers local variables. Only variables not present in callers local scope are going to be copied there.
 
 Variable defined in mixin acts as return value:
 
