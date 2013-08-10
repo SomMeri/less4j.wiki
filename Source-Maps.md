@@ -2,14 +2,51 @@
 
 Source map links compiled css file to its source less files. If it is available, browser debug tools show original less files instead of css version. They are currently supported only by Chrome and nightly builds of Firefox. You can read more about them on [html5 rocks](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) or [tutplus](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) sites. 
 
-Source map contains relative path to generated css file and relative paths to all source files. In addition, generated css file must contain relative path to source map. This has two important consequences:
-* source map can be generated only if less4j knows the name and location of css file to be created,
+### Source Map References
+Source map contains relative path to generated css file and relative paths to all source files. In addition, generated css file must contain relative path to source map. For example, we compiled less file located at `src/sampleInput.less` into `dist/sampleInput.css` and stored map in `dist/sampleInput.css.map` file. 
+
+Generated css file contains relative link to the map:
+````css
+.class {
+  margin: 1 1 1 1;
+}
+/*# sourceMappingURL=sampleInput.css.map */
+````
+
+Source map contains relative link to both original less file and generated css file:
+````json
+{
+"version":3,
+"file":"sampleInput.css",
+"lineCount":1,
+"mappings":"AAAAA;",
+"sources":["../src/sampleInput.less"],
+"names":[".class"]
+}
+````
+
+This has two important consequences:
+* correct source map can be generated only if less4j knows the name and location of css file to be created,
 * renaming/moving source map or generated css involves more then just copying files around.
 
-### Generating Source Maps - API
-Less4j assumes that source map will be stored in the same folder as compiled css file. Its file name is also assumed to be the same as compiled css file name with additional .map suffix.
+For example, if less file located
 
-Compiled css file name is supplied through `cssResultLocation` property of `Configuration` object. If it is not available, source map will not be generated. 
+Less4j assumes that source map will be stored in the same folder as compiled css file. Source map file name is also assumed to be the same as compiled css file name with additional .map suffix. 
+
+### Generating Source Maps - API
+Programmatically invoked less4j always creates source map. If the name and location of css file are unknown, less4j guesses them from the location of original less file. If the less file location is unknown too, then links between source map and css file are not created. Such maps are incorrect and browsers do not accept them.
+
+Compiled css file name is supplied through `cssResultLocation` property of `Configuration` object. If it is not available, then we assume that css will be stored together with original less file and will have the same name.
+
+Less4j always creates source map, however the map is not fully correct if the name and location of css file are unknown.
+
+Less4j always creates source map, however the map is not fully correct if the name and location of css file are unknown.
+
+ needs to know name and location of css file to be created.
+
+
+
+
 
 Example:
 ````java
