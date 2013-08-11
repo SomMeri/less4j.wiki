@@ -1,8 +1,6 @@
-*Source Maps are currently in development, feature is not available yet and API is not stable yet.*
+Source map links elements from compiled css file back to original less files. They are useful when troubleshooting large complicated less files. If the browser supports source maps, its debug tools works with original less files instead of compiled css version. More about source maps can be read on [html5 rocks](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) or [tutplus](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) sites. 
 
-Source map contains links between compiled css file and its source less files. It is useful whenever you need to know where rulesets in compiled css came from, so you can fix the original less easier. If the browser supports source maps, its debug tools works with original less files instead of compiled css version. More about source maps can be read on on [html5 rocks](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) or [tutplus](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) sites. 
-
-Source maps are currently supported only by Chrome and nightly builds of Firefox. 
+Source maps are a new technology and are currently supported only by Chrome and nightly builds of Firefox. 
 
 This page starts with an [overview](https://github.com/SomMeri/less4j/wiki/Source-Maps#overview) and then describes how to use `LessCompiler` interface to [generate](https://github.com/SomMeri/less4j/wiki/Source-Maps#generating-source-maps---api) source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
 
