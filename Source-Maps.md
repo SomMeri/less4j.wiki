@@ -4,7 +4,7 @@ Source map contains links between compiled css file and its source less files. I
 
 Source maps are currently supported only by Chrome and nightly builds of Firefox. 
 
-This page starts with an overview and then describes how to use `LessCompiler` interface to generate source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
+This page starts with an [overview](https://github.com/SomMeri/less4j/wiki/Source-Maps#overview) and then describes how to use `LessCompiler` interface to [generate](https://github.com/SomMeri/less4j/wiki/Source-Maps#generating-source-maps---api) source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
 
 ### Overview
 Compiled css links its source map via special comment on its last line. In addition, source map contains relative paths to all original less files and to compiled css file. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
