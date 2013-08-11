@@ -8,8 +8,10 @@ Compiled css links its source map via special comment on its last line. In addit
 
 Unless told otherwise, less4j assumes that original less, compiled css and generated source map are all stored in the same directory and their names differ only by suffix. It is possible to supply custom name and location for compiled css file, however source map name can not be customized.
 
+This page describes how to use `LessCompiler` interface to generate source maps and how to move source maps around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
+
 ### Generating Source Maps - API
-`DefaultLessCompiler` always creates source map. However, if the compiler does not know .less and .css files locations, generated source map is not valid. If it knows only .less file location, then it assumes that generated .css file will be stored at the same location and will have the same name.
+`LessCompiler` always creates source map. However, if the compiler does not know .less and .css files locations, generated source map is not valid. If it knows only .less file location, then it assumes that generated .css file will be stored at the same location and will have the same name.
 
 Compiled css file name is supplied through `cssResultLocation` property of `Configuration` object. 
 
@@ -106,26 +108,6 @@ StringSource lessSource = new StringSource(".class { margin: 1 1 1 1; }", "sampl
 LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult compilationResult = compiler.compile(lessSource, configuration);
 ````
-
-It creates exactly the same .css and .css.map files as previous example.
-
-
-
-Less4j always creates source map, however the map is not fully correct if the name and location of css file are unknown.
-
- needs to know name and location of css file to be created.
-
-
-
-
-
-Example:
-````java
-````
-
-
-
-### Using Source Maps
 
 ### Moving Source Map 
 TODO: what to do in order to move the source map around.
