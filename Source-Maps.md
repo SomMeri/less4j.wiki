@@ -4,11 +4,12 @@ Source map contains links between compiled css file and its source less files. I
 
 Source maps are currently supported only by Chrome and nightly builds of Firefox. 
 
+This page starts with an overview and then describes how to use `LessCompiler` interface to generate source maps. The last section describes how to [move source maps](#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
+
+### Overview
 Compiled css links its source map via special comment on its last line. In addition, source map contains relative paths to all original less files and to compiled css file. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
 
 Unless told otherwise, less4j assumes that original less, compiled css and generated source map are all stored in the same directory and their names differ only by suffix. It is possible to supply custom name and location for compiled css file, however source map name can not be customized.
-
-This page describes how to use `LessCompiler` interface to generate source maps and how to move source maps around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
 
 ### Generating Source Maps - API
 `LessCompiler` always creates source map. However, if the compiler does not know .less and .css files locations, generated source map is not valid. If it knows only .less file location, then it assumes that generated .css file will be stored at the same location and will have the same name.
@@ -110,5 +111,7 @@ CompilationResult compilationResult = compiler.compile(lessSource, configuration
 ````
 
 ### Moving Source Map 
-TODO: what to do in order to move the source map around.
-If it is not the case do the following.
+Moving .less, .css and .css.map files is straightforward as long as their relative positions do not change. However, if you move only some of these files or if you change their names, then you have to update their relative paths too:
+* change relative path from css to source map inside `/*# sourceMappingURL=<name>.css.map */` comment at the end of css file,
+* change relative path from source map to css file inside `file` property of source map json,
+* change relative path from source map to less files inside `sources` property of source map json.
