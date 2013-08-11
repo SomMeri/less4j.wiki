@@ -13,7 +13,7 @@ Less4j expects one or two arguments. First argument contains path to input less 
 Source map can be generated only if both arguments are supplied. 
 
 #### Multiple files mode
-Must be turned on by '-m' or '--multiMode' parameter. Less4j assumes that all input files are less files. All are going to be compiled into css files. Each input file will generate an output file with the same name and suffix '.css'. 
+Must be turned on by '-m' or '--multiMode' parameter. Less4j assumes that all input files are less files. All are going to be compiled into css files. Each input file will generate css file with the same name and suffix '.css' and source map file with suffix '.css.map'. 
 
 Usage: less4j [options] [list of files]
 
