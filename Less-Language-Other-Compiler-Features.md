@@ -1,4 +1,4 @@
-## Top Level Sorting and Removal
+### Top Level Sorting and Removal
 According to css specification, style sheet can have only one `@charset` declaration. In addition, css elements must be in following order:
 * `@charset` statement,
 * `@import` statements,
@@ -6,7 +6,7 @@ According to css specification, style sheet can have only one `@charset` declara
 
 Compiler enforce there rules by sorting top level declarations and removing all unnecessary `@charset` declarations.
 
-## Duplicate Declarations Detection
+### Duplicate Declarations Detection
 If the ruleset contains the same declaration twice, only the last one is printed. 
 
 Sample input:
@@ -35,7 +35,7 @@ Two declarations are considered equal if they would result in exactly the same l
       padding: /* different */ 2;
     }
 
-## Cycle Detection For Variables
+### Cycle Detection For Variables
 As variable can reference any variable accessible in its scope, it is possible to create variable cycles:
 
     // variables cycle
@@ -48,3 +48,6 @@ As variable can reference any variable accessible in its scope, it is possible t
 Variables `@first` and `@second` references each other and it is impossible to evaluate their value. Less4j detects such cycles and reports them as errors:
 
     ERROR 5:16 Cyclic references among variables: @second (5:16) -> @first (3:14) -> @second (2:13) 
+
+### Source Maps
+Source map support is described on [another page](https://github.com/SomMeri/less4j/wiki/Source-Maps).
