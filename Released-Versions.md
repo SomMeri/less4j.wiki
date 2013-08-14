@@ -1,4 +1,4 @@
-## less4j-1.0.5
+## less4j-1.1.0
 * first source map support,
 * error reporting: less4j exception `getMessage` and `toString` show first two compilation errors.
 
