@@ -2,12 +2,17 @@ Source map links elements from compiled css file back to original less files. Th
 
 Source maps are a new technology and are currently supported only by Chrome and nightly builds of Firefox. 
 
-This page starts with an [overview](https://github.com/SomMeri/less4j/wiki/Source-Maps#overview) and then describes how to use `LessCompiler` interface to [generate](https://github.com/SomMeri/less4j/wiki/Source-Maps#generating-source-maps---api) source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
+This page starts with source mapping [basics](https://github.com/SomMeri/less4j/wiki/Source-Maps#basics) and then describes how to use `LessCompiler` interface to [generate](https://github.com/SomMeri/less4j/wiki/Source-Maps#generating-source-maps---api) source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
 
-### Overview
-Compiled css links its source map via special comment on its last line. In addition, source map contains relative paths to all original less files and to compiled css file. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
+### Basics
+Source map, generated css and original less files are linked to each other via relative references:
+* compiled css contains relative path to its source map,
+* source map contains relative path to compiled css,
+* source map contains relative path to original less.
 
 Unless told otherwise, less4j assumes that original less, compiled css and generated source map are all stored in the same directory and their names differ only by suffix. It is possible to supply custom name and location for compiled css file, however source map name can not be customized.
+
+If any of these relative paths does not work correctly, source map may not work. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
 
 ### Generating Source Maps - API
 `LessCompiler` always creates source map. However, if the compiler does not know .less and .css files locations, generated source map is not valid. If it knows only .less file location, then it assumes that generated .css file will be stored at the same location and will have the same name.
