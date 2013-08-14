@@ -1,3 +1,7 @@
+## less4j-1.0.5
+* first source map support,
+* error reporting: less4j exception `getMessage` and `toString` show first two compilation errors.
+
 ## less4j-1.0.4
 * mixin return values do not rewrite local scope variables,
 * added mixins unlocking.
