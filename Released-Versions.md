@@ -1,4 +1,4 @@
-## less4j-1.1.0
+## less4j-1.1.1
 * allowed any casing for functions,
 * hotfix: 'required class missing' error fixed.
 
