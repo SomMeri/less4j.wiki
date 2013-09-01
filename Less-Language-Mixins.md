@@ -76,6 +76,22 @@ compiles into:
 }
 </code></pre>
 
+### Rulesets As Mixins
+Ruleset can have a selector combinator in its name and still be used as a mixin. The selector combinator in such mixin is not considered to be part of its name and is ignored. Therefore, all following rulesets:
+```
+.parent > .child { declaration: value; }
+.parent .child { declaration: value; }
+.parent ~ .child { declaration: value; }
+.parent.child { declaration: value; }
+```
+
+are matched by all following mixin calls:
+```
+.parent > .child;
+.parent .child
+.parent.child
+```
+
 ### Name Conflicts
 It is legal to declare multiple mixins with the same name. Later definition does not redefine previous one, all of them are valid. Less will join all their properties into one big group:
 <pre><code>.mixin() {
