@@ -1,4 +1,4 @@
-## less4j-1.1.2 - tbd
+## less4j-1.1.2
 * cycle detection for rulesets usable as mixin,
 * support for semicolon at the end of mixin arguments declaration,
 * formatting of rbga color does not loose alpha anymore,
