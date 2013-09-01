@@ -16,7 +16,7 @@ Mixin declaration has four parts: name, parameters, guard condition and body. Pa
 ### Naming
 The name must start either with a dot '.' or a hash '#' and must be without whitespaces or special symbols other then a dot '.' or a hash '#'. Otherwise said, mixins name must be composed of valid css class names or element ids. Valid names: `.mixin`, `#id123`, `.mixin.extended`, `#id123.something#98`.
 
-This naming convention has one exception: mixins that are also rulesets can have also selector combinators in their names. Selector combinators in these mixins are ignore. For example, ruleset with `.parent > .child` selector can be also used as a mixin.
+This naming convention has one exception: mixins that are also rulesets can have also selector combinators in their names. Selector combinators in these mixins are ignored. For example, ruleset with `.parent > .child` selector can be also used as a mixin.
 
 ### Declaring Mixins
 Both parameters and guard condition are optional. The body is enclosed in curly braces '{}' and contains a list of declarations.
