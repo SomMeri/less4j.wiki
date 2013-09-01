@@ -1,4 +1,3 @@
-## Cycle Detection - Mixins
 Mixins can lead into cycles:
 
     .mixin {
@@ -60,7 +59,7 @@ In addition, each mixin has access to all variables defined in its caller, so al
      .button();
     }
 
-It is possible to detect cycles in some special situations e.g. if the cycle repeats the same state multiple times, but detecting them in all cases is most likely NP-hard problem.
+It is possible to detect cycles in some special situations e.g. if the cycle repeats the same state multiple times, but detecting them in all cases is NP-hard problem. 
 
 Possible solution would be to detect unusually long mixins chains or measure memory and stop generation prior to stack overflow. We could then make some attempt to detect the cycle and print the most likely candidate.
 
