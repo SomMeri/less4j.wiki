@@ -49,5 +49,23 @@ Variables `@first` and `@second` references each other and it is impossible to e
 
     ERROR 5:16 Cyclic references among variables: @second (5:16) -> @first (3:14) -> @second (2:13) 
 
+### Cycle Detection For Mixins
+Since full cycle detection is [not possible](https://github.com/SomMeri/less4j/wiki/Cycle-Detection-for--Mixins), mixins cycle detection is very limited. Mixins cycles are detected only in case of ruleset that is trying to call itself:
+```
+.ruleset() {
+  property: value;
+}
+.ruleset {
+  .ruleset();
+}
+```
+
+All mixin calls from inside the ruleset ignore that ruleset. The above less is compiled into:
+```
+.ruleset {
+  property: value;
+}
+```
+
 ### Source Maps
 Source map support is described on [another page](https://github.com/SomMeri/less4j/wiki/Source-Maps).
