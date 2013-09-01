@@ -1,12 +1,12 @@
 Standard css does not have an easy way to say: I want this ruleset to be just like that one, with this simple modification. If you need multiple rulesets with the same margin and padding, then you have to copy both margin and padding into all of them. When you decide to change the shared part, then you have to change it on all those copied places.
 
-Mixins are solution to all these "code repetition" problems. Mixin is a named group of css properties (declarations). You can include a mixin into a ruleset or another structure and all its properties are going to be copied there. 
+Mixins are solution to all these "code repetition" problems. Mixin is named group of css properties (declarations). You can include itinto a ruleset or another structure and all its properties are going to be copied there. 
 
 Less mixins are quite powerful:
  - They can be parametrized and parameters syntax is surprisingly flexible.
- - Each mixin can have a guard - an entry. If the condition is not satisfied, mixin can not be used. 
+ - Each mixin can have a guard - an entry condition. The mixin will be used only if the condition is satisfied.
  - Each mixin can be marked as !important.
- - Each mixin can have an entry pattern - an old version of guards which may be deprecated in the future.
+ - Each mixin can have an entry pattern - an old version of guards which will be deprecated in the future.
 
 Each of these features is described in a separate section. In addition, last two sections of the mixins chapter deal with scoping and rulesets nesting inside mixins. If you are new to less, make sure to read the scoping section. Less treatment of the scope is a bit unusual and you can avoid some surprises this way.
 
