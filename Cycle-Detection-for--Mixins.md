@@ -59,7 +59,7 @@ In addition, each mixin has access to all variables defined in its caller, so al
      .button();
     }
 
-It is possible to detect cycles in some special situations e.g. if the cycle repeats the same state multiple times, but detecting them in all cases is NP-hard problem. 
+It is possible to detect cycles in some special situations e.g. if the cycle repeats the same state multiple times, but detecting them in all cases is NP-hard problem. Implemented cycle detection mechanism is explain on [Other Compiler Features](https://github.com/SomMeri/less4j/wiki/Less-Language-Other-Compiler-Features#cycle-detection-for-mixins) page.
 
 Possible solution would be to detect unusually long mixins chains or measure memory and stop generation prior to stack overflow. We could then make some attempt to detect the cycle and print the most likely candidate.
 
