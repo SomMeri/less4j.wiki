@@ -1,3 +1,14 @@
+## less4j-1.1.2 - tbd
+* cycle detection for rulesets usable as mixin,
+* support for semicolon at the end of mixin arguments declaration,
+* formatting of rbga color does not loose alpha anymore,
+* bubbled up media at-rules and nested rulesets keep their relative positions,
+* selectors with combinators can be used as mixins,
+* multiple & appender bugs fixed.
+
+Special remark:
+ * compiles Bootstrap 3.0 the same way as less-1.4.2.js.
+
 ## less4j-1.1.1
 * allowed any casing for functions,
 * hotfix: 'required class missing' error fixed.
