@@ -1,6 +1,7 @@
 ## less4j-1.1.3
 * antlr dependency replaced by antlr-runtime,
-* faster and requires less memory.
+* improved speed,
+* requires less memory.
 
 ## less4j-1.1.2
 * cycle detection for rulesets usable as mixin,
