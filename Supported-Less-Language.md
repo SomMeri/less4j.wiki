@@ -103,7 +103,11 @@ compiled css:
 ## Extend - Under Construction
 The extend keyword brings inheritance into css. A ruleset that extends another one will have exactly the same declarations on exactly the same css locations. 
 
-Selectors of extending ruleset are going to be copied into every ruleset with extended selector. 
+A ruleset that extends another one inherits all its behavior and may it modify a little.
+
+You can use it when you need the ruleset to inherit 
+
+This is achieved by copying selectors. Selectors of extending ruleset are going to be copied into every ruleset with extended selector. 
 
 For example, `.some-class` extends `link:hover` and will be copied into every ruleset that has `link:hover` as a selector:
 ```
