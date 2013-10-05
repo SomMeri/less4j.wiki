@@ -100,6 +100,33 @@ compiled css:
       padding: 1;
     }
 
+## Extend - Under Construction
+The extend keyword brings inheritance into css. A ruleset that extends another one will have exactly the same declarations on exactly the same css locations. 
+
+Selectors of extending ruleset are going to be copied into every ruleset with extended selector. 
+
+For example, `.some-class` extends `link:hover` and will be copied into every ruleset that has `link:hover` as a selector:
+```
+link:hover {
+  color: blue;
+}
+
+.some-class:extend(link:hover) {
+  margin: 1 1 1 1;
+}
+```
+
+compiled css:
+```
+link:hover,
+.some-class {
+  color: blue;
+}
+.some-class {
+  margin: 1 1 1 1;
+}
+```
+
 ## Namespaces
 [Namespace](https://github.com/SomMeri/less4j/wiki/Less-Language-Namespaces) encapsulate a group of mixins under common name. They have two purposes:
 * avoid naming conflicts in bigger projects,
