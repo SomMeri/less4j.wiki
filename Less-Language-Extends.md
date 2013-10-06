@@ -22,7 +22,7 @@ pre:hover:extend(div pre)
 ````
 
 ### Inside Ruleset
-Extend can be placed also into rulesets body using `&:extend(selector)` syntax:
+Extend can be placed into rulesets body using `&:extend(selector)` syntax:
 ````
 pre:hover, .some-class {
   &:extend(div pre);
