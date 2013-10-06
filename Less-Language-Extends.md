@@ -22,14 +22,17 @@ pre:hover:extend(div pre)
 ````
 
 ### Inside Ruleset
-Extend can be placed into rulesets body using `&:extend(selector)` syntax:
+Extend can be placed into rulesets body using `&:extend(selector)` syntax. Placing extend into a body is a shortcut for placing it into every single selector of that ruleset. 
+
+
+Extend inside a body:
 ````
 pre:hover, .some-class {
   &:extend(div pre);
 }
 ````
 
-Placing extend into a body is just a shortcut for placing it into every single selector of that ruleset. The above example is equivalent to the next one:
+is equivalent of an extend after each selector:
 ````
 pre:hover:extend(div pre), .some-class:extend(div pre) {
 }
