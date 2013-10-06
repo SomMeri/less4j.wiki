@@ -101,20 +101,16 @@ compiled css:
     }
 
 ## Extend - Under Construction
-The extend keyword brings inheritance into css. A ruleset that extends another one will have exactly the same declarations on exactly the same css locations. 
+If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less extend keyword allows you to achieve this without having to manually copy any of these two selectors.
 
-A ruleset that extends another one inherits all its behavior and may it modify a little.
-
-You can use it when you need the ruleset to inherit 
-
-This is achieved by copying selectors. Selectors of extending ruleset are going to be copied into every ruleset with extended selector. 
-
-For example, `.some-class` extends `link:hover` and will be copied into every ruleset that has `link:hover` as a selector:
+Simple example:
 ```
+// ruleset with target selector 
 link:hover {
   color: blue;
 }
-
+// .some-class selector will be copied into every 
+// ruleset that contains link:hover selecor
 .some-class:extend(link:hover) {
   margin: 1 1 1 1;
 }
@@ -122,10 +118,13 @@ link:hover {
 
 compiled css:
 ```
+// .some-class was added into this selectors list
 link:hover,
 .some-class {
   color: blue;
 }
+// the extend keyword was stripped, but the ruleset
+// remained otherwise unmodified 
 .some-class {
   margin: 1 1 1 1;
 }
