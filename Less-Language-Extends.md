@@ -1,21 +1,31 @@
 If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less extends keyword allows you to achieve this without having to manually copy any of these two selectors.
 
-Extend looks like a pseudoclass with one parameter. The selector with extend as a pseudoclass is copied into every ruleset that contains a selector specified as its parameter.
-
-It is attached to a selector and its parameter is also a selector. The selector it is attached to 
-
-It acts on a selector it is attached to and copies it into every ruleset containing its selector argument.
-
-For example:
+Extend allows you to copy selector into every ruleset that contains some other selector. For example, next less sample copies `pre:hover` selector into every ruleset containing `div pre` selector: 
 ````
-pre:hover:extend() {
+pre:hover:extend(div pre) {
+  // ... body as usually ...
 }
 ````
 
-If a selector extends another one, the selector is copied into every ruleset that 
+Every page element that matches the `pre:hover` selector thus gains all declarations attached to `div pre` selector. In a sense, extend brings inheritance into css.
+
+## Syntax Overview
+The extend is attached either to a selector or a ruleset. Extend attached to a selector looks like an ordinary pseudoclass with selector as a parameter:
+````
+pre:hover:extend(div pre)
+````
+
+Extend can be placed also into rulesets body using `&:extend(selector)` syntax:
+````
+pre:hover, .some-class {
+  &:extend(div pre);
+}
+````
+
+Placing extend into a body is just a shortcut for placing it into every single selector of that ruleset. The above example is equivalent to the next one:
+````
+pre:hover:extend(div pre), .some-class:extend(div pre) {
+}
+````
 
 
-
- end and takes selector as a parameter. The compiler 
-
-The extend is a pseudoclais very powerful concept that brings inheritance into css.
