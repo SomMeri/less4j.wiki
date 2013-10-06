@@ -1,3 +1,11 @@
 If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less extends keyword allows you to achieve this without having to manually copy any of these two selectors.
 
-The extend is a very powerful concept that brings inheritance into css.
+Extend looks like a pseudoclass with one parameter. It is attached to a selector and its parameter is also a selector. 
+
+If a selector extends another one, the selector is copied into every ruleset that 
+
+
+
+ end and takes selector as a parameter. The compiler 
+
+The extend is a pseudoclais very powerful concept that brings inheritance into css.
