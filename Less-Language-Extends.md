@@ -15,11 +15,13 @@ The extend is either attached to a selector or placed into a ruleset. It looks l
 * `:extend(selector all)`
 
 
+### Attached to Selector
 Extend attached to a selector looks like an ordinary pseudoclass with selector as a parameter:
 ````
 pre:hover:extend(div pre)
 ````
 
+### Inside Ruleset
 Extend can be placed also into rulesets body using `&:extend(selector)` syntax:
 ````
 pre:hover, .some-class {
