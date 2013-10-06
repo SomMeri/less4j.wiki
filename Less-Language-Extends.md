@@ -38,4 +38,11 @@ pre:hover:extend(div pre), .some-class:extend(div pre) {
 }
 ````
 
+## Basic Extend 
+TODO
 
+## Extend All
+TODO
+
+## Extend Inside Media
+TODO
