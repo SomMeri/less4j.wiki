@@ -130,12 +130,10 @@ Quote type in attribute selector does not matter, all are equivalent. Less file:
 
 compiles into:
 ```
-[title=identifier],
-.noQuote, .singleQuote, .doubleQuote {
+[title=identifier], .noQuote, .singleQuote, .doubleQuote {
   color: blue;
 }
-[title='identifier'],
-.noQuote, .singleQuote, .doubleQuote { 
+[title='identifier'], .noQuote, .singleQuote, .doubleQuote { 
   color: blue;
 }
 [title="identifier"], .noQuote, .singleQuote, .doubleQuote {
