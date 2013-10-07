@@ -83,7 +83,6 @@ Leading star does matter. Selectors `*.class` and `.class` are equivalent, but e
 *.class {
   color: blue;
 }
-
 .noStar:extend(.class) {} // this will NOT match the *.class selector
 ```
 
@@ -135,7 +134,6 @@ Quote type in attribute selector does not matter, all are equivalent. Less file:
 [title="identifier"] {
   color: blue;
 }
-
 .noQuote:extend([title=identifier]) {}
 .singleQuote:extend([title='identifier']) {}
 .doubleQuote:extend([title="identifier"]) {}
