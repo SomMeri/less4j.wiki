@@ -162,7 +162,7 @@ is compiled into:
 ```
 
 ### Selector Interpolation
-Extend is NOT able to match selectors with variables. If a selector contains variable, extend will ignore it. However, extend can be attached to interpolated selector.
+Extend is NOT able to match selectors with variables. If selector contains variable, extend will ignore it. However, extend can be attached to interpolated selector.
 
 Selector with variable will not be matched:
 ```
