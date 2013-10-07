@@ -100,32 +100,27 @@ compiled css:
       padding: 1;
     }
 
-## Extend - Under Construction
+## Extend 
 If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less [extends](https://github.com/SomMeri/less4j/wiki/Less-Language-Extends) keyword allows you to achieve this without having to manually copy any of these two selectors.
 
 Simple example:
 ```
-// ruleset with target selector 
-link:hover {
+link:hover { // ruleset with target selector 
   color: blue;
 }
-// .some-class selector will be copied into every 
-// ruleset that contains link:hover selecor
-.some-class:extend(link:hover) {
+
+.some-class:extend(link:hover) { // selector will be copied into ruleset having link:hover
   margin: 1 1 1 1;
 }
 ```
 
 compiled css:
 ```
-// .some-class was added into this selectors list
-link:hover,
-.some-class {
+link:hover, .some-class { // .some-class was added into this selectors list
   color: blue;
 }
-// the extend keyword was stripped, but the ruleset
-// remained otherwise unmodified 
-.some-class {
+
+.some-class { // the extend keyword was stripped
   margin: 1 1 1 1;
 }
 ```
