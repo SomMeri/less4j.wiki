@@ -7,7 +7,7 @@ pre:hover:extend(div pre) {
 }
 ````
 
-Every page element that matches the `pre:hover` selector thus gains all declarations attached to `div pre` selector. In a sense, extend brings inheritance into css.
+Every page element that matches the `pre:hover` selector gains all declarations assigned to `div pre` selector. In that sense, extend brings inheritance into css.
 
 ## Syntax Overview
 The extend is either attached to a selector or placed into a ruleset. It looks like a pseudoclass with selector parameter optionally followed by the keyword `all`: 
