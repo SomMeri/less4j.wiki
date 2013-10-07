@@ -164,7 +164,7 @@ is compiled into:
 ### Selector Interpolation
 Extend is NOT able to match selectors with variables. If a selector contains variable, extend will ignore it.
 
-Both this less:
+Selector with variable will not be matched:
 ```
 @variable: .bucket;
 @{variable} { // interpolated selector
@@ -173,7 +173,7 @@ Both this less:
 .some-class:extend(.bucket) { } // does nothing, match is not found
 ```
 
-and also next less:
+and extend with variable in target selector matches nothing:
 ```
 .bucket { // interpolated selector
   color: blue;
@@ -182,7 +182,7 @@ and also next less:
 @variable: .bucket;
 ```
 
-compile into:
+Two previous examples compile into:
 ```
 .bucket {
   color: blue;
