@@ -76,9 +76,7 @@ link:hover, .some-class {
 }
 ```
 ### Exact Matching
-Extend looks for exact match between selectors. It does matter whether selector uses leading start or not. It does not matter that two nth-expressions have the same meaning, they need to have to same form in order to be matched.
-
-The only exception are quotes in attribute selector, less knows they have to same meaning and matches them.
+Extend looks for exact match between selectors. It does matter whether selector uses leading start or not. It does not matter that two nth-expressions have the same meaning, they need to have to same form in order to be matched. The only exception are quotes in attribute selector, less knows they have to same meaning and matches them.
 
 Leading star does matter. Selectors `*.class` and `.class` are equivalent, but extend will not match them:
 ```
