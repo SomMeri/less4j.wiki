@@ -97,12 +97,35 @@ is compiled into:
 ```
 
 ### Selector Interpolation
-`h@{headingLevel}:nth-child(@{headingPosition})`
+Extend is NOT able to match selectors with variables. If a selector contains variable, extend will ignore it.
 
-TODO
+Both this less:
+```
+@variable: .bucket;
+@{variable} { // interpolated selector
+  color: blue;
+}
+.some-class:extend(.bucket) { } // does nothing, match is not found
+```
+
+and also next less:
+```
+.bucket { // interpolated selector
+  color: blue;
+}
+.some-class:extend(@{variable}) { } // does nothing, match is not found
+@variable: .bucket;
+```
+
+compile into:
+```
+.bucket {
+  color: blue;
+}
+```
 
 ## Extend All
-TODO
+This feature is not (yet) supported in less4j.
 
 ## Extend Inside Media
-TODO
+This feature is not (yet) supported in less4j.
