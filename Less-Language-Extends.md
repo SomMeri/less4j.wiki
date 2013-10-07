@@ -76,7 +76,7 @@ link:hover, .some-class {
 }
 ```
 
-Extend can match also nested selectors. Input less:
+Extend is able to match also nested selectors. Following less:
 ```
 .bucket {
   tr { // nested ruleset with target selector 
@@ -86,7 +86,7 @@ Extend can match also nested selectors. Input less:
 .some-class:extend(.bucket tr) { } // nested ruleset is recognized
 ```
 
-compiled css:
+is compiled into:
 ```
 .bucket tr, .some-class {
   color: blue;
