@@ -75,6 +75,25 @@ link:hover, .some-class {
   padding: 1 1 1 1;
 }
 ```
+
+### Nested Selectors
+Extend is able to match nested selectors. Following less:
+```
+.bucket {
+  tr { // nested ruleset with target selector 
+    color: blue;
+  }
+}
+.some-class:extend(.bucket tr) { } // nested ruleset is recognized
+```
+
+is compiled into:
+```
+.bucket tr, .some-class {
+  color: blue;
+}
+```
+
 ### Exact Matching
 Extend looks for exact match between selectors. It does matter whether selector uses leading start or not. It does not matter that two nth-expressions have the same meaning, they need to have to same form in order to be matched. The only exception are quotes in attribute selector, less knows they have to same meaning and matches them.
 
@@ -148,24 +167,6 @@ compiles into:
   color: blue;
 }
 [title="identifier"], .noQuote, .singleQuote, .doubleQuote {
-  color: blue;
-}
-```
-
-### Nested Selectors
-Extend is able to match nested selectors. Following less:
-```
-.bucket {
-  tr { // nested ruleset with target selector 
-    color: blue;
-  }
-}
-.some-class:extend(.bucket tr) { } // nested ruleset is recognized
-```
-
-is compiled into:
-```
-.bucket tr, .some-class {
   color: blue;
 }
 ```
