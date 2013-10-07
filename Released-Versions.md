@@ -1,5 +1,8 @@
 ## less4j-1.2.0
-* first basic version of extend.
+* first basic version of selectors extend.
+
+Notes: 
+* 1: the all modifier is not supported and extend from inside media at-rule does not work properly.
 
 ## less4j-1.1.3
 * antlr dependency replaced by antlr-runtime,
