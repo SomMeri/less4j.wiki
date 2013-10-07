@@ -81,10 +81,26 @@ link:hover, .some-class {
 }
 ```
 
-Extend is acts on almost evaluated style sheet:
+Extend can match also nested selectors.
 
-Example:
+Input less:
+```
+// nested ruleset with target selector 
+.bucket {
+  tr {
+    color: blue;
+  }
+}
+// nested ruleset is recognized
+.some-class:extend(.bucket tr) { }
+```
 
+compiled css:
+```
+.bucket tr, .some-class {
+  color: blue;
+}
+```
 
 TODO
 
