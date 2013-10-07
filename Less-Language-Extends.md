@@ -175,10 +175,10 @@ Selector with variable will not be matched:
 
 and extend with variable in target selector matches nothing:
 ```
-.bucket { // interpolated selector
+.bucket { 
   color: blue;
 }
-.some-class:extend(@{variable}) { } // does nothing, match is not found
+.some-class:extend(@{variable}) { } // interpolated selector matches nothing
 @variable: .bucket;
 ```
 
