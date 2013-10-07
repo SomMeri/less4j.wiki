@@ -162,7 +162,7 @@ is compiled into:
 ```
 
 ### Selector Interpolation
-Extend is NOT able to match selectors with variables. If a selector contains variable, extend will ignore it.
+Extend is NOT able to match selectors with variables. If a selector contains variable, extend will ignore it. However, extend can be attached to interpolated selector.
 
 Selector with variable will not be matched:
 ```
@@ -189,7 +189,7 @@ Two previous examples compile into:
 }
 ```
 
-However, extend can be attached to interpolated selector. Following:
+Extend attached to interpolated selector works:
 ```
 .bucket { 
   color: blue;
@@ -198,7 +198,7 @@ However, extend can be attached to interpolated selector. Following:
 @variable: .selector;
 ```
 
-compiles into:
+previous less compiles into:
 ```
 .bucket, .selector {
   color: blue;
