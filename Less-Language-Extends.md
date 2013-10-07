@@ -124,6 +124,22 @@ compile into:
 }
 ```
 
+However, extend can be attached to interpolated selector. Following:
+```
+.bucket { 
+  color: blue;
+}
+@{variable}:extend(.bucket) { } 
+@variable: .selector;
+```
+
+compiles into:
+```
+.bucket, .selector {
+  color: blue;
+}
+```
+
 ## Extend All
 This feature is not (yet) supported in less4j.
 
