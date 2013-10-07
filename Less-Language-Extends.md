@@ -38,7 +38,10 @@ pre:hover:extend(div pre), .some-class:extend(div pre) {
 }
 ````
 
-## Basic Extend 
+## Extend Basics
+Assuming that style sheet contains no media declarations, extend copies selector it is attached to into every ruleset containing selector from the argument. 
+
+Extend keyworkd
 TODO
 
 ## Extend All
