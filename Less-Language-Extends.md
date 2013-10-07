@@ -23,6 +23,13 @@ Extend attached to a selector looks like an ordinary pseudoclass with selector a
 * Multiple extends are allowed: `pre:hover:extend(div pre):extend(.bucket tr)`.
 * This is NOT allowed: `pre:hover:extend(div pre).nth-child(odd)`. Extend must be last.
 
+If a ruleset contains multiple selectors, any of them can have the extend keyword. Multiple selectors with extend in one ruleset:
+```
+.big-bucket:extend(.bucket), .big-bag:extend(.bag), .big-division {
+  // body
+}
+```
+
 ### Inside Ruleset
 Extend can be placed into rulesets body using `&:extend(selector)` syntax. Placing extend into a body is a shortcut for placing it into every single selector of that ruleset. 
 
