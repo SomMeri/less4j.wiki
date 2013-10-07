@@ -1,3 +1,6 @@
+## less4j-1.2.0
+* first basic version of extend.
+
 ## less4j-1.1.3
 * antlr dependency replaced by antlr-runtime,
 * improved speed,
