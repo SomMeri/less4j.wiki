@@ -18,8 +18,8 @@ The extend is either attached to a selector or placed into a ruleset. It looks l
 ### Attached to Selector
 Extend attached to a selector looks like an ordinary pseudoclass with selector as a parameter. A selector can contain multiple extend clauses, but it must end after the last one. 
 
-* Extend after the selector 1: `pre:hover:extend(div pre)`
-* Extend after the selector 2: `pre:hover :extend(div pre)`
+* Extend after the selector: `pre:hover:extend(div pre)`
+* This is ok too: `pre:hover :extend(div pre)`
 * Multiple extends are allowed: `pre:hover:extend(div pre):extend(.bucket tr)`
 * This is NOT allowed: `pre:hover:extend(div pre).nth-child(odd)` Extend must be last.
 
