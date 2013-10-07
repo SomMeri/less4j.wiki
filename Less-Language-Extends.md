@@ -32,7 +32,7 @@ pre:hover, .some-class {
 }
 ````
 
-is equivalent of an extend after each selector:
+is exactly the same as adding an extend after each selector:
 ````
 pre:hover:extend(div pre), .some-class:extend(div pre) {
 }
