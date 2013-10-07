@@ -76,7 +76,72 @@ link:hover, .some-class {
 }
 ```
 ### Exact Matching
-TODO
+Extend looks for exact match between selectors. It does matter whether selector uses leading start or not. It does not matter that two nth-expressions have the same meaning, they need to have to same form in order to be matched.
+
+The only exception are quotes in attribute selector, less knows they have to same meaning and matches them.
+
+Leading star does matter. Selectors `*.class` and `.class` are equivalent, but extend will not match them:
+```
+*.class {
+  color: blue;
+}
+
+.noStar:extend(.class) {} // this will NOT match the *.class selector
+```
+
+compiles into:
+```
+*.class {
+  color: blue;
+}
+```
+
+Nth expression form does matter. Nth-expressions `1n+3` and `n+3` are equivalent, but extend will not match them:
+```
+:nth-child(1n+3) {
+  color: blue;
+}
+.child:extend(n+3) {} // 
+```
+
+compiles into:
+```
+:nth-child(1n+3) {
+  color: blue;
+}
+```
+
+Quote type in attribute selector does not matter, all are equivalent. Less file:
+```
+[title=identifier] {
+  color: blue;
+}
+[title='identifier'] {
+  color: blue;
+}
+[title="identifier"] {
+  color: blue;
+}
+
+.noQuote:extend([title=identifier]) {}
+.singleQuote:extend([title='identifier']) {}
+.doubleQuote:extend([title="identifier"]) {}
+```
+
+compiles into:
+```
+[title=identifier],
+.noQuote, .singleQuote, .doubleQuote {
+  color: blue;
+}
+[title='identifier'],
+.noQuote, .singleQuote, .doubleQuote { 
+  color: blue;
+}
+[title="identifier"], .noQuote, .singleQuote, .doubleQuote {
+  color: blue;
+}
+```
 
 ### Nested Selectors
 Extend is able to match nested selectors. Following less:
