@@ -75,8 +75,11 @@ link:hover, .some-class {
   padding: 1 1 1 1;
 }
 ```
+### Exact Matching
+TODO
 
-Extend is able to match also nested selectors. Following less:
+### Nested Selectors
+Extend is able to match nested selectors. Following less:
 ```
 .bucket {
   tr { // nested ruleset with target selector 
@@ -92,6 +95,9 @@ is compiled into:
   color: blue;
 }
 ```
+
+### Selector Interpolation
+`h@{headingLevel}:nth-child(@{headingPosition})`
 
 TODO
 
