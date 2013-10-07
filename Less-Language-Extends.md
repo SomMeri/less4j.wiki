@@ -221,4 +221,4 @@ This feature is not (yet) supported in less4j.
 ## Extend Inside Media
 This feature is not (yet) supported in less4j.
 
-Extend keyword written inside media declaration should match only selectors inside that media declaration.
+Extend keyword written inside media declaration should match only selectors inside that media declaration. See [related issue](https://github.com/less/less.js/issues/1165) for details.
