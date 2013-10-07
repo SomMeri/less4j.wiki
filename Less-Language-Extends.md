@@ -94,6 +94,21 @@ compiles into:
 }
 ```
 
+Order of pseudoclasses does matter. Selectors `link:hover:visited` and `link:visited:hover` match the same set of elements, but extend treats them as different:
+```
+link:hover:visited {
+  color: blue;
+}
+.selector:extend(link:visited:hover) {}
+```
+
+compiles into:
+```
+link:hover:visited {
+  color: blue;
+}
+```
+
 Nth expression form does matter. Nth-expressions `1n+3` and `n+3` are equivalent, but extend will not match them:
 ```
 :nth-child(1n+3) {
