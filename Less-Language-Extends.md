@@ -52,18 +52,13 @@ Extend copies selector it is attached to into rulesets containing selector from 
 
 Simple Example:
 ```
-// ruleset with target selector 
-link:hover {
+link:hover { // ruleset with target selector 
   color: blue;
 }
-// .some-class selector will be copied into every 
-// ruleset that contains link:hover selecor
-.some-class:extend(link:hover) { 
+.some-class:extend(link:hover) { // selector will be copied into rulesets having link:hover 
   margin: 1 2 3 4;
 }
-
-// another ruleset with target selector 
-link:hover {
+link:hover { // another ruleset with target selector 
   padding: 1 1 1 1;
 }
 ```
@@ -81,18 +76,14 @@ link:hover, .some-class {
 }
 ```
 
-Extend can match also nested selectors.
-
-Input less:
+Extend can match also nested selectors. Input less:
 ```
-// nested ruleset with target selector 
 .bucket {
-  tr {
+  tr { // nested ruleset with target selector 
     color: blue;
   }
 }
-// nested ruleset is recognized
-.some-class:extend(.bucket tr) { }
+.some-class:extend(.bucket tr) { } // nested ruleset is recognized
 ```
 
 compiled css:
