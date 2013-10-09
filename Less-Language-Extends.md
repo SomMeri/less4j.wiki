@@ -254,6 +254,54 @@ compiles into:
 }
 ```
 
-This feature is not (yet) supported in less4j.
+Extend written inside media declaration does not match selectors inside nested declaration:
+```
+@media screen { 
+  .printClass:extend(.selector) {} // extend inside media
+  @media (min-width: 1023px) {
+    .selector {  // ruleset inside nested media - extend ignores it
+      color: blue;
+    }
+  }
+}
+```
 
-Extend written inside media declaration should match only selectors inside that media declaration. See [related issue](https://github.com/less/less.js/issues/1165) for details.
+compiles into:
+```
+@media screen and (min-width: 1023px) {
+  .selector { // ruleset inside another nested media was ignored
+    color: blue;
+  }
+}
+```
+
+Top level extend matches everything including selectors inside nested media:
+```
+@media screen { 
+  .selector {  // ruleset inside nested media - top level extend works
+    color: blue;
+  }
+  @media (min-width: 1023px) {
+    .selector {  // ruleset inside nested media - top level extend works
+      color: blue;
+    }
+  }
+}
+
+.topLevel:extend(.selector) {} // top level extend matches everything
+```
+
+compiles into:
+```
+@media screen {
+  .selector, .topLevel { // ruleset inside media was extended
+    color: blue;
+  }
+}
+@media screen and (min-width: 1023px) {
+  .selector, .topLevel { // ruleset inside nested media was extended
+    color: blue;
+  }
+}
+```
+
