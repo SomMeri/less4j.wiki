@@ -129,7 +129,7 @@ h1:second:hover:second {
 </code></pre>
 
 ### Deep Nesting
-Nested rules can go arbitrary deep:
+Nested rules can go arbitrarily deep:
 <pre><code>h1 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;p {
