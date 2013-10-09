@@ -219,6 +219,41 @@ previous less compiles into:
 This feature is not (yet) supported in less4j.
 
 ## Extend Inside Media
+Extend written inside media declaration should matches only selectors inside that media declaration:
+```
+@media print { // media with extend
+  .printClass:extend(.selector) {}
+  .selector { // this will be matched - it is in the same media
+    color: black;
+  }
+}
+.selector { // ruleset on top of style sheet - extend ignores it
+  color: red;
+}
+@media screen { 
+  .selector {  // ruleset inside another media - extend ignores it
+    color: blue;
+  }
+}
+```
+
+compiles into:
+```
+@media print {
+  .selector, .printClass {
+    color: black;
+  }
+}
+.selector { //ruleset on top of style sheet was ignored
+  color: red;
+}
+@media screen {
+  .selector { // ruleset inside another media was ignored
+    color: blue;
+  }
+}
+```
+
 This feature is not (yet) supported in less4j.
 
-Extend keyword written inside media declaration should match only selectors inside that media declaration. See [related issue](https://github.com/less/less.js/issues/1165) for details.
+Extend written inside media declaration should match only selectors inside that media declaration. See [related issue](https://github.com/less/less.js/issues/1165) for details.
