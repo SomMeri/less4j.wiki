@@ -222,7 +222,7 @@ This feature is not (yet) supported in less4j.
 Extend written inside media declaration should matches only selectors inside that media declaration:
 ```
 @media print { 
-  .printClass:extend(.selector) {} // extend inside media
+  .screenClass:extend(.selector) {} // extend inside media
   .selector { // this will be matched - it is in the same media
     color: black;
   }
@@ -240,7 +240,7 @@ Extend written inside media declaration should matches only selectors inside tha
 compiles into:
 ```
 @media print {
-  .selector, .printClass { // ruleset inside the same media was extended
+  .selector, .screenClass { // ruleset inside the same media was extended
     color: black;
   }
 }
@@ -257,7 +257,7 @@ compiles into:
 Extend written inside media declaration does not match selectors inside nested declaration:
 ```
 @media screen { 
-  .printClass:extend(.selector) {} // extend inside media
+  .screenClass:extend(.selector) {} // extend inside media
   @media (min-width: 1023px) {
     .selector {  // ruleset inside nested media - extend ignores it
       color: blue;
