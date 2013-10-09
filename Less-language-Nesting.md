@@ -7,7 +7,7 @@ Unless specified otherwise, inner and outer selectors are combined with the desc
 <pre><code>h1 {
 &nbsp;&nbsp;padding: 2 2 2 2;
 &nbsp;&nbsp;p {
-&nbsp;&nbsp;&nbsp;&nbsp;h: 3 3 3 3;
+&nbsp;&nbsp;&nbsp;&nbsp;margin: 3 3 3 3;
 &nbsp;&nbsp;}
 }
 </code></pre>
