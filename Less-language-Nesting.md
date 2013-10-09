@@ -1,4 +1,4 @@
-A ruleset can be written inside another ruleset. The compiler then removes inner ruleset, places it right after the outer ruleset and combines their selectors together. This helps to avoid repetition whenever style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own parts.
+A ruleset can be written inside another ruleset. The compiler then removes the inner ruleset, places it right after the outer ruleset and combines their selectors. This helps to avoid repetition whenever a style sheet contains multiple rulesets with similar selectors. Common part is placed into the outer ruleset while each nested ruleset can add its own part.
 
 Nested ruleset can use all variables and mixins defined in the outer one, but it will not contain outer selector css properties.
 
