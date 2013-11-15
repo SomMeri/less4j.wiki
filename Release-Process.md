@@ -1,5 +1,5 @@
 ## 1. Release Tests
-* Run release tests. Less4j can not be released if they do not pass. Release tests are located in [release tests](https://github.com/SomMeri/less4j-release-tests) repository. 
+* Run release tests. Less4j can not be released if they do not pass. Release tests are located in [release tests](https://github.com/SomMeri/less4j-release-tests) repository. [they do not work right now due to less.js rhino bug - needs to be fixed]
 
 ## 2. Documentation
 * Update wiki and readme.md.
