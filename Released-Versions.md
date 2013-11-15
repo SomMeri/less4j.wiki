@@ -1,3 +1,6 @@
+## less4j-1.2.1
+* Looping mixin was not able to call other mixins. It prevented compilation of Bootstrap 3.0.2.
+
 ## less4j-1.2.0
 * first basic version of selectors extend.
 
