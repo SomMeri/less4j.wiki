@@ -1,4 +1,4 @@
-If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less extend keyword allows you to achieve this without having to manually copy any of these two selectors.
+If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset with one of them contains also the other one. Less extend keyword allows you to achieve this without having to manually copy any of these two selectors.
 
 Extend allows you to copy selector into every ruleset that contains some other selector. For example, next less sample copies `pre:hover` selector into every ruleset containing `div pre` selector: 
 ```
