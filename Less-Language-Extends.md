@@ -216,7 +216,24 @@ previous less compiles into:
 ```
 
 ## Extend All
-This feature is not (yet) supported in less4j.
+Extend all replaces parts of selectors. If any part of a selector  matches `:extend` parameter, the extend will copy the selector and replace matching part by a selector it is attached to.
+
+Whatever works for `:focus` should work for `:hover` too:
+```
+pre:focus {
+  color: blue
+}
+
+:hover:extend(:focus all) {}
+```
+
+compiled css:
+```
+pre:focus,
+pre:hover {
+  color: #0000ff;
+}
+```
 
 ## Extend Inside Media
 Extend written inside media declaration should matches only selectors inside that media declaration:
