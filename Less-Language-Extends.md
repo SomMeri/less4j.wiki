@@ -216,7 +216,7 @@ previous less compiles into:
 ```
 
 ## Extend All
-Extend all replaces parts of selectors. If any part of a selector  matches `:extend` parameter, the extend will copy the selector and replace matching part by a selector it is attached to.
+Extend all replaces parts of selectors. If any part of a selector  matches `:extend` parameter, the extend will add a new selector with replaced matching parts.
 
 Whatever works for `:focus` should work for `:hover` too:
 ```
