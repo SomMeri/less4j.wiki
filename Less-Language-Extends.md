@@ -255,6 +255,23 @@ caption {
   color: blue;
 }
 ```
+
+However, if extending selector starts by a element name and replaces pseudo-class, the element name will be attached to whatever precedes matched pseudo-class:
+```
+input:hover {
+  color: green;
+}
+li:extend(:hover all) {}
+```
+
+compiles into meaningless:
+```
+input:hover,
+inputli {
+  color: green;
+}
+```
+ 
 ## Extend Inside Media
 Extend written inside media declaration should matches only selectors inside that media declaration:
 ```
