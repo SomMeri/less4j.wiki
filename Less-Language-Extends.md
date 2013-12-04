@@ -235,6 +235,26 @@ pre:hover {
 }
 ```
 
+Matching algorithm looks for complete match between elements names, classes, ids and other selector parts. Extend all will never replace only part of element or class name. The `:extend(a all)` in following example will not act on `caption` tag:
+```
+caption {
+  color: green;
+}
+.outerClass {
+  color: blue;
+}
+.extending:extend(a all):extend(.outer all) {} // extend will not find a match
+```
+
+compiles into:
+```
+caption {
+  color: green;
+}
+.outerClass {
+  color: blue;
+}
+```
 ## Extend Inside Media
 Extend written inside media declaration should matches only selectors inside that media declaration:
 ```
