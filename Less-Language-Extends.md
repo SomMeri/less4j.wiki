@@ -256,7 +256,7 @@ caption {
 }
 ```
 
-However, if extending selector starts by a element name and replaces pseudo-class, the element name will be attached to whatever precedes matched pseudo-class:
+However, if extending selector starts by element name and replaces pseudo-class, the element name will be attached to whatever precedes matched pseudo-class:
 ```
 input:hover {
   color: green;
