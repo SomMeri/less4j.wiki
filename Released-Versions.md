@@ -1,3 +1,11 @@
+## less4j-1.2.2
+* implemented extend all,
+* added support for `&:extend` inside body,
+* fixed `@import` inside jar files.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.2.1
 * Extend in `@media` body extends only rulesets defined inside that `@media` body.
 * Looping mixin was not able to call other mixins. It prevented compilation of Bootstrap 3.0.2.
