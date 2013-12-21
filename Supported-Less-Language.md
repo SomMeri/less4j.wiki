@@ -109,11 +109,13 @@ Small example:
 .add-shadow(@offset, @color) { // add grey shadow under the element
   box-shadow+: @offset @offset 5px darken(#888888, @color);
 }
-div.some-selector { // use mixin to add three different shadows
+div.some-selector { 
+   // use mixin to add three different shadows
   .add-shadow(10px, #6f6f6f); 
   .add-shadow(20px, #555555);
   .add-shadow(30px, #3c3c3c);
-  box-shadow+: 40px 40px 5px #222222; // fourth shadow will be merged too
+  // fourth shadow will be merged too
+  box-shadow+: 40px 40px 5px #222222; 
 }
 ```
 
