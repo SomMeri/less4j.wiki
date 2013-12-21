@@ -101,8 +101,7 @@ compiled css:
     }
 
 ## Properties Merging
-Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then merged together using `+` placed after property name. All properties 
-
+Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then merged together using `+` placed after property name. If ruleset contains multiple declarations of the same property followed by '+', its values are placed into comma `, ` separated list and compiled into single css declaration.
 
 Small example:
 ```
