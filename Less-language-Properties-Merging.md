@@ -1,0 +1,79 @@
+Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then [merged](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) together using `+` placed after property name. If less ruleset contains multiple declarations of the same property followed by `+`, compiled css will have only one property declaration with all their values separated by comma.
+
+Simple example:
+```
+div { 
+  box-shadow+: 40px 40px 5px #6f6f6f; // first light shadow
+  box-shadow+: 40px 40px 5px #222222; // second darker shadow
+}
+```
+
+compiles into:
+```
+div { // div has both shadows
+  box-shadow: 10px 10px 5px #6f6f6f, 40px 40px 5px #222222;
+}
+```
+
+## Use Cases
+Properties merging is used when developer wants to create mixins library and then combine mixins effects instead of overwriting them.
+
+Add multiple shadows calculated by the same mixin:
+```
+// mixin adds parametrized shadow 
+.add-shadow(@offset, @color) { 
+  box-shadow+: @offset @offset 5px @color;
+}
+div { 
+   // use mixin to add four shadows to the same element
+  .add-shadow(10px, #6f6f6f); 
+  .add-shadow(20px, #555555);
+  .add-shadow(30px, #3c3c3c);
+  .add-shadow(40px, #222222);
+}
+```
+
+compiles into:
+```
+//div has all four shadows
+div { 
+  box-shadow: 10px 10px 5px #6f6f6f, 
+              20px 20px 5px #555555, 
+              30px 30px 5px #3c3c3c, 
+              40px 40px 5px #222222;
+}
+```
+
+Combine backgrounds and transformations:
+```
+//define mixins library
+.rotate-and-skew() {
+    transform+: rotate(90deg), skew(30deg);
+}
+.longer-and-higher() {
+    transform+: scale(2,4);
+}
+.background-countryside() {
+    background+: url(countryside.png);
+}
+.background-animals() {
+    background+: url(animals.png);
+}
+//combine effects from multiple mixins
+.some-selector {
+    .rotate-and-skew();
+    .longer-and-higher();
+    .background-countryside();
+    .background-animals();
+}
+```
+
+combines into:
+```
+.some-selector {
+  transform: rotate(90deg), skew(30deg), scale(2, 4);
+  background: url(countryside.png), url(animals.png);
+}
+```
+
+## Positioning and Combinations
