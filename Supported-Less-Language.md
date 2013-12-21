@@ -101,33 +101,24 @@ compiled css:
     }
 
 ## Properties Merging
-Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then merged together using `+` placed after property name. If less ruleset contains multiple declarations of the same property followed by `+`, compiled css will have only one property declaration with all their values separated by comma.
+Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then [merged](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) together using `+` placed after property name. If less ruleset contains multiple declarations of the same property followed by `+`, compiled css will have only one property declaration with all their values separated by comma.
 
-Small example:
+Simple example:
 ```
-.add-shadow(@offset, @color) { // add grey shadow under the element
-  box-shadow+: @offset @offset 5px darken(#888888, @color);
-}
-div.some-selector { 
-   // use mixin to add three different shadows
-  .add-shadow(10px, #6f6f6f); 
-  .add-shadow(20px, #555555);
-  .add-shadow(30px, #3c3c3c);
-  // fourth shadow will be merged too
-  box-shadow+: 40px 40px 5px #222222; 
+div { 
+  box-shadow+: 40px 40px 5px #6f6f6f; // first light shadow
+  box-shadow+: 40px 40px 5px #222222; // second darker shadow
 }
 ```
 
 compiles into:
 ```
-div.some-selector { //div has all four shadows
-  box-shadow: 10px 10px 5px #6f6f6f, 
-              20px 20px 5px #555555, 
-              30px 30px 5px #3c3c3c, 
-              40px 40px 5px #222222;
+div { // div has both shadows
+  box-shadow: 10px 10px 5px #6f6f6f, 40px 40px 5px #222222;
 }
 ```
 
+Details and more useful examples are shown on [properties merging](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) page.
 
 ## Extend 
 If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less [extends](https://github.com/SomMeri/less4j/wiki/Less-Language-Extends) keyword allows you to achieve this without having to manually copy any of these two selectors.
