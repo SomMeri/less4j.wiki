@@ -100,6 +100,34 @@ compiled css:
       padding: 1;
     }
 
+## Properties Merging
+
+All properties followed by `+` are merged together.
+
+Simple example:
+```
+.add-shadow(@offset, @darkness) { // add grey shadow under the element
+  box-shadow+: @offset @offset 5px darken(#888888, @darkness);
+}
+div.some-selector { // add four different shadows to the same div
+  .add-shadow(10px, 10%);
+  .add-shadow(20px, 20%);
+  .add-shadow(30px, 30%);
+  .add-shadow(40px, 40%);
+}
+```
+
+compiles into:
+```
+div.some-selector { //div has all four shadows
+  box-shadow: 10px 10px 5px #6f6f6f, 
+              20px 20px 5px #555555, 
+              30px 30px 5px #3c3c3c, 
+              40px 40px 5px #222222;
+}
+```
+
+
 ## Extend 
 If you have two selectors and want them to have exactly the same declarations in exactly the same order on exactly the same css locations, then you have to makes sure that every ruleset that has one of them contains also another one. Less [extends](https://github.com/SomMeri/less4j/wiki/Less-Language-Extends) keyword allows you to achieve this without having to manually copy any of these two selectors.
 
