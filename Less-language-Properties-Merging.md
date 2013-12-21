@@ -77,3 +77,44 @@ combines into:
 ```
 
 ## Positioning and Combinations
+Only properties marked by `+` are merged together. Properties merging will not modify normal css declarations.
+
+Following:
+```
+div { 
+  background: url(clouds.png);
+  background+: url(countryside.png);
+  background+: url(animals.png);
+  background: url(animals.png);
+}
+```
+
+compiles into:
+```
+div {
+  background: url(clouds.png);
+  background: url(countryside.png), url(animals.png);
+  background: url(animals.png);
+}
+```
+
+Merged property takes the position of the first property it contains:
+```
+div { 
+  transform: rotate(10deg);
+  transform+: rotate(20deg);
+  transform: rotate(30deg);
+  transform+: rotate(40deg);
+  transform: rotate(50deg);
+}
+```
+
+compiles into:
+```
+div {
+  transform: rotate(10deg);
+  transform: rotate(20deg), rotate(40deg);
+  transform: rotate(30deg);
+  transform: rotate(50deg);
+}
+```
