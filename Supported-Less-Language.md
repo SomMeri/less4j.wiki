@@ -101,19 +101,19 @@ compiled css:
     }
 
 ## Properties Merging
+Values for transforms, backgrounds, shadows and other "combinable" css properties can be split into smaller functional pieces and then merged together using `+` placed after property name. All properties 
 
-All properties followed by `+` are merged together.
 
-Simple example:
+Small example:
 ```
-.add-shadow(@offset, @darkness) { // add grey shadow under the element
-  box-shadow+: @offset @offset 5px darken(#888888, @darkness);
+.add-shadow(@offset, @color) { // add grey shadow under the element
+  box-shadow+: @offset @offset 5px darken(#888888, @color);
 }
-div.some-selector { // add four different shadows to the same div
-  .add-shadow(10px, 10%);
-  .add-shadow(20px, 20%);
-  .add-shadow(30px, 30%);
-  .add-shadow(40px, 40%);
+div.some-selector { // use mixin to add three different shadows
+  .add-shadow(10px, #6f6f6f); 
+  .add-shadow(20px, #555555);
+  .add-shadow(30px, #3c3c3c);
+  box-shadow+: 40px 40px 5px #222222; // fourth shadow will be merged too
 }
 ```
 
