@@ -3,7 +3,7 @@ Variables are named values. Each number, color, string or any value can be assig
 Variables can be used:
 
 * [as property values](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#using-a-variable),
-* [inside property names](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#inside-property-name)- the feature is property name interpolation,
+* [inside property names](https://github.com/SomMeri/less4j/wiki/Less-Language-Variables#inside-property-name)- the feature is called property name interpolation,
 * [inside strings](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation) - the feature is called string interpolation,
 * [as part of selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) - the feature is called selector interpolation,
 * [as part of media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query) - the feature is called media query interpolation.
