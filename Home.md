@@ -3,7 +3,7 @@ Less language adds dynamic features into style sheets. Standard css is good in d
 Less language is an attempt to solve these problems.
 
 ## Less Language
-Less4j is a work in progress. Those parts of Less language that has already been ported are described in [Supported Less Language](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language) page. Although less4j is a port and its goal to behave the same way as less.js does, there are some differences between them and we have documented them on [Differences Between Less.js and Less4j
+Less4j is work in progress. Those parts of Less language that has already been ported are described in [Supported Less Language](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language) page. Although less4j is a port and its goal to behave the same way as less.js does, there are some differences between them and we have documented them on [Differences Between Less.js and Less4j
 ](https://github.com/SomMeri/less4j/wiki/Differences-Between-Less.js-and-Less4j) page. 
 
 Newly added less dynamic features occasionally interact with standard style sheet grammar. In addition, less.js is in development too. This leads to certain language quirks - grammar features that may lead to confusion if you do not know about them. We list them on [Quirks](https://github.com/SomMeri/less4j/wiki/Quirks) page.
