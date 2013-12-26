@@ -42,8 +42,8 @@ All in one example:
     @media @media-query { // in media query
       @{selector} { // in selector
         padding: @property-value; // as property value
-        in-string: "Padding was set to: @{property-value}"; // in string
         -moz-@{property-name}: shadow; // as property name
+        in-string: "Padding was set to: @{property-value}"; // in string
       }
     }
 
@@ -52,8 +52,8 @@ compiled css:
     @media tablet {
       div.some-class {
         padding: 1px;
-        in-string: "Padding was set to: 1px";
         -moz-box-shadow: shadow; 
+        in-string: "Padding was set to: 1px";
       }
     }
 
