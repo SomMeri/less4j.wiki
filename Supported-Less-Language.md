@@ -34,9 +34,9 @@ All in one example:
 
     // declare three variables
     @property-value: 1px;
-    @selector: ~"div.some-class"; // selector must be escaped
-    @media-query: ~"tablet"; // media query must be escaped
-    @property-name: "box-shadow"; // property name does NOT have to be escaped
+    @selector: ~"div.some-class"; // selector must be escaped or valid css value (this is escaped)
+    @media-query: ~"tablet"; // media query must be escaped or valid css value (this is escaped)
+    @property-name: box-shadow; // property name must be escaped or css value (this css value)
 
     // use variables
     @media @media-query { // in media query
