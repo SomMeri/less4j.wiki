@@ -76,6 +76,28 @@ link:hover, .some-class {
 }
 ```
 
+Extends acts on selectors in compiled css. If it is placed on nested selector, only extending selector is combined with outer selector. Target selector is not combined with it. Following:
+```
+.outer {
+  div { // compiles into .outer div - will NOT be extended
+    color: red;
+  }
+  .inner:extend(div) { // extend on nested selector
+    color: red;
+  }
+}
+```
+
+compiles into:
+```
+.outer div { // target selector lack `all` keyword - nothing was extended
+  color: red;
+}
+.outer .inner { // there is not div selector - nothing was extended
+  color: red;
+}
+```
+
 ### Nested Selectors
 Extend is able to match nested selectors. Following less:
 ```
