@@ -43,7 +43,7 @@ All in one example:
       @{selector} { // in selector
         padding: @property-value; // as property value
         in-string: "Padding was set to: @{property-value}"; // in string
-        -moz-@{property-name}: value; // as property name
+        -moz-@{property-name}: shadow; // as property name
       }
     }
 
@@ -53,7 +53,7 @@ compiled css:
       div.some-class {
         padding: 1px;
         in-string: "Padding was set to: 1px";
-        -moz-box-shadow: value; 
+        -moz-box-shadow: shadow; 
       }
     }
 
