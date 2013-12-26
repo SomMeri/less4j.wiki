@@ -71,6 +71,8 @@ Compiled css:
 }
 ````
 
+Property name interpolation strips quotes from strings, so `@property-name: border-radius;`, `@property-name: "border-radius";` and `@property-name: 'border-radius';` are all compiled into the same css.
+
 ### Inside String<a name="interpolation"></a>
 Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
 
