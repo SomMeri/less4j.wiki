@@ -47,8 +47,30 @@ If the variable contains a string, then it can act as a reference to another var
     h1 {
       size: @@reference;
     } 
+### Inside Property Name<a name="interpolation"></a>
+Variables can be used inside declarations as parts of property names. The `@{variable}` inside property name is replaced by `@variable` value.
 
-### Inside a String<a name="interpolation"></a>
+Sample input:
+````
+@property-name: border-radius;
+
+#prefixed {
+  -webkit-@{property-name}:15px;
+  -moz-@{property-name}:15px;
+  @{property-name}:15px;
+}
+````
+
+Compiled css:
+````
+#prefixed {
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  border-radius: 15px;
+}
+````
+
+### Inside String<a name="interpolation"></a>
 Use `@{variable}` syntax inside string to use variable value. If variable `variable` exists, the expression is replaced by variable value. If parentheses does not contain valid variable name, the expression is left as it is. 
 
 This feature is called string interpolation and its details are explained on separate [wiki page](https://github.com/SomMeri/less4j/wiki/Less-Language-String-Interpolation).
