@@ -36,12 +36,14 @@ All in one example:
     @property-value: 1px;
     @selector: ~"div.some-class"; // selector must be escaped
     @media-query: ~"tablet"; // media query must be escaped
+    @property-name: "box-shadow"; // property name does NOT have to be escaped
 
     // use variables
     @media @media-query { // in media query
       @{selector} { // in selector
         padding: @property-value; // as property value
         in-string: "Padding was set to: @{property-value}"; // in string
+        -moz-@{property-name}: value; // as property name
       }
     }
 
@@ -51,6 +53,7 @@ compiled css:
       div.some-class {
         padding: 1px;
         in-string: "Padding was set to: 1px";
+        -moz-box-shadow: value; 
       }
     }
 
