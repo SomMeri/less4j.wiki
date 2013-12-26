@@ -340,26 +340,6 @@ Less4j ignores media type in inner media query and produces a warning.:
       }
     }
 
-## Partially Replaced Media Queries
-Less.js does not support partially replaced media queries. Following input is illegal in less.js:
-
-    @partial: ~"(max-width: 600px)";
-    @media screen and @partial {
-      set {
-        padding: 3 3 3 3;
-      }
-    }
-
-Less4j is able to compile it, but it produces a warning:
-
-    @media screen and (max-width: 600px) {
-      set {
-        padding: 3 3 3 3;
-      }
-    }
-
-    WARNING 2:8 Usage of less4j only feature - input is incompatible with less.js. Variable can not be used to replace only part of media query, it must contain the whole query.
-
 ## Supports At-Rule 
 Less.js does not parse nor translates supports condition found in @supports at-rule. It prints it into output as is. Less4j parses and translates it. 
 
