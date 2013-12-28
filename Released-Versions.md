@@ -1,3 +1,11 @@
+## less4j-1.2.3
+* added property name interpolation,
+* allowed space separated variables list in media expressions,
+* added support for property merge `property-name+`.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.2.2
 * implemented extend all,
 * added support for `&:extend` inside body,
