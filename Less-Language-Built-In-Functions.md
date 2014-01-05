@@ -477,9 +477,11 @@ Note: less.js is does not support color names as parameters for this function.
 ### Data-uri
 The data-uri function reads a file and encodes its into css data uri form. It is useful when you want to save few http requests by embedding small pictures or other similar content into css. The function reads specified file, encodes it either into base64 or utf-8 and prints it as css data uri `url("data:<mimetype>[;base64],<encoded file content>")`.
 
-Mimetype parameter is optional. If it is missing, data-uri function will guess it from filename suffix. Text files are encoded as utf-8 and binaries are encoded as base64. 
+Mimetype parameter is optional. If it is missing, data-uri function will guess it from filename suffix. Text files are encoded as utf-8 and anything else is encoded as base64. 
 
 If you provide mimetype manually, then the function will use base64 only if mimetype argument ends with `;base64`. For example, `image/jpeg;base64` is be encoded into base64 while `text/html` is encoded into utf-8. 
+
+The function is ie8 safe and will not embed resources larger then 38kb. Less.js has also an optional switch which allows turns on ie8 unsafe resources encoding. If you need such feature in less4j too, please open a new issue.
 
 Parameters:
 * `string`: optional mimetype
