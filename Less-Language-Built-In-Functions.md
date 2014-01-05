@@ -474,6 +474,34 @@ Output:
 
 Note: less.js is does not support color names as parameters for this function. 
 
+### Data-uri
+The data-uri function reads a file and encodes its into css data uri form. It is useful when you want to save few http requests by embedding small pictures or other similar content into css. The function reads specified file, encodes it either into base64 or utf-8 and prints it as css data uri `url("data:<mimetype>[;base64],<encoded file content>")`.
+
+Mimetype parameter is optional. If it is missing, data-uri function will guess it from filename suffix. Text files are encoded as utf-8 and binaries are encoded as base64. 
+
+If you provide mimetype manually, then the function will use base64 only if mimetype argument ends with `;base64`. For example, `image/jpeg;base64` is be encoded into base64 while `text/html` is encoded into utf-8. 
+
+Parameters:
+* `string`: optional mimetype
+* `string`: relative path to resource
+
+
+Example:
+````
+data-uri('../data/image.jpg'); //guesses image/jpeg;base64 mimetype (base64 encoding)
+data-uri('../data/page.css'); //guesses text/css mimetype (utf-8 encoding)
+data-uri('text/html', '../data/page.html'); // encodes into utf-8
+data-uri('text/html;base64', '../data/page.html'); // encodes into base64
+````
+
+compiles into:
+````
+url("data:image/jpeg;base64,bm90IGFjdHVhbGx5IGEganBlZyBmaWxlCg==");
+url("data:text/css,.working%3Aafter%20%7B%20color%3A%20blue%3B%7D");
+url("data:text/html,%3Ch1%3EThis%20page%20is%20100%25%20Awesome.%3C%2Fh1%3E%0A");
+url('data:text/html;base64,PGgxPlRoaXMgcGFnZSBpcyAxMDAlIEF3ZXNvbWUuPC9oMT4K');
+````
+
 ### Extract
 Extracts i-th member of a list. TODO detailed description
 
