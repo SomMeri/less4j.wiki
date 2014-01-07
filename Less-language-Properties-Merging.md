@@ -76,6 +76,25 @@ combines into:
 }
 ```
 
+## Important Keyword
+Properties marked with `!important` keyword are merged separately from normal properties. Following:
+```
+.selector {
+  transform+: skew(30deg);
+  transform+: rotate(90deg);
+  transform+: scale(2,4) !important;
+  transform+: scale(3,3) !important;
+}
+```
+
+compiles into:
+```
+.selector {
+  transform: skew(30deg), rotate(90deg);
+  transform: scale(2, 4), scale(3, 3) !important;
+}
+```
+ 
 ## Positioning and Combinations
 Only properties marked by `+` are merged together. Properties merging will not modify normal css declarations.
 
