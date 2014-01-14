@@ -721,7 +721,7 @@ Ambiguous situations - negated default:
 
 Keep in mind that this is ok:
 ````
-.ok(@width) {}
+.ok(@width) {} // this mixin saves the situation
 .ok(@width) when not(default()) {
   color: white;
 }
