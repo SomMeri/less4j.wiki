@@ -604,6 +604,144 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 }
 </code></pre>
 
+### Default Function
+Special `default()` function can be used to create default mixins. It can be used only inside guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). Combination of default function, other guards and operators may lead to ambiguous situations. Less returns an error if that happens. 
+
+Two situations are considered ambiguous:
+* If there are two default mixin active at the same time.
+* If there multiple negative default `not(default())` mixins and no other active mixin. 
+
+Simple example:
+````
+.mixin(@size) when (@size=big) { //each size type has special style
+  color: red;
+}
+.mixin(@size) when (default()) { //fallback style to be used only if nothing else is defined
+  color: blue;
+}
+.selector-1 {
+  .mixin(unexpected); // will use fallback stype
+}
+.selector-2 {
+  .mixin(big); // will NOT use fallback stype
+}
+````
+
+compiles into:
+````
+.selector-1 {
+  color: blue;
+}
+.selector-2 {
+  color: red;
+}
+````
+
+You can combine default with other guard conditions. Following:
+````
+.mixin(@width) when (default()) and (@width>25) {
+  color: blue;
+}
+.mixin(@width) when (default()) and (@width<=25) {
+  color: red;
+}
+.mixin(@width) when (@width=10) {
+  color: white;
+}
+.selector-1 {
+  .mixin(30); //will use first default function 
+}
+.selector-2 {
+  .mixin(10); //will use third function and fourth function
+}
+````
+
+compiles into:
+````
+.selector-1 {
+  color: blue;
+}
+.selector-2 {
+  color: white;
+}
+````
+
+Negative default example:
+````
+.mixin(@width) when (@width=10) {
+  color: white;
+}
+.mixin(@width) when not(default()) {
+  padding: 2 2 2 2;
+}
+.selector-1 {
+  .mixin(10); //will use both mixins
+}
+.selector-2 {
+  .mixin(15); //neither mixin will be used
+}
+````
+
+compiles into:
+````
+.selector-1 {
+  color: white;
+  padding: 2 2 2 2;
+}
+````
+
+Ambiguous situations - default:
+````
+.wrong(@width) when (default()) {
+  color: white;
+}
+.wrong(@width) when (default()) {
+  color: red;
+}
+.wrong(@width) when (@width<10) { //this mixin is active too, but it does not matter. The error is thrown anyway.
+  color: red;
+}
+.selector-1 {
+  .wrong(10); //ERROR: two default functions active at the same time
+}
+````
+
+Ambiguous situations - negated default:
+````
+.wrong(@width) when not(default()) {
+  color: white;
+}
+.wrong(@width) when not(default()) {
+  color: red;
+}
+.selector-1 {
+  .wrong(10); //ERROR: only multiple negative default functions active at the same time
+}
+````
+
+Keep in mind that this is ok:
+````
+.ok(@width) {}
+.ok(@width) when not(default()) {
+  color: white;
+}
+.ok(@width) when not(default()) {
+  color: red;
+}
+.selector {
+  .wrong(10); //OK: once there is at least one other mixin, multiple negative mixins do not cause error
+}
+````
+
+and compiles into:
+````
+.selector-1 {
+  color: white;
+  color: red;
+}
+````
+
+
 ### Boolean Functions
 Less has multiple built-in boolean functions able to determine value type. Use them to make sure that mixin parameter has the right type. This is especially useful in combination with guards comparison operators, because those can not be used with non-numbers. 
 
