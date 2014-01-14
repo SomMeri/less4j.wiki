@@ -507,6 +507,9 @@ url('data:text/html;base64,PGgxPlRoaXMgcGFnZSBpcyAxMDAlIEF3ZXNvbWUuPC9oMT4K');
 ### Extract
 Extracts i-th member of a list. TODO detailed description
 
+### Default
+The default function `default()` can be used only inside mixin guards. It is documented on [mixins page](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#default-function).
+
 # Color functions
 TODO detailed description to all of them
 
