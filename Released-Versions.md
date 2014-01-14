@@ -1,3 +1,11 @@
+## less4j-1.2.4
+* data-uri function for resources embedding,
+* default function for mixin guards,
+* fixed `!important` properties are merged separately.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.2.3
 * added property name interpolation,
 * allowed space separated variables list in media expressions,
