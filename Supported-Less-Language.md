@@ -179,7 +179,7 @@ compiled css:
     }
 
 ## Guards on Css Styles
-You can add guards to css styles. Guards are conditions specified after selector and use the same syntax as [mixin guards](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards). The style will used only if guard condition return true.
+You can add guards to css styles. Guards are conditions specified after selector and use the same syntax as [mixin guards](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards). The style will used only if guard condition returns true.
 
 ````
 @details: on;
