@@ -178,6 +178,28 @@ compiled css:
       color: red;
     }
 
+## Guards on Css Styles
+You can add guards to css styles. Guards are conditions specified after selector and use the same syntax as [mixin guards](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards). The style will used only if guard condition return true.
+
+````
+@details: on;
+.some > .complicated:selector when (@details=on) { // this style will show up in result
+  display: block;
+}
+.some > .complicated:selector when (@details=off) { // this style will be ignored
+  display:none;
+}
+````
+
+compiles into:
+````
+.some > .complicated:selector {
+  display: block;
+}
+````
+
+Of course, style guards can be used in combination with mixins, nested rulesets and all other less language features. There is only one limitation: only single selector styles can have guards.
+
 ## Media Bubbling and Merging
 Css @media rule is used to define rulesets valid only on certain media types, for example only when printing document or on small screen. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
 
