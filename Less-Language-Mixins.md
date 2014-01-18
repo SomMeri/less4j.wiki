@@ -605,7 +605,7 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 </code></pre>
 
 ### Default Function
-Special `default()` function can be used to create default mixins. It can be used only inside guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). Combination of default function, other guards and operators may lead to ambiguous situations. Less returns an error if that happens. 
+Special `default()` function can be used to create default mixins. It can be used only inside mixin guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). Combination of default function, other guards and operators may lead to ambiguous situations. Less returns an error if that happens. 
 
 Two situations are considered ambiguous:
 * If there are two default mixin active at the same time.
