@@ -9,7 +9,7 @@ Sample input:
 
 ### Limitations
 There are two main limitations:
-* Imports interpolation never sees variables returned from mixins. It sees only directly defined variables.
+* Imports interpolation never sees variables returned from [mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins). It sees only directly defined variables.
 * Imports interpolation sees only variables defined in previous imports. It does not see variables defined in later imports. 
 
 Next example fails, because the import uses variable returned from mixin:
