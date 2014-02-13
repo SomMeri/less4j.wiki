@@ -84,10 +84,10 @@ Combine backgrounds and transformations:
 ```
 //define mixins library
 .rotate-and-skew() {
-    transform+: rotate(90deg), skew(30deg);
+    transform+_: rotate(90deg), skew(30deg);
 }
 .longer-and-higher() {
-    transform+: scale(2,4);
+    transform+_: scale(2,4);
 }
 .background-countryside() {
     background+: url(countryside.png);
@@ -107,7 +107,7 @@ Combine backgrounds and transformations:
 combines into:
 ```
 .some-selector {
-  transform: rotate(90deg), skew(30deg), scale(2, 4);
+  transform: rotate(90deg) skew(30deg) scale(2, 4);
   background: url(countryside.png), url(animals.png);
 }
 ```
@@ -116,18 +116,18 @@ combines into:
 Properties marked with `!important` keyword are merged separately from normal properties. Following:
 ```
 .selector {
-  transform+: skew(30deg);
-  transform+: rotate(90deg);
-  transform+: scale(2,4) !important;
-  transform+: scale(3,3) !important;
+  transform+_: skew(30deg);
+  transform+_: rotate(90deg);
+  transform+_: scale(2,4) !important;
+  transform+_: scale(3,3) !important;
 }
 ```
 
 compiles into:
 ```
 .selector {
-  transform: skew(30deg), rotate(90deg);
-  transform: scale(2, 4), scale(3, 3) !important;
+  transform: skew(30deg) rotate(90deg);
+  transform: scale(2, 4) scale(3, 3) !important;
 }
 ```
  
@@ -157,9 +157,9 @@ Merged property takes the position of the first property it contains:
 ```
 div { 
   transform: rotate(10deg);
-  transform+: rotate(20deg);
+  transform+_: rotate(20deg);
   transform: rotate(30deg);
-  transform+: rotate(40deg);
+  transform+_: rotate(40deg);
   transform: rotate(50deg);
 }
 ```
@@ -168,7 +168,7 @@ compiles into:
 ```
 div {
   transform: rotate(10deg);
-  transform: rotate(20deg), rotate(40deg);
+  transform: rotate(20deg) rotate(40deg);
   transform: rotate(30deg);
   transform: rotate(50deg);
 }
