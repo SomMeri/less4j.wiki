@@ -105,13 +105,15 @@ compiled css:
     }
 
 ## Properties Merging
-Values for transforms, backgrounds, shadows and other "combinable" css properties can be defined inside separate declarations and then [merged](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) together using `+` placed after property name. If less ruleset contains multiple declarations of the same property followed by `+`, compiled css will have only one property declaration with all their values separated by comma.
+Values for transforms, backgrounds, shadows and other "combinable" css properties can be defined inside separate declarations and then [merged](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) together using either `+` or `+_` placed after property name. If less ruleset contains multiple declarations of the same property followed by one of these operators, compiled css will have only one property declaration with all their values collected into one list. 
+
+List values retain order in which they appeared in compiled css and are separated either by comma or by space. The values whose property was marked by `+` are preceded by comma and the values marked with `+_` are preceded by space.
 
 Simple example:
 ```
 div { 
-  box-shadow+: 40px 40px 5px #6f6f6f; // first light shadow
-  box-shadow+: 40px 40px 5px #222222; // second darker shadow
+  box-shadow+: 40px 40px 5px #6f6f6f; // first light shadow 
+  box-shadow+: 40px 40px 5px #222222; // second darker shadow - will be separated by comma
 }
 ```
 
