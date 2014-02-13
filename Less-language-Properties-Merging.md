@@ -17,6 +17,40 @@ div { // div has both shadows
 }
 ```
 
+Example with spaces:
+```
+div#spaces {
+  transform+_: skew(30deg);
+  transform+_: rotate(30deg);
+  transform+_: translate(50px, 100px);
+}
+```
+
+compiles into:
+```
+div#spaces {
+  transform: skew(30deg) rotate(30deg) translate(50px, 100px);
+}
+```
+
+## Combinations
+It is possible to combine `+` and `+_` operator within one property:
+```
+div { 
+  box-shadow+: 40px 40px; // first half of light shadow
+  box-shadow+_: 5px #6f6f6f; // second half of light shadow - will be separated by space
+  box-shadow+: 40px 40px; // first half of darker shadow - will be separated by comma
+  box-shadow+_: 5px #222222; // second half of darker shadow - will be separated by space
+}
+```
+
+compiles into:
+```
+div { // div has both shadows
+  box-shadow: 10px 10px 5px #6f6f6f, 40px 40px 5px #222222;
+}
+```
+
 ## Use Cases
 Properties merging is used when developer wants to create mixins library and then combine mixins effects instead of overwriting them.
 
