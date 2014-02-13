@@ -1,3 +1,11 @@
+## less4j-1.3.0
+* added support for space separated merge properties,
+* added variable interpolation inside import urls.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+* 2: default function is not compatible with what less.js done.
+
 ## less4j-1.2.4
 * data-uri function for resources embedding,
 * default function for mixin guards,
