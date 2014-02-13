@@ -2,7 +2,7 @@ Values for transforms, backgrounds, shadows and other "combinable" css propertie
 
 List values retain order in which they appeared in compiled css and are separated either by comma or by space. The values whose property was marked by `+` are preceded by comma and the values marked with `+_` are preceded by space.
 
-Simple example:
+Example - comma separated:
 ```
 div { 
   box-shadow+: 40px 40px 5px #6f6f6f; // first light shadow
@@ -17,7 +17,7 @@ div { // div has both shadows
 }
 ```
 
-Example with spaces:
+Example - space separated:
 ```
 div#spaces {
   transform+_: skew(30deg);
