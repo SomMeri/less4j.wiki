@@ -3,8 +3,8 @@
 
 ## 2. Documentation
 * Update wiki and readme.md. The most important is maven dependency version number in readme.md.
-* Close current [milestone](https://github.com/SomMeri/less4j/issues/milestones) and create new one.
 * Add the next version to the [released versions](https://github.com/SomMeri/less4j/wiki/Released-Versions) page.
+* Close current [milestone](https://github.com/SomMeri/less4j/issues/milestones) and create new one.
 
 ## 3. Maven Central Release
 Create, tag and upload jar:
