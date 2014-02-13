@@ -19,7 +19,7 @@ Next example fails, because the import uses variable returned from mixin:
 }
 into {
   .mixin();
-  @import "@{variable}.less";
+  @import "@{variable}.less"; //FAILURE
 }
 ```
 
@@ -32,7 +32,7 @@ This fails:
 ```
 @import "imported-1.less"; //imports variable
 into {
-  @import "@{variable}.less";
+  @import "@{variable}.less"; //FAILURE
 }
 ```
 
@@ -40,14 +40,14 @@ This fails too:
 ```
 into {
   @import "imported-1.less"; //imports variable
-  @import "@{variable}.less";
+  @import "@{variable}.less"; //FAILURE
 }
 ```
 
 And this fails too:
 ```
 into {
-  @import "@{variable}.less";
+  @import "@{variable}.less"; //FAILURE
   @import "imported-1.less"; //imports variable
 }
 ```
