@@ -132,7 +132,7 @@ compiles into:
 ```
  
 ## Positioning and Combinations
-Only properties marked by `+` are merged together. Properties merging will not modify normal css declarations.
+Only properties marked by `+` or `+_` are merged together. Properties merging will not modify normal css declarations.
 
 Following:
 ```
