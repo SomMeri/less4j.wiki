@@ -89,6 +89,14 @@ Compiled css:
 }
 </code></pre>
 
+The same `@{variable}` syntax works also inside `@import` rules. Details and limitations are described on [separate page](https://github.com/SomMeri/less4j/wiki/Less-Language-Imports-Interpolation). Sample input:
+```
+@file: "file";
+@import "@{file}.less";
+@import url(@{file}.less);
+```
+
+
 ### Style Sheet Structure
 Finally, variables can be used to hold parts of [selectors](https://github.com/SomMeri/less4j/wiki/Less-Language-Selector-Interpolation) and [media queries](https://github.com/SomMeri/less4j/wiki/Less-Language-Variable-as-Media-Query). Since both of these features are explained on separate pages, we will show only one use case:
 
