@@ -9,10 +9,46 @@ Sample input:
 
 ### Limitations
 There are two main limitations:
-* Imports interpolation sees only variables defined in previous imports. It does not see variables defined in later imports. 
 * Imports interpolation never sees variables returned from mixins. It sees only directly defined variables.
+* Imports interpolation sees only variables defined in previous imports. It does not see variables defined in later imports. 
 
-Example 1:
+Next example fails, because the import uses variable returned from mixin:
+```
+.mixin() {
+  @variable: "imported";
+}
+into {
+  .mixin();
+  @import "@{variable}.less";
+}
+```
 
-Example 2: 
+All following examples require imported-1.less file:
+```
+@variable: "file.less";
+```
+
+This fails:
+```
+@import "imported-1.less"; //imports variable
+into {
+  @import "@{variable}.less";
+}
+```
+
+This fails too:
+```
+into {
+  @import "imported-1.less"; //imports variable
+  @import "@{variable}.less";
+}
+```
+
+And this fails too:
+```
+into {
+  @import "@{variable}.less";
+  @import "imported-1.less"; //imports variable
+}
+```
 
