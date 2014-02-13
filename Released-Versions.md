@@ -1,5 +1,5 @@
 ## less4j-1.3.0
-* added support for space separated merge properties,
+* added support for space separated properties merge,
 * added variable interpolation inside import urls.
 
 Notes: 
