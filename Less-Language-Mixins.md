@@ -620,10 +620,10 @@ Simple example:
   color: blue;
 }
 .selector-1 {
-  .mixin(unexpected); // will use fallback stype
+  .mixin(unexpected); // will use fallback style
 }
 .selector-2 {
-  .mixin(big); // will NOT use fallback stype
+  .mixin(big); // will NOT use fallback style
 }
 ````
 
