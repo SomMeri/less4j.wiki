@@ -708,7 +708,7 @@ Ambiguous situations - default:
 .wrong(@width) when (default()) {
   color: white;
 }
-.wrong(@width) when (default()) {
+.wrong(@width) when (not(default())) {
   color: red;
 }
 .wrong(@width) when (@width<10) { //the guard condition is not satisfied, so the mixin is NOT active. The situation is considered ambiguous and error is thrown.
@@ -719,30 +719,28 @@ Ambiguous situations - default:
 }
 ````
 
-TODO unmodified from here
-
-Keep in mind that this is ok:
-````
-.ok(@width) {} // this mixin saves the situation
-.ok(@width) when not(default()) {
+However, if the condition in third mixin would be satisfied, the less would compile. The value for `default()` would be clearly false:
+```
+.wrong(@width) when (default()) {
   color: white;
 }
-.ok(@width) when not(default()) {
+.wrong(@width) when (default()) {
   color: red;
 }
-.selector {
-  .wrong(10); //OK: once there is at least one other mixin, multiple negative mixins do not cause error
+.wrong(@width) when (@width=10) { //the guard condition is satisfied, so the mixin is active. The situation is NOT ambiguous and less file will be compiled.
+  color: red;
 }
-````
-
-and compiles into:
-````
 .selector-1 {
-  color: white;
   color: red;
 }
-````
+```
 
+compiles into:
+```
+.selector-1 {
+  .wrong(10); 
+}
+```
 
 ### Boolean Functions
 Less has multiple built-in boolean functions able to determine value type. Use them to make sure that mixin parameter has the right type. This is especially useful in combination with guards comparison operators, because those can not be used with non-numbers. 
