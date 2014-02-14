@@ -703,7 +703,7 @@ Ambiguous situations - negated default:
 }
 ````
 
-Ambiguous situations - default: 
+Ambiguous situations - default and not-default: 
 ````
 .wrong(@width) when (default()) {
   color: white;
