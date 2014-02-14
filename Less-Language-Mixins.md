@@ -690,22 +690,6 @@ compiles into:
 }
 ````
 
-Ambiguous situations - default:
-````
-.wrong(@width) when (default()) {
-  color: white;
-}
-.wrong(@width) when (default()) {
-  color: red;
-}
-.wrong(@width) when (@width<10) { //this mixin is active too, but it does not matter. The error is thrown anyway.
-  color: red;
-}
-.selector-1 {
-  .wrong(10); //ERROR: two default functions active at the same time
-}
-````
-
 Ambiguous situations - negated default:
 ````
 .wrong(@width) when not(default()) {
@@ -718,6 +702,40 @@ Ambiguous situations - negated default:
   .wrong(10); //ERROR: only multiple negative default functions active at the same time
 }
 ````
+
+Ambiguous situations - default: 
+````
+.wrong(@width) when (default()) {
+  color: white;
+}
+.wrong(@width) when (default()) {
+  color: red;
+}
+.wrong(@width) when (@width<10) { //the guard condition is not satisfied, so the mixin is NOT active. The situation is considered ambiguous and error is thrown.
+  color: red;
+}
+.selector-1 {
+  .wrong(10); //ERROR: two default functions active at the same time
+}
+````
+
+Ambiguous situations - default: 
+````
+.wrong(@width) when (default()) {
+  color: white;
+}
+.wrong(@width) when (default()) {
+  color: red;
+}
+.wrong(@width) when (@width=10) { //the guard condition is satisfied, so the mixin is active. The situation is NOT ambiguous and less file will be compiled.
+  color: red;
+}
+.selector-1 {
+  .wrong(10); 
+}
+````
+
+TODO unmodified from here
 
 Keep in mind that this is ok:
 ````
