@@ -649,10 +649,10 @@ You can combine default with other guard conditions. Following:
   color: white;
 }
 .selector-1 {
-  .mixin(30); //will use first default function 
+  .mixin(30); //will use the first mixin; default() is true
 }
 .selector-2 {
-  .mixin(10); //will use third function and fourth function
+  .mixin(10); //will use third mixin; default() is false
 }
 ````
 
@@ -1023,4 +1023,3 @@ compiles into:
   special-theme-mixin: running;
 }
 ````
-
