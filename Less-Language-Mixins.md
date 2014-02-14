@@ -642,7 +642,7 @@ You can combine default with other guard conditions. Following:
 .mixin(@width) when (default()) and (@width>25) {
   color: blue;
 }
-.mixin(@width) when (default()) and (@width<=25) {
+.mixin(@width) when (default()) and (@width=<25) {
   color: red;
 }
 .mixin(@width) when (@width=10) {
