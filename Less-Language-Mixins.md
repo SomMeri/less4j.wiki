@@ -719,22 +719,6 @@ Ambiguous situations - default:
 }
 ````
 
-Ambiguous situations - default: 
-````
-.wrong(@width) when (default()) {
-  color: white;
-}
-.wrong(@width) when (default()) {
-  color: red;
-}
-.wrong(@width) when (@width=10) { //the guard condition is satisfied, so the mixin is active. The situation is NOT ambiguous and less file will be compiled.
-  color: red;
-}
-.selector-1 {
-  .wrong(10); 
-}
-````
-
 TODO unmodified from here
 
 Keep in mind that this is ok:
