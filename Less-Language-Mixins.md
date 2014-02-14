@@ -724,8 +724,8 @@ However, if the condition in third mixin would be satisfied, the less would comp
 .wrong(@width) when (default()) {
   color: white;
 }
-.wrong(@width) when (default()) {
-  color: red;
+.wrong(@width) when (not(default())) {
+  size: 2;
 }
 .wrong(@width) when (@width=10) { //the guard condition is satisfied, so the mixin is active. The situation is NOT ambiguous and less file will be compiled.
   color: red;
@@ -738,7 +738,8 @@ However, if the condition in third mixin would be satisfied, the less would comp
 compiles into:
 ```
 .selector-1 {
-  .wrong(10); 
+  size: 2;
+  color: red;
 }
 ```
 
