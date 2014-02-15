@@ -605,11 +605,11 @@ Note on parentheses: additional parentheses are not allowed. Following two mixin
 </code></pre>
 
 ### Default Function
-Special `default()` function can be used to create default mixins. It can be used only inside mixin guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). Combination of default function, other guards and operators may lead to ambiguous situations. Less returns an error if that happens. 
+Special `default()` function can be used to create default mixins. It can be used only inside mixin guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). 
 
-Two situations are considered ambiguous:
-* If there are two default mixin active at the same time.
-* If there multiple negative default `not(default())` mixins and no other active mixin. 
+If the call matched at least one mixin whose guards are satisfied and which does not use the `default()` function, then `default()` returns false. The situation is slightly more complicated if there is no such mixin:
+* If exactly one mixin matches the call and that one mixin uses the `default()` function, then the default function returns true.
+* If multiple mixins matche the call and all of them use the `default()` function, then Less does not know what to do. The situation is considered ambiguous and Less returns an error.
 
 Simple example:
 ````
