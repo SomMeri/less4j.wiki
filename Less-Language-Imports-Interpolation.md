@@ -13,6 +13,7 @@ There are three main limitations:
 * Imports interpolation sees only variables defined in previous imports. It does not see variables defined in later imports. 
 * Unquoted urls `url(no quotes)` are not interpolated. Unquoted urls have their own complicated syntax. Interpolating them would a lot of complexity and little value.
 
+#### Example: Mixins
 Next example fails, because the import uses variable returned from mixin:
 ```
 .mixin() {
@@ -24,6 +25,7 @@ into {
 }
 ```
 
+#### Example: Import Order
 All following examples require imported-1.less file:
 ```
 @variable: "file.less";
@@ -53,6 +55,7 @@ into {
 }
 ```
 
+#### Example: Unquoted Url
 Next import is not interpolated:
 ```
 @variable: "file";
