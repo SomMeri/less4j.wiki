@@ -93,7 +93,7 @@ The same `@{variable}` syntax works also inside `@import` rules. Details and lim
 ```
 @file: "file";
 @import "@{file}.less";
-@import url(@{file}.less);
+@import url("@{file}.less");
 ```
 
 
