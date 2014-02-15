@@ -4,7 +4,7 @@ Sample input:
 ```
 @file: "file"; //define variable
 @import "@{file}.less"; //interpolate inside mixin
-@import url(@{file}.less); //interpolate inside mixin
+@import url("@{file}.less"); //interpolate inside mixin
 ```
 
 ### Limitations
