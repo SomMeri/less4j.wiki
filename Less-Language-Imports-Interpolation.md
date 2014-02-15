@@ -8,9 +8,10 @@ Sample input:
 ```
 
 ### Limitations
-There are two main limitations:
+There are three main limitations:
 * Imports interpolation never sees variables returned from [mixins](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins). It sees only directly defined variables.
 * Imports interpolation sees only variables defined in previous imports. It does not see variables defined in later imports. 
+* Unquoted urls `url(no quotes)` are not interpolated. Unquoted urls have their own complicated syntax. Interpolating them would a lot of complexity and little value.
 
 Next example fails, because the import uses variable returned from mixin:
 ```
@@ -52,3 +53,13 @@ into {
 }
 ```
 
+Next import is not interpolated:
+```
+@variable: "file";
+@import url(@{variable}.css); 
+```
+
+and compiles into:
+```
+@import url(@{variable}.css);
+```
