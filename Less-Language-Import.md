@@ -10,10 +10,6 @@ Both `@import-once` and `@import-multiple` have been deprecated and less.js does
 ## Syntax
 The import syntax is similar to the one described in css specification. Import statement must be followed by string or url containing location of file to be imported and can have media queries. Additional less import options can be specified in parentheses right after the `@import` keyword.
 
-File location must be written either inside string or url. It supports neither variables, nor functions nor any other expression types. However, it is possible to use [variable interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-Imports-Interpolation) inside it.
-
-TODO
-
     @import url("import/blue-theme.css?id=123");
     @import (once) url('import/blue-theme.less');
     @import (once,less) url('import/blue-theme.less');
@@ -22,6 +18,8 @@ TODO
     @import "import/blue-theme.css" screen and (max-width: 400px);
     @import 'import/blue-theme.less' handheld;
     @import 'import/blue-theme.less';
+
+File location must be written either inside string or url. It supports neither variables, nor functions nor any other expression types. However, it is possible to use [variable interpolation](https://github.com/SomMeri/less4j/wiki/Less-Language-Imports-Interpolation) inside it.
 
 File names are relative to current file. If the file "/data/main.less" contains `@import 'import/lib.less'` statement, less will import for "/data/import/lib.less". 
 
