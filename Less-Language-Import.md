@@ -47,7 +47,7 @@ Css files import statements are copied into output as they are, without being mo
 Sample input:
 
     h1 { color: green; }
-    @import (once) "import/official-branding.css";
+    @import "import/official-branding.css";
     @import (css) "import/official-another.css";
 
 Compiles into:
