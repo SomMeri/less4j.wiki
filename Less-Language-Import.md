@@ -37,7 +37,7 @@ Less supports following options:
 They are explained in following chapters.
 
 ## Css vs Less
-Less treats import of less files differently then import of css files. Less files are copied into importing style sheets and compiled together with them. Css files are not copied anywhere, the compiled style sheet will contain regular css `@import` statement.
+Less treats import of less files differently then import of css files. Less files are copied into importing style sheets and compiled together with them. Css files are not copied anywhere, the compiled style sheet contains regular css `@import` statement.
 
 If the file name ends with suffix ".css" or "/css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
