@@ -86,6 +86,39 @@ compiles into:
       color: #ff0000;
     }
 
+## Inline
+If the inline option is used, the content will be copied into output as is. It will not be processed in anyway, so it can be syntactically incorrect.
+
+file.css:
+```
+.hacked {
+  syntactically incorrect content;
+}
+```
+
+Following:
+```
+@import (inline) "file.css";
+* {
+  color: red;
+}
+```
+
+compiles into:
+```
+.hacked {
+  syntactically incorrect content;
+}
+* {
+  color: red;
+}
+```
+
+
+
+## Different Import Kinds
+TODO 
+
 ## Different Import Kinds
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
 
