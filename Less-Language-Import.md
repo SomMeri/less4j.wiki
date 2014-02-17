@@ -27,14 +27,18 @@ Less4j supports "/" as file separator on any platform - use it if you want to co
 
 ## Options
 Less supports following options:
-* `reference` - use a Less file but do not output it,
-* `inline` - include the source file in the output but do not process it,
 * `less` - treat the file as a Less file, no matter what the file extension,
 * `css` - treat the file as a CSS file, no matter what the file extension,
+* `reference` - use a Less file but do not output it,
+* `inline` - include the source file in the output but do not process it,
 * `once` - only include the file once (this is default behavior),
 * `multiple` - include the file multiple time.
 
+They are explained in following chapters.
+
 ## Css vs Less
+Less treats import of less files differently then import of css files. Less files are copied into importing style sheets and compiled together with them. Css files are not copied anywhere, the compiled style sheet will contain regular css `@import` statement.
+
 If the file name ends with suffix ".css" or "/css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
 ### Css
