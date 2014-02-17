@@ -115,10 +115,37 @@ compiles into:
 ```
 
 ## Reference
-If the `reference` option is used, the file will be compiled, but its content will NOT be copied into output. 
+If the `reference` option is used, the file will be compiled, but its content will NOT be copied into output. However, you can use both variables and mixins defined in it. You can also extend rulesets defined in imported file and extended rulesets will appear in output without original selectors.
 
+Imported file.less:
+```
+.imported {
+  color: blue;
+}
+.extend-me {
+  color: green;
+}
+```
 
-TODO 
+referenced from main file:
+```
+@import (reference) "file.less";
+
+.use-mixin {
+  .imported();
+}
+.extending:extend(.extend-me) {}
+```
+
+compiles into:
+```
+.extending {
+  color: green;
+}
+.use-mixin {
+  color: blue;
+}
+```
 
 ## Different Import Kinds
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
