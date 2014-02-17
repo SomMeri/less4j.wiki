@@ -46,9 +46,7 @@ Less uses `less` and `css` options to determine whether the file should be treat
 
 If the file name ends with suffix ".css" or "/css", then the file is considered to be CSS file. Otherwise it is considered to be less file. Less.js supports also url parameters at the end of the name e.g., `file.css?id=123` is considered CSS file. In addition, if the import statement lack any suffix at all, the compiler adds ".less" in the end of the name. Therefore, the attempt to import "my-library" file will include "my-library.less" file.
 
-### Css
-Css files import statements are copied into output as they are, without being modified. Compilation process makes only one change: top level css file imports are moved on top of the sheet, right after @charset declarations. 
-
+### Example: Css
 Sample input:
 
     h1 { color: green; }
@@ -61,9 +59,7 @@ Compiles into:
     @import "import/official-anther.css";
     h1 { color: green; }
 
-### Less
-Content of imported less file is copied into importing style sheet and compiled together with it. Importing and imported files share all mixins, namespaces, variables and other structures. In addition, if the import statement had media queries, imported content is enclosed in @Media declaration.
-
+### Example Less
 Imported "library.less":
     
     @importedColor: red;
@@ -71,8 +67,8 @@ Imported "library.less":
 
 Main file:
 
-    @import-multiple "library.less" screen and (max-width: 400px);
-    @import-multiple "library.less";
+    @import (multiple) "library.less" screen and (max-width: 400px);
+    @import (multiple, less) "library";
     .class {
       color: @importedColor; // use imported variable
     }
