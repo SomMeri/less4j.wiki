@@ -50,13 +50,13 @@ If the file name ends with suffix ".css" or "/css", then the file is considered 
 Sample input:
 
     h1 { color: green; }
-    @import "import/official-branding.css";
-    @import (css) "import/official-another.css";
+    @import "import/official-branding.css"; // treated as css because of suffix
+    @import (css) "import/official-another.less"; // treated as css because of import option - suffix does not matter
 
 Compiles into:
 
     @import "import/official-branding.css";
-    @import "import/official-anther.css";
+    @import "import/official-anther.less";
     h1 { color: green; }
 
 ### Example Less
