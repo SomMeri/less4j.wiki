@@ -67,8 +67,8 @@ Imported "library.less":
 
 Main file:
 
-    @import (multiple) "library.less" screen and (max-width: 400px);
-    @import (multiple, less) "library";
+    @import (multiple) "library.less" screen and (max-width: 400px); // treated as less because of suffix
+    @import (multiple, less) "library.less"; // treated as less because of option, suffix does not matter
     .class {
       color: @importedColor; // use imported variable
     }
