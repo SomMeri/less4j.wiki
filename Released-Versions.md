@@ -1,4 +1,4 @@
-## less4j-1.3.0
+## less4j-1.4.0
 * default function was made fully compatible with less.js,
 * turned off variable interpolation in unquoted urls,
 * added cat `^^` and hat `^` shadow DOM selectors,
