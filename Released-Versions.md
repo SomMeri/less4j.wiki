@@ -1,4 +1,14 @@
 ## less4j-1.3.0
+* default function was made fully compatible with less.js,
+* turned off variable interpolation in unquoted urls,
+* added cat `^^` and hat `^` shadow DOM selectors,
+* added import options,
+* deprecated old import-once and import-multiplt.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
+## less4j-1.3.0
 * added support for space separated properties merge,
 * added variable interpolation inside import urls.
 
