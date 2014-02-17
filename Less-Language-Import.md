@@ -1,4 +1,3 @@
-#test
 Less import statements allow style sheets to import both CSS and less style sheets. Only less files import statements are processed, CSS file import statements are kept as they are. 
 
 Less supports three import statements: 
