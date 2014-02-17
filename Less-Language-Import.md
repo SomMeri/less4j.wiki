@@ -148,7 +148,7 @@ compiles into:
 ```
 
 ## Multiplicity
-There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
+The `once` and `multiple` options specify how many times can be the same file imported. 
 
 The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
@@ -178,4 +178,6 @@ The statement `@import-multiple` imports the file whether it was already include
 </code></pre></td></tr>
 </table>
 
-The statement `@import` acts differently before and after 1.4.0. It acts as `@import-multiple` in all older versions and as `@import-once` in all less.js versions after 1.4.0. Current version of less4j supports the older pre-1.4.0 behavior, but this WILL change in the future.
+Note 1: The statement `@import` acts differently before and after 1.4.0. It acts as `@import-multiple` in all older versions and as `@import-once` in all less.js versions after 1.4.0. Current version of less4j supports the older pre-1.4.0 behavior, but this WILL change in the future.
+
+Note 2: less4j supports also old `@import-once` and `@import-multiple` statements. Those are deprecated and have been already removed from less.js. `@import-once` behaves the same way as `@import (once)` and `@import-multiple` behaves the same way as `@import (multiple)`.
