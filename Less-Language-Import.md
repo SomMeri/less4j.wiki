@@ -8,7 +8,7 @@ Less supports three import statements:
 Both `@import-once` and `@import-multiple` have been deprecated and less.js does not support them. Less4j shows warning if you use them. 
 
 ## Syntax
-The import syntax is exactly the same as described by css specification. Import statement must be followed by string or url containing location of file to be imported and can have media queries. File location must be written either inside string or url. Neither variables, nor functions nor any other expression types are supported.
+The import syntax is similar to the one described in css specification. Import statement must be followed by string or url containing location of file to be imported and can have media queries. File location must be written either inside string or url. Neither variables, nor functions nor any other expression types are supported.
 
     @import url("import/blue-theme.css?id=123");
     @import-once url('import/blue-theme.less');
