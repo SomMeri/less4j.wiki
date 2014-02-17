@@ -36,6 +36,34 @@ Less supports following options:
 
 They are explained in following chapters.
 
+## Inline
+If the `inline` option is used, the content will be copied into output as is. It will not be processed in anyway, so it can be syntactically incorrect.
+
+file.css:
+```
+.hacked {
+  syntactically incorrect content;
+}
+```
+
+Following:
+```
+@import (inline) "file.css";
+* {
+  color: red;
+}
+```
+
+compiles into:
+```
+.hacked {
+  syntactically incorrect content;
+}
+* {
+  color: red;
+}
+```
+
 ## Importing Css vs Importing Less
 Less treats import of less files differently then import of css files. Less files are copied into importing style sheets and compiled together with them. Importing and imported files share all mixins, namespaces, variables and other structures. In addition, if the import statement had media queries, imported content is enclosed in @Media declaration.
 
@@ -85,34 +113,6 @@ compiles into:
       //use imported variable
       color: #ff0000;
     }
-
-## Inline
-If the inline option is used, the content will be copied into output as is. It will not be processed in anyway, so it can be syntactically incorrect.
-
-file.css:
-```
-.hacked {
-  syntactically incorrect content;
-}
-```
-
-Following:
-```
-@import (inline) "file.css";
-* {
-  color: red;
-}
-```
-
-compiles into:
-```
-.hacked {
-  syntactically incorrect content;
-}
-* {
-  color: red;
-}
-```
 
 
 
