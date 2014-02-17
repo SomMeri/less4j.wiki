@@ -40,6 +40,9 @@ They are explained in following chapters.
 Less treats import of less files differently then import of css files. Less files are copied into importing style sheets and compiled together with them. Importing and imported files share all mixins, namespaces, variables and other structures. In addition, if the import statement had media queries, imported content is enclosed in @Media declaration.
 
 Css files are not copied anywhere, the compiled style sheet contains regular css `@import` statement.
+
+Less uses `less` and `css` options to determine whether the file should be treated as less or css file. If neither of these options is specified, less uses file suffix to determine its type.
+
 * If the import statement contains the `less` option, imported file is treated as less file. 
 * If the import statement contains the `css` option, imported file is treated as css file. 
 * If neither of these options is specified, less uses file suffix to determine its type.
