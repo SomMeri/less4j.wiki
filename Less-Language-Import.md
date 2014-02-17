@@ -150,12 +150,12 @@ compiles into:
 ## Multiplicity
 The `once` and `multiple` options specify how many times can be the same file imported. 
 
-The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
+An import having `once` option will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
-@import-once 'lib1.css' handheld; // imported
-@import-once 'lib1.css'; // ignored
-@import-once "lib2.css"; // imported
-@import-once url(lib2.css); // ignored
+@import (once) 'lib1.css' handheld; // imported
+@import (once) 'lib1.css'; // ignored
+@import (once) "lib2.css"; // imported
+@import (once) url(lib2.css); // ignored
 </code></pre></td><td><pre class="css-output"><code>// CSS output
 @import-once 'lib1.css' handheld; 
 // statement was ignored
@@ -164,12 +164,12 @@ The statement `@import-once` will not import file that was already imported. It 
 </code></pre></td></tr>
 </table>
 
-The statement `@import-multiple` imports the file whether it was already included or not. Example: <table class="code-example" cellpadding="0">
+An import with `@multiple` option imports the file whether it was already included or not. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
-@import-multiple 'lib1.css' handheld; // imported
-@import-multiple 'lib1.css'; // imported
-@import-multiple "lib2.css"; // imported
-@import-multiple url(lib2.css); // imported
+@import (multiple) 'lib1.css' handheld; // imported
+@import (multiple) 'lib1.css'; // imported
+@import (multiple) "lib2.css"; // imported
+@import (multiple) url(lib2.css); // imported
 </code></pre></td><td><pre class="css-output"><code>// CSS output
 @import 'lib1.css' handheld;
 @import 'lib1.css';
