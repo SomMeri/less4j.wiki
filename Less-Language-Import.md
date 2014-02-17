@@ -147,7 +147,7 @@ compiles into:
 }
 ```
 
-## Different Import Kinds
+## Multiplicity
 There is only one difference between `@import`, `@import-once` and `@import-multiple` statements: how many time can be the same file imported.
 
 The statement `@import-once` will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
