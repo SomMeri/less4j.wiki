@@ -1,3 +1,9 @@
+## less4j-1.4.1
+* fixed null pointer exception.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.4.0
 * default function was made fully compatible with less.js,
 * turned off variable interpolation in unquoted urls,
