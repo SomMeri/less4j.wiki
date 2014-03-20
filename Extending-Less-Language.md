@@ -9,6 +9,7 @@ public interface LessFunction {
 ````
 
 The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`. For example, following custom function evaluates only `constant()` function calls and always returns the same result:
+
 ````java
 class ConstantFunction implements LessFunction {
 
@@ -25,17 +26,26 @@ class ConstantFunction implements LessFunction {
 }
 ````
 
+Use the `Configuration` object to pass your new function to the compiler:
+````java
+Configuration configuration = new Configuration();
+configuration.addCustomFunction(new ConstantFunction());
+
+LessCompiler compiler = new DefaultLessCompiler();
+CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
+````
+
 Use it on following less:
 ````
 div {
-  property: fixed;
+  property: constant();
 }
 ````
 
 to obtain:
 ````
 div {
-  property: constant();
+  property: fixed;
 }
 ````
 
