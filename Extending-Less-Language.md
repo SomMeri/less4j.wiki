@@ -3,8 +3,6 @@
 If less4j does not contain all functions you need, extend it with custom functions. 
 
 ## Overview
-
-### Implement New Function
 Custom function must implement `LessFunction` interface. It has two methods:
 ````java
 public interface LessFunction {
@@ -13,7 +11,17 @@ public interface LessFunction {
 }
 ````
 
-The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`. For example, following custom function evaluates only `constant()` function calls and always returns the same result:
+The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`. 
+
+Custom functions are passed to less4j using `addCustomFunction` and `addCustomFunctions` methods of the `Configuration` object
+````java
+Configuration configuration = new Configuration();
+configuration.addCustomFunction(new CustomFunction());
+CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
+````
+
+## Example
+Following custom function evaluates only `constant()` function calls and always returns the same result:
 
 ````java
 class ConstantFunction implements LessFunction {
@@ -31,7 +39,6 @@ class ConstantFunction implements LessFunction {
 }
 ````
 
-### Configure Less4j To Use It
 Use the `Configuration` object to pass your new function to the compiler:
 ````java
 Configuration configuration = new Configuration();
@@ -41,7 +48,6 @@ LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
 ````
 
-### Test
 Use it on following less:
 ````
 div {
