@@ -11,7 +11,7 @@ public interface LessFunction {
 
 The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`. 
 
-Custom functions are passed to less4j using `addCustomFunction` and `addCustomFunctions` methods of the `Configuration` object
+Custom functions are passed to less4j using `addCustomFunction` and `addCustomFunctions` methods of the `Configuration` object:
 ````java
 Configuration configuration = new Configuration();
 configuration.addCustomFunction(new CustomFunction());
@@ -60,5 +60,7 @@ div {
 }
 ````
 
+## Writing Custom Functions
+First two parameters of 
 * custom functions are called before build-in functions,
 * use clone,
