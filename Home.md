@@ -8,11 +8,13 @@ Less4j is work in progress. Those parts of Less language that has already been p
 
 Newly added less dynamic features occasionally interact with standard style sheet grammar. In addition, less.js is in development too. This leads to certain language quirks - grammar features that may lead to confusion if you do not know about them. We list them on [Quirks](https://github.com/SomMeri/less4j/wiki/Quirks) page.
 
+## Compiler Features
+Less4j can be either [embedded](https://github.com/SomMeri/less4j/blob/master/README.md#maven) in java programs or run from [command line](Command-Line-Options). 
+
+It can also generate [Source maps](Source-Maps) and if you run it from command line, you can extend it with [custom functions](Extending-Less-Language).
+
 ## Css Compatibility
 Less compiler is expected to be compatible with standard css. We adopted some w3c css3 specification test cases in order to prove that it really is the case. These efforts are documented in [W3C CSS3 Specification Compatibility](https://github.com/SomMeri/less4j/wiki/W3C-CSS3-Specification-Compatibility) page.
-
-## Command Line
-Less4j can run from [command line](https://github.com/SomMeri/less4j/wiki/Command-Line-Options). 
 
 ## Old Releases
 This wiki is updated as we go and accurately describes latest development version (e.g. HEAD). If you want to bother with older versions, history is stored [in git](https://github.com/SomMeri/less4j/wiki/_access). Versions corresponding with releases are available under same tags as the released code. 
