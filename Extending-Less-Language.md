@@ -8,7 +8,22 @@ public interface LessFunction {
 }
 ````
 
-The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`.
+The `canEvaluate` method analysis input function and returns `true` only if the custom function can evaluate the input. Second `evaluate` method is called only if the `canEvaluate` returned `true`. For example, following custom function evaluates only `constant()` function calls and always returns the same result:
+````java
+class ConstantFunction implements LessFunction {
+
+  @Override
+  public boolean canEvaluate(FunctionExpression input, List<Expression> parameters) {
+    return input.getName().equals("constant");
+  }
+
+  @Override
+  public Expression evaluate(FunctionExpression input, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
+    return new IdentifierExpression(input.getUnderlyingStructure(), "fixed");
+  }
+  
+}
+````
 
 
 * custom functions are called before build-in functions,
