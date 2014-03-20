@@ -62,7 +62,18 @@ div {
 
 ## Writing Custom Functions
 ### Parameters
-First two parameters of `canEvaluate` and `evaluate` methods are the same. 
+
+````java
+public interface LessFunction {
+  public boolean canEvaluate(FunctionExpression input, List<Expression> parameters);
+  public Expression evaluate(FunctionExpression input, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
+}
+````
+
+
+The `FunctionExpression input`
+
+
 
 ### Expected Output
 
