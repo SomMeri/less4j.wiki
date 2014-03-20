@@ -25,6 +25,19 @@ class ConstantFunction implements LessFunction {
 }
 ````
 
+Use it on following less:
+````
+div {
+  property: fixed;
+}
+````
+
+to obtain:
+````
+div {
+  property: constant();
+}
+````
 
 * custom functions are called before build-in functions,
 * use clone,
