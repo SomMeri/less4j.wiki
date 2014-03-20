@@ -1,9 +1,7 @@
 **Warning:** this feature is still in experimental mode.
 
-If less4j does not contain all functions you need, extend it with custom functions. 
-
-## Overview
-Custom function must implement `LessFunction` interface. It has two methods:
+## Basics
+If less4j does not contain all functions you need, extend it with custom functions. Custom function must implement `LessFunction` interface. It has two methods:
 ````java
 public interface LessFunction {
   public boolean canEvaluate(FunctionExpression input, List<Expression> parameters);
