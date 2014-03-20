@@ -61,6 +61,12 @@ div {
 ````
 
 ## Writing Custom Functions
-First two parameters of 
+### Parameters
+First two parameters of `canEvaluate` and `evaluate` methods are the same. 
+
+### Expected Output
+
+### Reporting Errors
+
 * custom functions are called before build-in functions,
 * use clone,
