@@ -9,7 +9,7 @@ public interface LessFunction {
 }
 ````
 
-The `canEvaluate` method analysis input parameters and returns `true` only if the function should be used to calculate the result. Second `evaluate` method is called only if the `canEvaluate` returned `true`. 
+The `canEvaluate` method analysis less function call supplied in input parameters. It returns `true` only if it should be used to calculate the result. Second `evaluate` method is called only if the `canEvaluate` returned `true`. 
 
 Custom functions are passed to less4j using `addCustomFunction` and `addCustomFunctions` methods of the `Configuration` object:
 ````java
