@@ -63,22 +63,21 @@ CompilationResult compilationResult = compiler.compile(inputLessFile, configurat
 
 ## Writing Custom Functions
 ### Parameters
-
+The `LessFunction` interface has two methods:
 ````java
-public interface LessFunction {
-  public boolean canEvaluate(FunctionExpression call, List<Expression> parameters);
-  public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
-}
+public boolean canEvaluate(FunctionExpression call, List<Expression> parameters);
+public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
 ````
 
+The `FunctionExpression call` contains abstract syntax tree node corresponding to function call. Its most important method is `getName()` method which returns the name if called function.
 
-The `FunctionExpression input`
+The `List<Expression> parameters` contains list of all expressions used as less function call parameters. For example, less function call `add(3, 4)` will result in two elements long list. Its first element will correspond to `3` and second element will correspond to `4`.
 
 
 
-### Expected Output
+### Output Expression
 
-### Reporting Errors
+### Error Handling
 
 * custom functions are called before build-in functions,
 * use clone,
