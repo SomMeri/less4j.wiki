@@ -4,8 +4,8 @@
 If less4j does not contain all functions you need, extend it with custom functions. Custom function must implement `LessFunction` interface. It has two methods:
 ````java
 public interface LessFunction {
-  public boolean canEvaluate(FunctionExpression input, List<Expression> parameters);
-  public Expression evaluate(FunctionExpression input, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
+  public boolean canEvaluate(FunctionExpression call, List<Expression> parameters);
+  public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
 }
 ````
 
@@ -25,13 +25,13 @@ Following custom function evaluates only `constant()` function calls and always 
 class ConstantFunction implements LessFunction {
 
   @Override
-  public boolean canEvaluate(FunctionExpression input, List<Expression> parameters) {
-    return input.getName().equals("constant");
+  public boolean canEvaluate(FunctionExpression call, List<Expression> parameters) {
+    return call.getName().equals("constant");
   }
 
   @Override
-  public Expression evaluate(FunctionExpression input, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
-    return new IdentifierExpression(input.getUnderlyingStructure(), "fixed");
+  public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
+    return new IdentifierExpression(call.getUnderlyingStructure(), "fixed");
   }
   
 }
@@ -65,8 +65,8 @@ div {
 
 ````java
 public interface LessFunction {
-  public boolean canEvaluate(FunctionExpression input, List<Expression> parameters);
-  public Expression evaluate(FunctionExpression input, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
+  public boolean canEvaluate(FunctionExpression call, List<Expression> parameters);
+  public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems);
 }
 ````
 
