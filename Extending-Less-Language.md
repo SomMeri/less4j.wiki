@@ -19,14 +19,13 @@ CompilationResult compilationResult = compiler.compile(inputLessFile, configurat
 ````
 
 ## Example
-Following custom function evaluates only `constant()` function calls and always returns the same result:
-
+We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`:
 ````java
 class ConstantFunction implements LessFunction {
 
   @Override
   public boolean canEvaluate(FunctionExpression call, List<Expression> parameters) {
-    return call.getName().equals("constant");
+    return call.getName().equals("constant") && parameters.isEmpty();
   }
 
   @Override
