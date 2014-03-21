@@ -73,7 +73,7 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 
 The `FunctionExpression call` contains abstract syntax tree node corresponding to function call. Its most important method is `getName()` method which returns the name if called function.
 
-The `List<Expression> parameters` contains list of all expressions used as less function call parameters. For example, less function call `add(3, 4 + 1)` will result in two elements long list. Its first element will correspond to `3` and second element will correspond to `5`. Parameter expressions comes in evaluated e.g., variables are already replaced by their values and nested functions/operations are calculated.
+The `List<Expression> parameters` contains list of all expressions used as less function call parameters. Parameter expressions comes in evaluated e.g., variables are already replaced by their values and nested functions/operations are calculated. For example, less function call `add(3, 4 + 1)` will result in two elements long list. Its first element will correspond to `3` and second element will correspond to `5`. 
 
 The `Expression evaluatedParameter` contains the same information as previous parameter, but in different form. It contains evaluated parameters as a single abstract syntax tree node. It will be needed only rarely.
 
