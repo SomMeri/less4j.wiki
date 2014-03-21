@@ -19,7 +19,23 @@ CompilationResult compilationResult = compiler.compile(inputLessFile, configurat
 ````
 
 ## Example
-We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`:
+We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`.
+
+Test input:
+````
+div {
+  property: constant();
+}
+````
+
+should produce:
+````
+div {
+  property: fixed;
+}
+````
+
+Custom function implementation:
 ````java
 class ConstantFunction implements LessFunction {
 
@@ -43,20 +59,6 @@ configuration.addCustomFunction(new ConstantFunction());
 
 LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
-````
-
-Use it on following less:
-````
-div {
-  property: constant();
-}
-````
-
-to obtain:
-````
-div {
-  property: fixed;
-}
 ````
 
 ## Writing Custom Functions
