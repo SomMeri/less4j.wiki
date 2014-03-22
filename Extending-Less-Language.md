@@ -80,11 +80,11 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 * The last `LessProblems problems` parameter is used to report errors and warnings. Use it to generate user friendly errors whenever your function encounters wrong or suspicious input. 
 
 ### Output Expression
-The `evaluate` method must return valid instance of `Expression`. It must not return null. Valid instance means:
-* parent child relationship in returned expression AST must be properly solved,
+The `evaluate` method must return valid instance of `Expression`. It must not return null. The `Expression` and all its sub-classes are nodes in abstract syntax tree. Returned value must be a correct abstract syntax tree:
+* Each node can return list of its childs and knows its own parent. Use the 'setParent' method on childs to make the hierarchy consistent.
+* A node can have only one parent and nodes in the returned tree can not repeat. If you need to use the same node twice, the `clone()` method creates deep clones.
 * `underlyingStructure` property of returned value and all of its childs must be non-null.
 
-The `Expression` and all its sub-classes are nodes in abstract syntax tree. Each node can return list of its childs and knows its own parent. Use the 'setParent' method on childs to make the hierarchy consistent. A node can have only one parent and nodes in the returned tree can not repeat. If you need to use the same node twice, the `clone()` method creates deep clones.
 
 
 
