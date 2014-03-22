@@ -24,9 +24,7 @@ CompilationResult compilationResult = compiler.compile(inputLessFile, configurat
 ````
 
 ## Example
-We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`.
-
-Test input:
+We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`. Test input:
 ````
 div {
   property: constant();
