@@ -102,5 +102,5 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 
 generates following warning:
 ```
-WARNING 2:13 Constant is deprecated
+WARNING 2:13 Constant is deprecated.
 ```
