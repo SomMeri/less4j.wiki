@@ -86,4 +86,21 @@ The `evaluate` method must return valid instance of `Expression`. It must not re
 * `underlyingStructure` property each node must be non-null. It is used for error reporting and source map generation. It references original less file elements. If you do not know what to put there, use `call.getUnderlyingStructure()`.
 
 ### Error Handling
+Use the LessProblems parameter to report errors and warnings. If an error is reported, generated css is considered incorrect and will not be generated. Warnings are shown to user, but css is generated as usually.
 
+It generates user friendly errors. Error/warnings reporting methods have two parameters:
+* `ASTCssNode node` - ast node that caused the problem. It is used to generate line number and column number preceding error description.
+* `String description` - description of encountered problem.
+
+For example, modified `ConstantFunction` example:
+````java
+public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
+  problems.addWarning(call, "Constant is deprecated.");
+  return new IdentifierExpression(call.getUnderlyingStructure(), "fixed");
+}
+````
+
+generates following warning:
+```
+WARNING 2:13 Constant is deprecated
+```
