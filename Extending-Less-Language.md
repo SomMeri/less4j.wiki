@@ -84,7 +84,9 @@ The `evaluate` method must return valid instance of `Expression`. It must not re
 * parent child relationship in returned expression AST must be properly solved,
 * `underlyingStructure` property of returned value and all of its childs must be non-null.
 
-The `Expression` and all its sub-classes are nodes in abstract syntax tree. Each node can return list of its childs and knows its own parent.
+The `Expression` and all its sub-classes are nodes in abstract syntax tree. Each node can return list of its childs and knows its own parent. Use the 'setParent' method on childs to make the hierarchy consistent. A node can have only one parent and nodes in the returned tree can not repeat. If you need to use the same node twice, the `clone()` method creates deep clones.
+
+
 
 ### Error Handling
 
