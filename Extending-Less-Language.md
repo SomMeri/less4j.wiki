@@ -81,9 +81,10 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 
 ### Output Expression
 The `evaluate` method must return valid instance of `Expression`. It must not return null. Valid instance means:
-* `underlyingStructure` property of returned value and all of its childs must be non-null,
+* parent child relationship in returned expression AST must be properly solved,
+* `underlyingStructure` property of returned value and all of its childs must be non-null.
+
+
 
 ### Error Handling
 
-* custom functions are called before build-in functions,
-* use clone,
