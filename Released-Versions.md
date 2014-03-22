@@ -1,3 +1,10 @@
+## less4j-1.5.0
+* fixed bug in (reference) import,
+* added support for custom functions.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.4.1
 * fixed null pointer exception.
 
