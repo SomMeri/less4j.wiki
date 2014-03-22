@@ -80,6 +80,8 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 * The last `LessProblems problems` parameter is used to report errors and warnings. Use it to generate user friendly errors whenever your function encounters wrong or suspicious input. 
 
 ### Output Expression
+The `evaluate` method must return valid instance of `Expression`. It must not return null. Valid instance means:
+* `underlyingStructure` property of returned value and all of its childs must be non-null,
 
 ### Error Handling
 
