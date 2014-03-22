@@ -84,7 +84,7 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 The `evaluate` method must return valid instance of `Expression`. It must not return null. The `Expression` and all its sub-classes are nodes in abstract syntax tree. Returned value must be a correct abstract syntax tree:
 * Each node can return list of its childs and knows its own parent. Use the 'setParent' method on childs to make the hierarchy consistent.
 * A node can have only one parent and nodes in the returned tree can not repeat. If you need to use the same node twice, the `clone()` method creates deep clones.
-* `underlyingStructure` property each node must be non-null. It is used for error reporting and source map generation. It references original less file elements. If you do not know what to put there, use `call.getUnderlyingStructure()`.
+* `underlyingStructure` property of each node must be non-null. It is used for error reporting and source map generation. It references original less file elements. If you do not know what to put there, use `call.getUnderlyingStructure()`.
 
 ### Error Handling
 Use the LessProblems parameter to report errors and warnings. If an error is reported, generated css is considered incorrect and will not be generated. Warnings are shown to user, but css is generated as usually.
