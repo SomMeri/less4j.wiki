@@ -15,8 +15,11 @@ The `canEvaluate` method analysis less function call supplied in input parameter
 
 Custom functions are passed to less4j using `addCustomFunction` and `addCustomFunctions` methods of the `Configuration` object:
 ````java
+// configure custom function
 Configuration configuration = new Configuration();
 configuration.addCustomFunction(new CustomFunction());
+
+// use configuration to compile input less file
 CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
 ````
 
