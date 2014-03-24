@@ -1,3 +1,9 @@
+## less4j-1.5.1
+* scripts inside \`..\` and ~\`...\` are new special cases of custom functions.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.5.0
 * fixed bug in (reference) import,
 * added support for custom functions.
