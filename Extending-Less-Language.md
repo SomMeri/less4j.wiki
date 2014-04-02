@@ -135,6 +135,7 @@ public class EscapedScript implements LessFunction {
 ````
 
 ### Embedded Script Interpolation
+Unless configured otherwise, embedded scripts are interpolated the same way as strings. That may not be always practical and is incompatible with the way less.js interpolates embedded javascripts.
 
 ### Configuration
 Embedded and escaped script functions are configured the same way as any other functions:
