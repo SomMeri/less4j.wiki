@@ -112,7 +112,7 @@ WARNING 2:13 Constant is deprecated.
 Embedded and escaped scripts are code snippets closed inside ticks `` ` ` ``. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
 
 ### Implement Custom Functions
-Both embedded and escaped scripts have to be implemented as custom functions named  `` ` ``/`` ~` ``. and have to accept one parameter. The parameter is always instance of `EmbeddedScript` class and its `getType` method returns `EMBEDDED_SCRIPT`.
+Both embedded and escaped scripts have to be implemented as custom functions named  `` ` `` and `` ~` ``. Less4j calls them with one parameter. The parameter is always instance of `EmbeddedScript` class and its `getType` method returns `EMBEDDED_SCRIPT`.
 
 ````java
 public class EscapedScript implements LessFunction {
