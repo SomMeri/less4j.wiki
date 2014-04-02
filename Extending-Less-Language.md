@@ -112,3 +112,23 @@ WARNING 2:13 Constant is deprecated.
 Embedded and escaped scripts are code snippets closed inside ticks `code`. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
 
 Implement them as one parameter custom functions named  `` ` `` and `` ~` ``. The parameter is always instance of `EmbeddedScript` class and its `getType` method returns `EMBEDDED_SCRIPT`.
+
+````
+public class EscapedScript implements LessFunction {
+
+  public boolean canEvaluate(FunctionExpression call, List<Expression> parameters) {
+    if (~(call.getName().equals("~`") && parameters.size() == 1))
+      return false;
+
+    return parameters.get(0).getType() == ASTCssNodeType.EMBEDDED_SCRIPT;
+  }
+
+  public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
+    EmbeddedScript js = (EmbeddedScript) parameters.get(0);
+    
+    JsToExpression compiler = new JsToExpression(false);
+    return compiler.compile(call, js, problems);
+  }
+
+}
+````
