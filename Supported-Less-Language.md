@@ -269,9 +269,9 @@ compiled css:
 Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) are able to import both css and less style sheets. However, imported css and less files are treated differently. While the compiler does not modify css import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
 
 ## Embedded Scripting
-Embedded or escaped script is code written in language other then less. Use it to add otherwise impossible calculations and logic into your less sheets. Contrary to other features explained here, it is not availale by default and has to be added as [an extention](https://github.com/SomMeri/less4j/wiki/Extending-Less-Language).
+Embedded or escaped script is code written in language other then less. Use it to add otherwise impossible calculations and logic into your less sheets. Contrary to other features explained here, it is not availale by default and has to be added as [an extention](https://github.com/SomMeri/less4j/wiki/Extending-Less-Language). Any programming language can be embedded into less sheets compiled with less4j, less.js supports only javascript. Less.js like javascript support can be added using [less4j-javascript plugin](https://github.com/SomMeri/less4j-javascript). 
 
-Any programming language can be embedded into less sheets compiled with less4j, less.js supports only javascript. Less.js like javascript support can be added using [less4j-javascript plugin](https://github.com/SomMeri/less4j-javascript). Example:
+Example:
 ````
 @content: "less symbol is < and more symbol is >";
 .logaritmic-thing {
