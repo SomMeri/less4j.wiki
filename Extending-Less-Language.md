@@ -4,7 +4,7 @@ Less4j can be extended with custom [functions](https://github.com/SomMeri/less4j
 
 Real world example is inside [less4j-javascript](https://github.com/SomMeri/less4j-javascript) which adds embedded javascript support to less4j.
 
-## Basics
+### Basics
 Custom functions are called before build-in functions and may overwrite them. They must implement `LessFunction` interface:
 ````java
 public interface LessFunction {
@@ -25,7 +25,7 @@ configuration.addCustomFunction(new CustomFunction());
 CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
 ````
 
-## Example
+### Example
 We will create function able  evaluate only `constant()` function calls with no parameters. It will always returns the same result, an identifier `fixed`. Test input:
 ````
 div {
@@ -66,8 +66,8 @@ LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult compilationResult = compiler.compile(inputLessFile, configuration);
 ````
 
-## Writing Custom Functions
-### Parameters
+### Writing Custom Functions
+#### Parameters
 The `LessFunction` interface has two methods:
 ````java
 public boolean canEvaluate(FunctionExpression call, List<Expression> parameters);
@@ -82,13 +82,13 @@ public Expression evaluate(FunctionExpression call, List<Expression> parameters,
 
 * The last `LessProblems problems` parameter is used to report errors and warnings. Use it to generate user friendly errors whenever your function encounters wrong or suspicious input. 
 
-### Output Expression
+#### Output Expression
 The `evaluate` method must return valid instance of `Expression`. It must not return null. The `Expression` and all its sub-classes are nodes in abstract syntax tree. Returned value must be a correct abstract syntax tree:
 * Each node can return list of its childs and knows its own parent. Use the 'setParent' method on childs to make the hierarchy consistent.
 * A node can have only one parent and nodes in the returned tree can not repeat. If you need to use the same node twice, the `clone()` method creates deep clones.
 * `underlyingStructure` property of each node must be non-null. It is used for error reporting and source map generation. It references original less file elements. If you do not know what to put there, use `call.getUnderlyingStructure()`.
 
-### Error Handling
+#### Error Handling
 Use the LessProblems parameter to report errors and warnings. If an error is reported, generated css is considered incorrect and will not be generated. Warnings are shown to user, but css is generated as usually.
 
 It generates user friendly errors. Error/warnings reporting methods have two parameters:
