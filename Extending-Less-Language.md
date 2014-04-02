@@ -1,6 +1,6 @@
 **Warning:** this feature is still in experimental mode.
 
-Less4j can be extended with custom [functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions) and [embedded scripts](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language#embedded-scripting). Embedded scripts are nothing more then slightly more complicated special case of functions. [First chapter](#custom-functions) explains how to create custom function and [second chapter](#embedded-scripts) explains how to add embedded scripting into less. 
+Less4j can be extended with custom [functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions) and [embedded scripts](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language#embedded-scripting). Embedded scripts are nothing more then slightly more complicated special case of functions. [First chapter](#custom-functions) explains how to create custom function and [second chapter](#embedded-and-escaped-scripts) explains how to add embedded scripting into less. 
 
 Real world example is inside [less4j-javascript](https://github.com/SomMeri/less4j-javascript) which adds embedded javascript support to less4j.
 
@@ -108,4 +108,7 @@ generates following warning:
 WARNING 2:13 Constant is deprecated.
 ```
 
-## Embedded Scripts
+## Embedded and Escaped Scripts
+Embedded and escaped scripts are code snippets closed inside ticks `code`. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
+
+Implement them as custom functions name  `` ` `` and `` ~` ``.
