@@ -143,11 +143,29 @@ For example, following list:
 script: `"translated list: @{variable}"`;
 ````
 
-would be translated into javascript list and compiled as: ``script: `"translated list: [1, 2, 3, 4]"` ``. The output would be:
-````
-script: "translated list: [1, 2, 3, 4]";
+would be translated into javascript list and compiled as: ``script: `"translated list: [1, 2, 3, 4]"` ``. The output would be `script: "translated list: [1, 2, 3, 4]"`.
+
+Implement `EmbeddedScriptGenerator` interface to customize less to javascript translation:
+````java
+public interface EmbeddedScriptGenerator {
+  String toScript(Expression value, LessProblems problemsHandler);
+}
 ````
 
+Default behavior is implemented in `EmbeddedLessGenerator` class. 
+````java
+public class JavascriptGenerator implements EmbeddedScriptGenerator {
+
+  private EmbeddedLessGenerator defaultScripting = new EmbeddedLessGenerator();
+  
+  public String toScript(Expression value, LessProblems problemsHandler) {
+    if (value.getType()==ASTCssNodeType.LIST_EXPRESSION) {
+      return specialListHandling((ListExpression) value, problemsHandler);
+    }
+    
+    return defaultScripting.toScript(value, problemsHandler);
+  }
+````
 
 ### Configuration
 Embedded and escaped script functions are configured the same way as any other functions:
