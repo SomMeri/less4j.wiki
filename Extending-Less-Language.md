@@ -135,16 +135,26 @@ public class EscapedScript implements LessFunction {
 ````
 
 ### Embedded Script Interpolation
-Unless configured otherwise, embedded scripts are interpolated the same way as strings. That may not be always practical and is incompatible with the way less.js interpolates embedded javascripts. Less.js embedded script interpolation translates variable values into javascript before replacing them. 
+Unless configured otherwise, embedded scripts are interpolated the same way as strings. That may not be always practical and is incompatible with the way less.js interpolates embedded javascripts.  
 
-For example, following list:
+#### Example: Less.js Interpolation
+Less.js embedded script interpolation translates variable values into javascript before replacing them. For example, `@variable` defined in following script:
 ````
 @variable: 1 2 3 4;
 script: `"translated list: @{variable}"`;
 ````
 
-would be translated into javascript list and compiled as: ``script: `"translated list: [1, 2, 3, 4]"` ``. The output would be `script: "translated list: [1, 2, 3, 4]"`.
+would be translated into its javascript equivalent `[1, 2, 3, 4]`. Whole script would be compiled exactly the same was as:
+````
+script: `"translated list: [1, 2, 3, 4]"`;
+````
 
+The output would be:
+````
+script: "translated list: [1, 2, 3, 4]"
+````
+
+#### Less4j API
 Implement `EmbeddedScriptGenerator` interface to customize less to javascript translation:
 ````java
 public interface EmbeddedScriptGenerator {
