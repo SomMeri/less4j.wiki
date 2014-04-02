@@ -4,6 +4,7 @@ Less4j can be extended with custom [functions](https://github.com/SomMeri/less4j
 
 Real world example is inside [less4j-javascript](https://github.com/SomMeri/less4j-javascript) which adds embedded javascript support to less4j.
 
+## Custom Functions
 ### Basics
 Custom functions are called before build-in functions and may overwrite them. They must implement `LessFunction` interface:
 ````java
@@ -107,3 +108,5 @@ generates following warning:
 ```
 WARNING 2:13 Constant is deprecated.
 ```
+
+## Embedded Scripts
