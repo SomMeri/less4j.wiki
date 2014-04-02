@@ -108,9 +108,10 @@ generates following warning:
 WARNING 2:13 Constant is deprecated.
 ```
 
-## Embedded and Escaped Scripts
+### Embedded and Escaped Scripts
 Embedded and escaped scripts are code snippets closed inside ticks `` ` ` ``. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
 
+## Implement Custom Functions
 Implement them as one parameter custom functions named  `` ` `` and `` ~` ``. The parameter is always instance of `EmbeddedScript` class and its `getType` method returns `EMBEDDED_SCRIPT`.
 
 ````java
@@ -131,3 +132,5 @@ public class EscapedScript implements LessFunction {
 
 }
 ````
+
+### Embedded Script Interpolation
