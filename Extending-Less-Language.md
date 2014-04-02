@@ -175,6 +175,9 @@ public class JavascriptGenerator implements EmbeddedScriptGenerator {
     
     return defaultScripting.toScript(value, problemsHandler);
   }
+
+  /* ... implementation ... */
+}
 ````
 
 ### Configuration
