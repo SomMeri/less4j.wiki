@@ -111,4 +111,4 @@ WARNING 2:13 Constant is deprecated.
 ## Embedded and Escaped Scripts
 Embedded and escaped scripts are code snippets closed inside ticks `code`. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
 
-Implement them as custom functions name  `` ` `` and `` ~` ``.
+Implement them as custom functions named  `` ` `` and `` ~` ``.
