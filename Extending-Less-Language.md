@@ -140,12 +140,12 @@ Unless configured otherwise, embedded scripts are interpolated the same way as s
 For example, following list:
 ````
 @variable: 1 2 3 4;
-script: `"@{variable}"`;
+script: `"translated list: @{variable}"`;
 ````
 
-would be translated into javascript list and compiled as: ``script: `"[1, 2, 3, 4]"` ``. The output would be:
+would be translated into javascript list and compiled as: ``script: `"translated list: [1, 2, 3, 4]"` ``. The output would be:
 ````
-script: "[1, 2, 3, 4]";
+script: "translated list: [1, 2, 3, 4]";
 ````
 
 
@@ -157,6 +157,7 @@ Configuration configuration = new Configuration();
 //add escaped and embedded script implementation into it
 configuration.addCustomFunction(new EscapedScript());
 configuration.addCustomFunction(new EmbeddedScript());
+configuration.setEmbeddedScriptGenerator(new ScriptGenerator());
 
 //compile files with embedded scripting
 LessCompiler compiler = new DefaultLessCompiler();
