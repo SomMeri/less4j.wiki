@@ -138,10 +138,11 @@ Embedded and escaped script functions are configured the same way as any other f
 ````java
 //create new less4j configuration object
 Configuration configuration = new Configuration();
-//add embedded script support into it
+//add escaped and embedded script implementation into it
 configuration.addCustomFunction(new EscapedScript());
+configuration.addCustomFunction(new EmbeddedScript());
 
-//compile files with embedded script
+//compile files with embedded scripting
 LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult result = compiler.compile(new File(less), configuration);
 ````
