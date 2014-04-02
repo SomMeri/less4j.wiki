@@ -117,10 +117,10 @@ Implement them as one parameter custom functions named  `` ` `` and `` ~` ``. Th
 public class EscapedScript implements LessFunction {
 
   public boolean canEvaluate(FunctionExpression call, List<Expression> parameters) {
-    if (~(call.getName().equals("~`") && parameters.size() == 1))
+    if (!call.getName().equals("~`"))
       return false;
 
-    return parameters.get(0).getType() == ASTCssNodeType.EMBEDDED_SCRIPT;
+    return parameters.size() == 1 && parameters.get(0).getType() == ASTCssNodeType.EMBEDDED_SCRIPT;
   }
 
   public Expression evaluate(FunctionExpression call, List<Expression> parameters, Expression evaluatedParameter, LessProblems problems) {
