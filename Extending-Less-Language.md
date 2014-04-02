@@ -135,7 +135,19 @@ public class EscapedScript implements LessFunction {
 ````
 
 ### Embedded Script Interpolation
-Unless configured otherwise, embedded scripts are interpolated the same way as strings. That may not be always practical and is incompatible with the way less.js interpolates embedded javascripts.
+Unless configured otherwise, embedded scripts are interpolated the same way as strings. That may not be always practical and is incompatible with the way less.js interpolates embedded javascripts. Less.js embedded script interpolation translates variable values into javascript before replacing them. 
+
+For example, following list:
+````
+@variable: 1 2 3 4;
+script: `"@{variable}"`;
+````
+
+would be translated into javascript list and compiled as: ``script: `"[1, 2, 3, 4]"` ``. The output would be:
+````
+script: "[1, 2, 3, 4]";
+````
+
 
 ### Configuration
 Embedded and escaped script functions are configured the same way as any other functions:
