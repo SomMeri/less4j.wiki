@@ -112,8 +112,9 @@ WARNING 2:13 Constant is deprecated.
 Embedded and escaped scripts are code snippets closed inside ticks `` ` ` ``. Escaped code is preceded by tilde  ``~`code` ``, embedded has ticks only `` `code` ``. 
 
 ### Implement Custom Functions
-Both embedded and escaped scripts have to be implemented as custom functions named  `` ` `` and `` ~` ``. Less4j calls them with one parameter. The parameter is always instance of `EmbeddedScript` class and its `getType` method returns `EMBEDDED_SCRIPT`.
+Less4j treats both embedded and escaped scripts as function calls. Embedded script is presented as function named `` ` `` and escaped script as function named `` ~` ``. Both obtain one parameter, an instance of `EmbeddedScript` class. Its `getType` method returns `EMBEDDED_SCRIPT`.
 
+Example:
 ````java
 public class EscapedScript implements LessFunction {
 
@@ -131,6 +132,18 @@ public class EscapedScript implements LessFunction {
   }
 
 }
+````
+
+Embedded and escaped script functions are configured the same way as any other functions:
+````java
+//create new less4j configuration object
+Configuration configuration = new Configuration();
+//add embedded script support into it
+configuration.addCustomFunction(new EscapedScript());
+
+//compile files with embedded script
+LessCompiler compiler = new DefaultLessCompiler();
+CompilationResult result = compiler.compile(new File(less), configuration);
 ````
 
 ### Embedded Script Interpolation
