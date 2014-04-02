@@ -134,6 +134,9 @@ public class EscapedScript implements LessFunction {
 }
 ````
 
+### Embedded Script Interpolation
+
+### Configuration
 Embedded and escaped script functions are configured the same way as any other functions:
 ````java
 //create new less4j configuration object
@@ -147,4 +150,3 @@ LessCompiler compiler = new DefaultLessCompiler();
 CompilationResult result = compiler.compile(new File(less), configuration);
 ````
 
-### Embedded Script Interpolation
