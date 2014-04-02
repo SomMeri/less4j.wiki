@@ -1,6 +1,12 @@
 **Warning:** this feature is still in experimental mode.
 
-If less4j does not contain all functions you need, extend it with custom functions. Custom functions are called before build-in functions and may overwrite them. 
+Less4j can be extended with custom [functions](https://github.com/SomMeri/less4j/wiki/Less-Language-Built-In-Functions) and [embedded scripts](https://github.com/SomMeri/less4j/wiki/Supported-Less-Language#embedded-scripting). We will explain how to create custom functions first, because embedded scripts are nothing more then slightly more complicated special case of functions.
+
+Real world example is inside [less4j-javascript](https://github.com/SomMeri/less4j-javascript). I
+
+
+Custom functions are called before build-in functions and may overwrite them. 
+
 
 ## Basics
 Custom function must implement `LessFunction` interface. It has two methods:
