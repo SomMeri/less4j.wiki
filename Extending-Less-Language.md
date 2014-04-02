@@ -178,7 +178,7 @@ public class JavascriptGenerator implements EmbeddedScriptGenerator {
 ````
 
 ### Configuration
-Embedded script interpolation is configured using `setEmbeddedScriptGenerator` method of less4j configuration object. Embedded and escaped script functions are configured the same way as any other functions:
+Embedded script interpolation is configured using `setEmbeddedScriptGenerator` method of less4j configuration object. Embedded and escaped script functions are configured the same way as all other functions:
 ````java
 //create new less4j configuration object
 Configuration configuration = new Configuration();
