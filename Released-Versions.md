@@ -1,3 +1,9 @@
+## less4j-1.5.2
+* added api for embedded scripting - including custom interpolation.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.5.1
 * scripts inside \`..\` and ~\`...\` are new special cases of custom functions.
 
