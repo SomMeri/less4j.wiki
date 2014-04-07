@@ -5,7 +5,7 @@ Namespaces encapsulate a group of mixins under common name. They have two purpos
 First chapter explains how to define and use namespaces, what is legal and what is not legal. Second chapter deal with scoping. Less language has very permissive scoping philosophy and its approach may be surprising for those used to strongly typed or restrictive languages.
 
 ## Basics
-Any mixin without parameters or rulesets whose name consists classes `.id` and ids `#name` only can be used as a namespace. All mixins nested inside a namespace belong to that namespace. You have two options if you want to access a mixin defined inside a namespace:
+Any mixin without parameters or rulesets whose name consists of only classes `.id` and ids `#name` can be used as a namespace. All mixins nested inside a namespace belong to that namespace. You have two options if you want to access a mixin defined inside a namespace:
 * an explicit `namespace > mixin(param1, ..., paramn)` syntax,
 * a slightly shorter `namespace mixin(param1, ..., paramn)` syntax.
 
