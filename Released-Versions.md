@@ -1,8 +1,16 @@
+## less4j-1.5.3
+* allowed extended names in mixin calls, namespaces names and mixins names,
+* added support for variables in charsets and keyframes. 
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.5.2
 * added api for embedded scripting - including custom interpolation.
 
 Notes: 
 * 1: extend still has some known open issues, however those are open also in less.js.
+* 2: [less4j-javascript plugin](https://github.com/SomMeri/less4j-javascript) was released simultaneously.
 
 ## less4j-1.5.1
 * scripts inside \`..\` and ~\`...\` are new special cases of custom functions.
