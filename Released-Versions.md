@@ -1,6 +1,7 @@
 ## less4j-1.5.3 - not released yet
 * allowed extended names in mixin calls, namespaces names and mixins names,
-* added support for variables in charsets and keyframes. 
+* added support for variables in charsets and keyframes,
+* added guards on css styles.
 
 Notes: 
 * 1: extend still has some known open issues, however those are open also in less.js.
