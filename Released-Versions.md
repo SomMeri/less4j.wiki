@@ -1,4 +1,4 @@
-## less4j-1.5.3
+## less4j-1.5.3 - not released yet
 * allowed extended names in mixin calls, namespaces names and mixins names,
 * added support for variables in charsets and keyframes. 
 
