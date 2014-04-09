@@ -18,3 +18,4 @@ compiles into:
 }
 ````
 
+Parentheses after detached ruleset call are optional. The `@detached-ruleset;` call would work too.
