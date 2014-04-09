@@ -20,7 +20,7 @@ compiles into:
 
 Parentheses after detached ruleset call are optional. The `@detached-ruleset;` call would work too.
 
-## Details
+## Content
 Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc. Detached ruleset call unlocks (returns) all its mixins into caller the same way as mixin calls do. However, it does NOT return variables.
 
 Media inside detached ruleset:
@@ -79,3 +79,7 @@ detached-ruleset: {
     color: @color; //syntax error
 }
 ````
+
+## Passing Around
+
+## Scoping
