@@ -72,4 +72,10 @@ compiled css:
 
 It does NOT return variables, following results in an error:
 ````
+detached-ruleset: { 
+    @color:blue; //this variable is private
+};
+.caller {
+    color: @color; //syntax error
+}
 ````
