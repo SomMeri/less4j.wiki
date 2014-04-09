@@ -58,6 +58,26 @@ compiled css:
       }
     }
 
+## Detached Rulesets - Under Development
+Variables can hold also rulesets. Rulesets stored in variable are called detached rulesets and can be used as if they would be mixins.
+
+````
+// declare detached ruleset
+@detached-ruleset: { background: red; };
+
+// use detached ruleset
+.top {
+    @detached-ruleset(); 
+}
+````
+
+compiles into:
+````
+.top {
+  background: red;
+}
+````
+
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
