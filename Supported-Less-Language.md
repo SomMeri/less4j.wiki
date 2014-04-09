@@ -59,7 +59,7 @@ compiled css:
     }
 
 ## Detached Rulesets - Under Development
-Variables can hold also rulesets. Rulesets stored in variable are called detached rulesets and can be used as if they would be mixins.
+Variables can hold also rulesets. Rulesets stored in variable are called [detached rulesets](https://github.com/SomMeri/less4j/wiki/Less-Language-Detached-Rulesets) and can be used as if they would be mixins.
 
 ````
 // declare detached ruleset
