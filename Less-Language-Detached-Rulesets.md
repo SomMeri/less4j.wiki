@@ -111,3 +111,52 @@ compiles into:
 
 ## Scoping
 Scoping of detached rulesets is almost the same as mixins scopint. Detached ruleset can use all variables and mixins accessible on place where it is *defined* and where it is *called*. Otherwise said, both definition and caller scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence. 
+
+Detached mixin sees callers variables and mixins:
+````
+@detached-ruleset: {
+  caller-variable: @callerVariable;
+  .callerMixin();
+};
+
+selector {
+  @detached-ruleset();
+
+  //define variable and mixin
+  @callerVariable: value;
+  .callerMixin() {
+    variable: declaration;
+  }
+}
+````
+
+compiles into:
+````
+selector {
+  caller-variable: value;
+  variable: declaration;
+}
+````
+
+Variable and mixins accessible form definition win over those available in caller:
+````
+@variable: global;
+@detached-ruleset: {
+  //will use global variable, because it is accessible
+  //from detached-ruleset definition
+  variable: @variable; 
+};
+
+selector {
+  @detached-ruleset();
+//variable defined in caller - will be ignored
+  @variable: value;
+}
+````
+
+compiles into:
+````
+selector {
+  variable: global;
+}
+````
