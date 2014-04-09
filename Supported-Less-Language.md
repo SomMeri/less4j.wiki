@@ -58,26 +58,6 @@ compiled css:
       }
     }
 
-## Detached Rulesets - Under Development
-Variables can hold also rulesets. Rulesets stored in variable are called [detached rulesets](https://github.com/SomMeri/less4j/wiki/Less-Language-Detached-Rulesets) and can be used as if they would be mixins.
-
-````
-// declare detached ruleset
-@detached-ruleset: { background: red; };
-
-// use detached ruleset
-.top {
-    @detached-ruleset(); 
-}
-````
-
-compiles into:
-````
-.top {
-  background: red;
-}
-````
-
 ## Operations & Functions
 Less language supports four [arithmetical operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) plus '+', minus '-', multiplication '*', division '/' and parentheses '(' ')'. Use them to specify sizes and colors as relative to other sizes and colors. The evaluation of arithmetical expression is very intuitive, but their interaction with standard css can occasionally lead to subtle gotchas. If you run into one of them or just want to be warned in advance, read [operations](https://github.com/SomMeri/less4j/wiki/Less-Language-Operations) and [quirks](https://github.com/SomMeri/less4j/wiki/Quirks) pages.
 
@@ -124,6 +104,26 @@ compiled css:
       margin: 2;
       padding: 1;
     }
+
+## Detached Rulesets - Under Development
+[Detached ruleset](https://github.com/SomMeri/less4j/wiki/Less-Language-Detached-Rulesets) is a group of css properties, nested rulestes, media declarations or anything else stored in a variable. You can include it into a ruleset or another structure and all its properties are going to be copied there. You can also use it as a mixin argument and pass it around as any other variable.
+
+````
+// declare detached ruleset
+@detached-ruleset: { background: red; };
+
+// use detached ruleset
+.top {
+    @detached-ruleset(); 
+}
+````
+
+compiles into:
+````
+.top {
+  background: red;
+}
+````
 
 ## Properties Merging
 Values for transforms, backgrounds, shadows and other "combinable" css properties can be defined inside separate declarations and then [merged](https://github.com/SomMeri/less4j/wiki/Less-Language-Properties-Merging) together using either `+` or `+_` placed after property name. If less ruleset contains multiple declarations of the same property followed by one of these operators, compiled css will have only one property declaration with all their values collected into one list. 
