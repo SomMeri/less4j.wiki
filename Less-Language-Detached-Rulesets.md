@@ -80,6 +80,34 @@ detached-ruleset: {
 }
 ````
 
-## Passing Around
+## Passed As Argument
+Detached ruleset can be used as mixin argument. Next mixin wraps its argument into media declarations:
+````
+//mixin assumes that @rules parameter contains detached ruleset
+.big-screen-exception(@rules) {
+    @media screen and (min-width: 1200) {
+    	//use detached ruleset from parameter
+        @rules();
+    }
+}
+.caller {
+    color: red;
+    //detached ruleset is sent as parameter
+    .big-screen-exception({ color:blue a; });
+}
+````
+
+compiles into:
+````
+.caller {
+  color: red;
+}
+@media screen and (min-width: 1200) {
+  .caller {
+    color: blue a;
+  }
+}
+````
 
 ## Scoping
+Scoping of detached rulesets is almost the same as mixins scopint. Detached ruleset can use all variables and mixins accessible on place where it is *defined* and where it is *called*. Otherwise said, both definition and caller scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence. 
