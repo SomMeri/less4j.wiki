@@ -22,3 +22,28 @@ Parentheses after detached ruleset call are optional. The `@detached-ruleset;` c
 
 ## Details
 Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc.
+
+Media inside detached ruleset:
+````
+// detached ruleset with nested media
+@detached-ruleset: { 
+    @media print {
+    	.nested-ruleset {
+            color: blue;
+    	}
+    }
+};
+// call detached ruleset
+.caller {
+    @detached-ruleset(); // use detached ruleset
+}
+````
+
+compiles into:
+````
+@media print {
+  .caller .nested-ruleset {
+    color: blue;
+  }
+}
+````
