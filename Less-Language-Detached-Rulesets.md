@@ -149,8 +149,7 @@ Variable and mixins accessible form definition win over those available in calle
 
 selector {
   @detached-ruleset();
-//variable defined in caller - will be ignored
-  @variable: value;
+  @variable: value; //variable defined in caller - will be ignored
 }
 ````
 
