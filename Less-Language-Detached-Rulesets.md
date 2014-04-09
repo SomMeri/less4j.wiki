@@ -21,7 +21,7 @@ compiles into:
 Parentheses after detached ruleset call are optional. The `@detached-ruleset;` call would work too.
 
 ## Details
-Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc.
+Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc. Detached ruleset call unlocks (returns) all its mixins into caller the same way as mixin calls do. However, it does NOT return variables.
 
 Media inside detached ruleset:
 ````
@@ -46,4 +46,30 @@ compiles into:
     color: blue;
   }
 }
+````
+
+Detached ruleset copies all its mixins into caller:
+````
+// detached ruleset with nested media
+@detached-ruleset: { 
+    .mixin() {
+        color:blue;
+    }
+};
+// call detached ruleset
+.caller {
+    @detached-ruleset(); 
+    .mixin();
+}
+````
+
+compiled css:
+````
+.caller {
+  color: blue;
+}
+````
+
+It does NOT return variables, following results in an error:
+````
 ````
