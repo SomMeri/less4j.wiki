@@ -1,3 +1,11 @@
+## less4j-1.5.4
+* color functions keep rgb values as rgb - they used to convert them into rgba,
+* equal operator on strings ignores quote types e.g. 'value'="value",
+* added support for custom css directives.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.5.3
 * allowed extended names in mixin calls, namespaces names and mixins names,
 * added support for variables in charsets and keyframes,
