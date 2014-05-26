@@ -75,11 +75,11 @@ Less4j is strict compiler and reports errors for unknown/unexpected construction
 
 Unknown at-rules examples:
 ````
-@with-names-list some, 'value'; // must end with semicolon
+@with-values-list some, 'value'; // must end with semicolon
 @with-body { 
   h1 { color: red; }
 }
-@with-name-and-body value {
+@with-value-and-body value {
   color: white;
 }
 ````
