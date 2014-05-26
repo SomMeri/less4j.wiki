@@ -69,3 +69,17 @@ All mixin calls from inside the ruleset ignore that ruleset. The above less is c
 
 ### Source Maps
 Source map support is described on [another page](https://github.com/SomMeri/less4j/wiki/Source-Maps).
+
+### Unknown Directive Support
+Less4j is strict compiler and reports errors for unknown/unexpected constructions. The only exceptions are unknown at-rules. Unknown at-rule is allowed to have comma separated list of css values and a body. At-rule without body must end with semicolon.
+
+Unknown at-rules examples:
+````
+@with-names-list some, 'value'; // must end with semicolon
+@with-body { 
+  h1 { color: red; }
+}
+@with-name-and-body value {
+  color: white;
+}
+````
