@@ -83,3 +83,5 @@ Unknown at-rules examples:
   color: white;
 }
 ````
+
+Less4j issues warnings on all encountered unknown at-rules: `Unknown at-rule, resulting css may be incorrect. Unknown at-rules support in less.js is undocumented and may be changed in the future (altrough it is unlikely). If that happen, less4j implementation will change too.`
