@@ -15,11 +15,15 @@ Unless told otherwise, less4j assumes that original less, compiled css and gener
 If any of these relative paths does not work correctly, source map may not work. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
 
 ### Generating Source Maps - API
-`LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. Less location uri is known from input `LessSource` and css location uri is taken from `cssResultLocation` property of `Configuration` object. 
+`LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. 
 
-Css result location property is optional. If it is not available, the compiler will assume that generated .css file will be stored at the same location as original less file and will have the same name.
+#### Css And Less Files Locations
+Less location uri is known from input `LessSource` and css location uri is taken from `cssResultLocation` property of `Configuration` object. Css result location property is optional. If it is not available, the compiler will assume that generated .css file will be stored at the same location as original less file and will have the same name.
 
-#### Example - Guessed CSS Location 1
+#### Css And Less Files Locations
+
+### Examples
+#### Guessed CSS Location 1
 Following code compiles the content of src/sampleInput.less` file without specifying css file location:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
@@ -51,7 +55,7 @@ source map contains links to both compiled .css and original less files:
 }
 ````
 
-#### Example - Guessed CSS Location 2
+#### Guessed CSS Location 2
 Using `StringSource` to supply uri of less file location without having to create the file:
 ````java
 URI uri = (new File("src/sampleInput.less")).toURI();
@@ -63,7 +67,7 @@ CompilationResult compilationResult = compiler.compile(lessSource);
 
 It creates exactly the same .css and .css.map files as previous example.
 
-#### Example - Custom CSS Location 1
+#### Custom CSS Location 1
 If you want to compile `src/sampleInput.less` into `dist/sampleInput.css`, then you can use following code:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
@@ -99,7 +103,7 @@ generated source map contains links to both compiled .css and original less file
 }
 ````
 
-#### Example - Custom CSS Location 2
+#### Custom CSS Location 2
 Using `StringSource` to supply uri of less file location without having to create the file:
 ````java
 File cssFile = new File("dist/sampleInput.css").getAbsoluteFile();
