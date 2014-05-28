@@ -14,7 +14,7 @@ Unless told otherwise, less4j assumes that original less, compiled css and gener
 
 If any of these relative paths does not work correctly, source map may not work. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
 
-Compiled css contains links source map:
+Compiled css links source map - see the ending comment:
 ````css
 .class {
   margin: 1 1 1 1;
@@ -22,14 +22,14 @@ Compiled css contains links source map:
 /*# sourceMappingURL=sampleInput.css.map */
 ````
 
-Source map contains links compiled css and original less file:
+Source map links both compiled css and original less file:
 ````json
 {
 "version":3,
-"file":"sampleInput.css",
+"file":"sampleInput.css", //relative path to compiled css
 "lineCount":1,
 "mappings":"AAAAA;",
-"sources":["sampleInput.less"],
+"sources":["sampleInput.less"], //relative path to original less
 "names":[".class"]
 }
 ````
