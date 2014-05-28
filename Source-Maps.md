@@ -5,6 +5,14 @@ Source maps are a new technology and are currently supported only by Chrome and 
 This page starts with source mapping [basics](https://github.com/SomMeri/less4j/wiki/Source-Maps#basics) and then describes how to use `LessCompiler` interface to [generate](https://github.com/SomMeri/less4j/wiki/Source-Maps#generating-source-maps---api) source maps. The last section describes how to [move source maps](https://github.com/SomMeri/less4j/wiki/Source-Maps#moving-source-map) around file system once they are created. Source map generation via command line is explained on [another page](https://github.com/SomMeri/less4j/wiki/Command-Line-Options).
 
 ### Basics
+Source mapping involves three different kind of files:
+* source map,
+* generated css,
+* original less files.
+
+Source map, generated css and original less files can be either stored in separate files or embedded into each other. First sub-section explains the most common case - separate files. Second sub-section shows how embedded (inline) source map looks like and the last one shows less file embedded into source map.
+
+#### Separate Files
 Source map, generated css and original less files are linked to each other via relative references:
 * compiled css contains relative path to its source map,
 * source map contains relative path to compiled css,
@@ -34,6 +42,7 @@ Source map links both compiled css and original less file:
 }
 ````
 
+#### Source Map Inside Css
 The `sourceMappingURL` generated in the end of the file supports the "data" URL scheme. Whole source map can be stored inside generated css.
 
 Above source map was Base64 encoded and embedded inside css file:
@@ -43,6 +52,10 @@ Above source map was Base64 encoded and embedded inside css file:
 }
 /*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiJzbS1pbmxpbmUuY3NzIiwKImxpbmVDb3VudCI6MSwKIm1hcHBpbmdzIjoiQUFBQUE7IiwKInNvdXJjZXMiOlsic20taW5saW5lLmxlc3MiXSwKIm5hbWVzIjpbIi5jbGFzcyJdCn0K */
 ````
+
+#### Less Files Inside Source Map
+TODO
+
 ### Configuration
 `LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. 
 
