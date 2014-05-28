@@ -23,10 +23,18 @@ Less location uri is known from input `LessSource` and css location uri is taken
 #### Miscelangous
 Remaining source map configuration is stored in `SourceMapConfiguration` available from `Configuration` object. Available properties:
 
-* `linkSourceMap`: If set to `false`, generated css does not contain link to source map file. Default: `true`.
-* `inline`: If set to `true`, whole source map is encoded and embedded into generated css. Default: `false`.
-* `relativizePaths`: If set to `false`, final source map contains unmodified (absolute) paths to original less files. If set to `true`,  generated map contains relative paths. Note that "correct" source map should contain relative paths. Use this option only if you need some kind of post processing on generated map. Default: `true`.
-* `encodingCharset`: Source map and source map link encoding charset. Default: `UTF-8`.
+* `linkSourceMap`: 
+** If set to `false`, generated css does not contain link to source map file. 
+** Default: `true`.
+* `inline`: 
+** If set to `true`, whole source map is encoded and embedded into generated css. 
+** Default: `false`.
+* `relativizePaths`: 
+** If set to `false`, final source map contains unmodified (absolute) paths to original less files. If set to `true`,  generated map contains relative paths. Note that "correct" source map should contain relative paths. Use this option only if you need some kind of post processing on generated map. 
+** Default: `true`.
+* `encodingCharset`: 
+** Source map and source map link encoding charset. 
+** Default: `UTF-8`.
 
 ### Examples
 #### Guessed CSS Location 1
