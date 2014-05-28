@@ -111,6 +111,39 @@ source map contains links to both compiled .css and original less files:
 }
 ````
 
+#### Inline Source Map
+Following code compiles the content of src/sampleInput.less` and embeds it into generated map:
+````java
+File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
+
+LessCompiler compiler = new DefaultLessCompiler();
+Configuration configuration = new Configuration();
+configuration.getSourceMapConfiguration().setInline(true);
+
+CompilationResult compilationResult = compiler.compile(lessFile, configuration);
+System.out.println(compilationResult.getCss());
+````
+
+Css looks like this:
+````css
+.class {
+  margin: 1 1 1 1;
+}
+/*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiJzbS1pbmxpbmUuY3NzIiwKImxpbmVDb3VudCI6MSwKIm1hcHBpbmdzIjoiQUFBQUE7IiwKInNvdXJjZXMiOlsic20taW5saW5lLmxlc3MiXSwKIm5hbWVzIjpbIi5jbGFzcyJdCn0K */
+````
+
+Decoded source map is exactly the same as the one in above example: 
+````json
+{
+"version":3,
+"file":"sampleInput.css",
+"lineCount":1,
+"mappings":"AAAAA;",
+"sources":["sampleInput.less"],
+"names":[".class"]
+}
+````
+
 #### Guessed CSS Location 2
 Using `StringSource` to supply uri of less file location without having to create the file:
 ````java
