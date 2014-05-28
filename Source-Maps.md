@@ -14,13 +14,19 @@ Unless told otherwise, less4j assumes that original less, compiled css and gener
 
 If any of these relative paths does not work correctly, source map may not work. Therefore, renaming/moving source map or generated css involves more then just copying files around. If you rename or move any of these files without updating their relative references, source map stops to work.
 
-### Generating Source Maps - API
+### Configuration
 `LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. 
 
 #### Css And Less Files Locations
 Less location uri is known from input `LessSource` and css location uri is taken from `cssResultLocation` property of `Configuration` object. Css result location property is optional. If it is not available, the compiler will assume that generated .css file will be stored at the same location as original less file and will have the same name.
 
-#### Css And Less Files Locations
+#### Miscelangous
+Remaining source map configuration is stored in `SourceMapConfiguration` available from `Configuration` object. Available properties:
+
+* `linkSourceMap`: If set to `false`, generated css does not contain link to source map file. Default: `true`.
+* `inline`: If set to `true`, whole source map is encoded and embedded into generated css. Default: `false`.
+* `relativizePaths`: If set to `false`, final source map contains unmodified (absolute) paths to original less files. If set to `true`,  generated map contains relative paths. Note that "correct" source map should contain relative paths. Use this option only if you need some kind of post processing on generated map. Default: `true`.
+* `encodingCharset`: Source map and source map link encoding charset. Default: `UTF-8`.
 
 ### Examples
 #### Guessed CSS Location 1
