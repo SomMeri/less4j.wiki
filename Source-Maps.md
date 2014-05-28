@@ -34,7 +34,9 @@ Source map links both compiled css and original less file:
 }
 ````
 
-In addition, whole source map can be embedded into generated css: 
+The `sourceMappingURL` generated in the end of the file supports the "data" URL scheme. Whole source map can be stored inside generated css.
+
+Above source map was Base64 encoded and embedded inside css file:
 ````css
 .class {
   margin: 1 1 1 1;
