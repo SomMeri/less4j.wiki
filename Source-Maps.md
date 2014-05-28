@@ -79,7 +79,7 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
  * Default: `UTF-8`.
 
 ### Examples
-#### Guessed CSS Location 1
+#### Less, Css And Source Map in The Same Directory
 Following code compiles the content of src/sampleInput.less` file without specifying css file location:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
@@ -111,7 +111,7 @@ source map contains links to both compiled .css and original less files:
 }
 ````
 
-#### Inline Source Map
+#### Inline Source Map, Less in The Same Directory
 Following code compiles the content of src/sampleInput.less` and embeds it into generated map:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
@@ -144,7 +144,7 @@ Decoded source map is exactly the same as the one in above example:
 }
 ````
 
-#### Guessed CSS Location 2
+#### All In The Same Directory 2
 Using `StringSource` to supply uri of less file location without having to create the file:
 ````java
 URI uri = (new File("src/sampleInput.less")).toURI();
@@ -156,7 +156,7 @@ CompilationResult compilationResult = compiler.compile(lessSource);
 
 It creates exactly the same .css and .css.map files as previous example.
 
-#### Custom CSS Location 1
+#### CSS Will Be Stored Elsewhere
 If you want to compile `src/sampleInput.less` into `dist/sampleInput.css`, then you can use following code:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
@@ -192,7 +192,7 @@ generated source map contains links to both compiled .css and original less file
 }
 ````
 
-#### Custom CSS Location 2
+#### CSS Will Be Stored Elsewhere 2
 Using `StringSource` to supply uri of less file location without having to create the file:
 ````java
 File cssFile = new File("dist/sampleInput.css").getAbsoluteFile();
