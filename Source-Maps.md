@@ -10,7 +10,7 @@ Source mapping involves three different kind of files:
 * generated css,
 * original less files.
 
-Source map, generated css and original less files can be either stored in separate files or embedded into each other. First sub-section explains the most common case - separate files. Second sub-section shows how embedded (inline) source map looks like and the last one shows less file embedded into source map.
+Source map, generated css and original less files can be either stored in separate files or embedded into each other. First sub-section explains the most common case - separate files. Second sub-section shows source map embedded into css and the last one shows less file embedded into source map.
 
 #### Separate Files
 Source map, generated css and original less files are linked to each other via relative references:
@@ -43,7 +43,9 @@ Source map links both compiled css and original less file:
 ````
 
 #### Source Map Inside Css
-The `sourceMappingURL` generated in the end of the file supports the "data" URL scheme. Whole source map can be stored inside generated css.
+The `sourceMappingURL` generated in the end of the file supports the data URL scheme. Whole source map can be stored inside generated css. Such map is sometimes referred to as "inline".
+
+Inline source map still contains relative paths to original less files, so if you move them someplace else, you have to update the map too.
 
 Above source map was Base64 encoded and embedded inside css file:
 ````css
