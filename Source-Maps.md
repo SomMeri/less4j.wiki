@@ -43,9 +43,7 @@ Source map links both compiled css and original less file:
 ````
 
 #### Source Map Inside Css
-The `sourceMappingURL` generated in the end of the file supports the data URL scheme. Whole source map can be stored inside generated css. Such map is sometimes referred to as "inline".
-
-Inline source map still contains relative paths to original less files, so if you move them someplace else, you have to update the map too.
+The `sourceMappingURL` generated in the end of the file supports the data URL scheme. Whole source map can be stored inside generated css. Such map is sometimes referred to as "inline". Inline source map still contains relative paths to original less files, so if you move them someplace else, you have to update the map too.
 
 Above source map was Base64 encoded and embedded inside css file:
 ````css
