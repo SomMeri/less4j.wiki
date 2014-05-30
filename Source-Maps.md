@@ -106,10 +106,28 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
 
 ### Examples
 #### Self-Contained Css With Source Map
-TODO
+Following code compiles the content of `src/sampleInput.less`, includes content of that file into source map and embeds everything into generated css:
+````java
+File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
+LessCompiler compiler = new DefaultLessCompiler();
+Configuration configuration = new Configuration();
+configuration.getSourceMapConfiguration().setInline(true);
+configuration.getSourceMapConfiguration().setIncludeSourcesContent(true);
+
+CompilationResult compilationResult = compiler.compile(lessFile, configuration);
+System.out.println(compilationResult.getCss());
+````
+
+Css looks like this:
+````css
+.class {
+  margin: 1 1 1 1;
+}
+/*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiJzbS1pbmxpbmUuY3NzIiwKImxpbmVDb3VudCI6MSwKIm1hcHBpbmdzIjoiQUFBQUE7IiwKInNvdXJjZXMiOlsic20taW5saW5lLmxlc3MiXSwKIm5hbWVzIjpbIi5jbGFzcyJdCn0K */
+````
 #### Less, Css And Source Map in The Same Directory
-Following code compiles the content of src/sampleInput.less` file without specifying css file location:
+Following code compiles the content of `src/sampleInput.less` file without specifying css file location:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
@@ -141,7 +159,7 @@ source map contains links to both compiled .css and original less files:
 ````
 
 #### Inline Source Map, Less in The Same Directory
-Following code compiles the content of src/sampleInput.less` and embeds it into generated map:
+Following code compiles the content of `src/sampleInput.less` and embeds map into generated css:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
