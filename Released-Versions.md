@@ -1,3 +1,10 @@
+## less4j-1.6.0
+* support for inline source maps,
+* generated source map can contain content of original less files.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.5.4
 * color functions keep rgb values as rgb - they used to convert them into rgba,
 * equal operator on strings ignores quote types e.g. 'value'="value",
