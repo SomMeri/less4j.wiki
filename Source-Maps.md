@@ -74,6 +74,9 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
 * `inline`
  * If set to `true`, whole source map is encoded and embedded into generated css. 
  * Default: `false`.
+* `includeSourcesContent`
+ * If set to `true`, content of compiled (source) files is included inside source map. Source map is independent of compiled less files locations.
+ * Default: `false`.
 * `relativizePaths` 
  * If set to `false`, final source map contains unmodified (absolute) paths to original less files. If set to `true`,  generated map contains relative paths. Note that "correct" source map should contain relative paths. Use this option only if you need some kind of post processing on generated map. 
  * Default: `true`.
