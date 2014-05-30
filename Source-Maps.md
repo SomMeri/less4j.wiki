@@ -167,6 +167,7 @@ source map contains links to both compiled .css and original less files:
 "lineCount":1,
 "mappings":"AAAAA;",
 "sources":["sampleInput.less"],
+"sourcesContent":[null],
 "names":[".class"]
 }
 ````
@@ -200,6 +201,7 @@ Decoded source map is exactly the same as the one in above example:
 "lineCount":1,
 "mappings":"AAAAA;",
 "sources":["sampleInput.less"],
+"sourcesContent":[null],
 "names":[".class"]
 }
 ````
@@ -248,6 +250,7 @@ generated source map contains links to both compiled .css and original less file
 "lineCount":1,
 "mappings":"AAAAA;",
 "sources":["../src/sampleInput.less"],
+"sourcesContent":[null],
 "names":[".class"]
 }
 ````
