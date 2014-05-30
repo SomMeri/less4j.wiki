@@ -54,7 +54,11 @@ Above source map was Base64 encoded and embedded inside css file:
 ````
 
 #### Less Files Inside Source Map
-TODO
+Source map can contain content of compiled less files. This makes source map independent of original files locations. Following source map contains less files:
+
+````TODO
+````
+
 
 #### Self-Contained Source Map
 TODO
