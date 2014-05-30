@@ -69,7 +69,15 @@ Source map can contain content of compiled less files. This makes source map ind
 ````
 
 #### Self-Contained Css With Source Map
-TODO
+If the final css contains embedded (inline) source map and that source map contains content of original source files, resulting css is fully self contained and can be moved around at wish.
+
+Self contained css: 
+````css
+.class {
+  margin: 1 1 1 1;
+}
+/*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiIiLAoibGluZUNvdW50IjoxLAoibWFwcGluZ3MiOiJBQUFBQTsiLAoic291cmNlcyI6W251bGxdLAoic291cmNlc0NvbnRlbnQiOlsiLmNsYXNzIHtcbiAgbWFyZ2luOiAxIDEgMSAxO1xufSJdLAoibmFtZXMiOlsiLmNsYXNzIl0KfQo= */
+````
 
 ### Configuration
 `LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. 
