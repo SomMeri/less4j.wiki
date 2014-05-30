@@ -56,6 +56,9 @@ Above source map was Base64 encoded and embedded inside css file:
 #### Less Files Inside Source Map
 TODO
 
+#### Self-Contained Source Map
+TODO
+
 ### Configuration
 `LessCompiler` always creates source map. Keep in mind that if the compiler does not know .less and .css files locations, generated source map is not valid. 
 
