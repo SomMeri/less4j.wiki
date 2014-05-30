@@ -85,6 +85,9 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
  * Default: `UTF-8`.
 
 ### Examples
+#### Self-Contained Source Mapping
+TODO
+
 #### Less, Css And Source Map in The Same Directory
 Following code compiles the content of src/sampleInput.less` file without specifying css file location:
 ````java
