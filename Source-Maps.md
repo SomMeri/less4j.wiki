@@ -38,6 +38,7 @@ Source map links both compiled css and original less file:
 "lineCount":1,
 "mappings":"AAAAA;",
 "sources":["sampleInput.less"], //relative path to original less
+"sourcesContent":[null],
 "names":[".class"]
 }
 ````
@@ -55,12 +56,19 @@ Above source map was Base64 encoded and embedded inside css file:
 
 #### Less Files Inside Source Map
 Source map can contain content of compiled less files. This makes source map independent of original files locations. Following source map contains less files:
-
-````TODO
+````json
+{
+"version":3,
+"file":"",
+"lineCount":1,
+"mappings":"AAAAA;",
+"sources":[null],
+"sourcesContent":[".class {\n  margin: 1 1 1 1;\n}"], //less file content is here
+"names":[".class"]
+}
 ````
 
-
-#### Self-Contained Source Map
+#### Self-Contained Css With Source Map
 TODO
 
 ### Configuration
@@ -89,7 +97,7 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
  * Default: `UTF-8`.
 
 ### Examples
-#### Self-Contained Source Mapping
+#### Self-Contained Css With Source Map
 TODO
 
 #### Less, Css And Source Map in The Same Directory
