@@ -69,7 +69,7 @@ Source map can contain content of compiled less files. This makes source map ind
 ````
 
 #### Self-Contained Css With Source Map
-If the final css contains embedded (inline) source map and that source map contains content of original source files, resulting css is fully self contained and can be moved around at wish.
+Source map containing original source files can be encoded into generated css. Resulting css contains source map, is fully self contained, and can be moved around at wish.
 
 Embedded source map contains original less file:
 ````css
