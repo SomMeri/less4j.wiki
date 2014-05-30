@@ -106,7 +106,7 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
 
 ### Examples
 #### Self-Contained Css With Source Map
-Following code compiles the content of `src/sampleInput.less`, includes content of that file into source map and embeds everything into generated css:
+Following code compiles `src/sampleInput.less` file, includes content of that file into source map and embeds everything into generated css:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
@@ -124,10 +124,23 @@ Css looks like this:
 .class {
   margin: 1 1 1 1;
 }
-/*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiJzbS1pbmxpbmUuY3NzIiwKImxpbmVDb3VudCI6MSwKIm1hcHBpbmdzIjoiQUFBQUE7IiwKInNvdXJjZXMiOlsic20taW5saW5lLmxlc3MiXSwKIm5hbWVzIjpbIi5jbGFzcyJdCn0K */
+/*# sourceMappingURL=data:application/json;base64,ewoidmVyc2lvbiI6MywKImZpbGUiOiIiLAoibGluZUNvdW50IjoxLAoibWFwcGluZ3MiOiJBQUFBQTsiLAoic291cmNlcyI6W251bGxdLAoic291cmNlc0NvbnRlbnQiOlsiLmNsYXNzIHtcbiAgbWFyZ2luOiAxIDEgMSAxO1xufSJdLAoibmFtZXMiOlsiLmNsYXNzIl0KfQo= */
+````
+
+Decoded source map contains original less file: 
+````json
+{
+"version":3,
+"file":"sampleInput.css",
+"lineCount":1,
+"mappings":"AAAAA;",
+"sources":["sampleInput.less"],
+"sourcesContent":[".class {\n  margin: 1 1 1 1;\n}],
+"names":[".class"]
+}
 ````
 #### Less, Css And Source Map in The Same Directory
-Following code compiles the content of `src/sampleInput.less` file without specifying css file location:
+Following code compiles content of `src/sampleInput.less` file without specifying css file location:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
@@ -159,7 +172,7 @@ source map contains links to both compiled .css and original less files:
 ````
 
 #### Inline Source Map, Less in The Same Directory
-Following code compiles the content of `src/sampleInput.less` and embeds map into generated css:
+Following code compiles `src/sampleInput.less` file and embeds map into generated css:
 ````java
 File lessFile = new File("src/sampleInput.less").getAbsoluteFile();
 
