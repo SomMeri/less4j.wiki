@@ -135,7 +135,7 @@ Decoded source map contains original less file:
 "lineCount":1,
 "mappings":"AAAAA;",
 "sources":["sampleInput.less"],
-"sourcesContent":[".class {\n  margin: 1 1 1 1;\n}],
+"sourcesContent":[".class {\n  margin: 1 1 1 1;\n}], \\ original less file is stored here
 "names":[".class"]
 }
 ````
