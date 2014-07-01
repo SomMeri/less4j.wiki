@@ -104,7 +104,8 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
  * Source map and source map link encoding charset. 
  * Default: `UTF-8`.
 * `sourceMapNameGenerator`
- * Url generated for the source map file might not work correctly in some browsers (current Chrome (35) and Firefox (30)). The problem happens if system mangle sent css file name, for example adds version information. Those browsers are unable to find source map if its name does not correspond perfectly with css file name. 
+ * Supply custom generator for the url of the source map file.
+ * Some browsers (Chrome (35) and Firefox (30)) are unable to find source map if its name does not correspond perfectly with css file name. If the system mangle sent css file name before sending it to the browser, for example adds version information, automatically generated source map url will not work correctly.
  * Default: Less4j replaces the extension of the CSS file (`.css`) to `.css.map`.
 
 ### Examples
