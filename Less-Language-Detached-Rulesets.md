@@ -21,7 +21,7 @@ compiles into:
 Parentheses after detached ruleset call are mandatory. The `@detached-ruleset;` call would NOT work.
 
 ## Content
-Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc. Detached ruleset call unlocks (returns) all its mixins into caller the same way as mixin calls do. However, it does NOT return variables.
+Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc. Detached ruleset call unlocks (returns) all its mixins into caller the same way as mixin calls do. It returns also all its variables, however variables returned from detached ruleset behave slightly differently then those returned from mixins.
 
 Media inside detached ruleset:
 ````
