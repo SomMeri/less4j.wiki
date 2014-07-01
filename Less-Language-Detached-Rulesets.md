@@ -23,9 +23,9 @@ Parentheses after detached ruleset call are mandatory. The `@detached-ruleset;` 
 ## Content
 Detached ruleset can contain everything an ordinary ruleset can: properties, nested rulesets, media declarations, variables declarations, mixins, etc. Variables and mixins defined inside mixins act as return values and are usable in caller. 
 
-All returned mixins are copied into caller as if they were defined there. Returned variables are copied too, but only if the callers scope does not contain variable with the same name. They never rewrite callers variables. Variables already present in callers scope are not going to be rewritten. 
+All returned mixins are copied into caller as if they were defined there. Returned variables are copied too, but only if the callers scope does not contain variable with the same name. Variables already present in callers scope are not going to be rewritten. 
 
-BEWARE: variables returned from detached rulesets behave slightly differently then variables returned from mixins. Returned variables protects whole callers scope. The variable defined in local scope is protected exactly the same way as the variable defined in its parent scope. 
+BEWARE: variables returned from detached rulesets behave slightly differently then variables returned from mixins. Variables returned from *detached rulesets* protect *whole* callers scope. The variable defined in local scope is protected exactly the same way as the variable defined in its parent scope. Variables returned from mixin protect only local scope.
 
 Media inside detached ruleset:
 ````
