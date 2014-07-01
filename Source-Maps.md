@@ -104,8 +104,9 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
  * Source map and source map link encoding charset. 
  * Default: `UTF-8`.
 * `sourceMapNameGenerator`
- * Use this to customize the name of generated source map. This is needed if the name of css 
- * Default: as described above.
+ * Url generated for the source map file might not work correctly in some browsers (current Chrome (35) and Firefox (30)). The problem happens if system mangle sent css file name, for example adds version information. Those browsers are unable to find source map if its name does not correspond perfectly with css file name. 
+ * Default: Less4j replaces the extension of the CSS file (`.css`) to `.css.map`.
+
 ### Examples
 #### Self-Contained Css With Source Map
 Following code compiles `src/sampleInput.less` file, includes content of that file into source map and embeds everything into generated css:
