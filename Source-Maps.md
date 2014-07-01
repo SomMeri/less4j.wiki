@@ -103,7 +103,9 @@ Remaining source map configuration is stored in `SourceMapConfiguration` availab
 * `encodingCharset`
  * Source map and source map link encoding charset. 
  * Default: `UTF-8`.
-
+* `sourceMapNameGenerator`
+ * Use this to customize the name of generated source map. This is needed if the name of css 
+ * Default: as described above.
 ### Examples
 #### Self-Contained Css With Source Map
 Following code compiles `src/sampleInput.less` file, includes content of that file into source map and embeds everything into generated css:
