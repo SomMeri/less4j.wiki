@@ -117,7 +117,12 @@ Note: detached ruleset can not be used as parameter default. This limitation is 
 ````
 
 ## Scoping
-Scoping of detached rulesets is almost the same as mixins scoping. Detached ruleset can use all variables and mixins accessible on place where it is *defined* and where it is *called*. Otherwise said, both definition and caller scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence. 
+Scoping of detached rulesets is similar to the mixins scoping. Detached ruleset can use all variables and mixins accessible on place where it is *defined* and where it is *called*. Otherwise said, both definition and caller scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence. 
+
+TODO
+Detached rulesets are variables and thus evaluated lazily. 
+
+Keep in mind that variables de detached rulesets are evaluated as variables
 
 Detached mixin sees callers variables and mixins:
 ````
