@@ -210,7 +210,7 @@ Detached ruleset gains access by being unlocked (imported) inside a scope:
 }
 
 .usePlace {
-  .importer2();
+  .importer2(); // unlock/import detached ruleset second time
    @detached();
    variable: @variable;
    @zero: redefined;
