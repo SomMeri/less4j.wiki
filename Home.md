@@ -9,7 +9,7 @@ Less4j is work in progress. Those parts of Less language that has already been p
 Newly added less dynamic features occasionally interact with standard style sheet grammar. In addition, less.js is in development too. This leads to certain language quirks - grammar features that may lead to confusion if you do not know about them. We list them on [Quirks](https://github.com/SomMeri/less4j/wiki/Quirks) page.
 
 ## Compiler Features
-Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master/README.md#maven) from any java project or run from [command line](Command-Line-Options). It has also two additional features to make work with less easier:
+Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master/README.md#maven) from any java project or run from [command line](Command-Line-Options). It has also some additional features to make work with less easier:
 * generate [source maps](Source-Maps),
 * be extended with [custom functions](Extending-Less-Language),
 * compress css output.
