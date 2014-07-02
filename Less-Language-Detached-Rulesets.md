@@ -123,7 +123,7 @@ Detached ruleset can use all variables and mixins accessible on place where it i
 
 Lastly, detached ruleset can gain access by being unlocked (imported) inside a scope.
 
-### Callers Variables Visibility
+#### Definition and Caller Scope Visibility
 Detached mixin sees callers variables and mixins:
 ````
 @detached-ruleset: {
@@ -172,6 +172,7 @@ selector {
 }
 ````
 
+#### Referencing Detached Ruleset Wont Modify the Scope
 Ruleset does not gain access to new scopes just by being referenced there:
 ````
 @detached-1: { scope-detached: @one @two; };
@@ -194,6 +195,7 @@ throws an error:
 ERROR 1:32 The variable "@one" was not declared.
 ````
 
+#### Unlocking Detached Ruleset Will Modify Its Scope
 Detached ruleset gains access by being unlocked (imported) inside a scope:
 ````
 #space {
