@@ -173,7 +173,24 @@ selector {
 
 Ruleset does not gain access to new scopes just by being referenced there:
 ````
+@detached-1: { scope-detached: @one @two; };
+.one {
+  @one: visible;
+  .two {
+    @detached-2: @detached-1; // copying/renaming ruleset 
+    @two: visible; // ruleset can not see this variable
+  }
+}
 
+.usePlace {
+  .one > .two(); 
+  @detached-2();
+}
+````
+
+throws an error:
+````
+ERROR 1:32 The variable "@one" was not declared.
 ````
 
 Detached ruleset gains access by being unlocked (imported) inside a scope:
