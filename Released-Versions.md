@@ -1,3 +1,13 @@
+## less4j-1.7.0
+* detached rulesets are now implemented,
+* optional minification of generated css,
+* allowed custom source maps urls,
+* charset support for `URISource` and `FileSource`,
+* media and rulesets with empty bodies are removed.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+
 ## less4j-1.6.1
 * indirect variables are allowed to reference all types - including escaped values,
 * imported once is now default behavior,
