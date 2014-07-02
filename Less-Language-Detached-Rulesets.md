@@ -119,7 +119,9 @@ Note: detached ruleset can not be used as parameter default. This limitation is 
 ## Scoping
 Detached ruleset can use all variables and mixins accessible on place where it is *defined* and where it is *called*. Otherwise said, both definition and caller scopes are available to it. If both scopes contains the same variable or mixin, declaration scope value takes precedence. 
 
-Although detached ruleset knows the scope where its value is defined, it can not gain access to new scopes just by being referenced there.
+*Declaration scope* is the one where detached ruleset body is defined. Copying  detached ruleset from one variable into another can not modify its scope. Ruleset does not gain access to new scopes just by being referenced there.
+
+Lastly, detached ruleset can gain access by being unlocked (imported) inside a scope.
 
 Detached mixin sees callers variables and mixins:
 ````
@@ -166,5 +168,42 @@ compiles into:
 ````
 selector {
   variable: global;
+}
+````
+
+Ruleset does not gain access to new scopes just by being referenced there:
+````
+
+````
+
+Detached ruleset gains access by being unlocked (imported) inside a scope:
+````
+#space {
+  @zero: zero; 
+  .importer1() {
+    @detached: { scope-detached: @zero @one @two; };
+    @variable: @zero @one @two;
+    @one: one;
+  }
+}
+
+.importer2() {
+  @two: two; // unlocked detached ruleset CAN see this variable
+  #space > .importer1(); // 
+}
+
+.usePlace {
+  .importer2();
+   @detached();
+   variable: @variable;
+   @zero: redefined;
+}
+````
+
+compiles into:
+````
+.usePlace {
+  scope-detached: zero one two;
+  variable: zero one two;
 }
 ````
