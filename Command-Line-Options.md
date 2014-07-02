@@ -7,6 +7,9 @@ Less4j uses single file mode by default.
 #### Source Map
 Both modes are able to generate source map files. Source map links compiled css file to its source less files. If it is available, browser debug tools show original less files instead of css version. They are currently supported only by Chrome and nightly builds of Firefox. You can read more about them on [html5 rocks](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) or [tutplus](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) sites. 
 
+#### Compression
+Less4j supports simple css compression. It removes all comments, indentation, new lines and other unnecessary whitespaces. It does not utilizes all possible css compression tricks, so we recommend to use dedicated css compression if the output size matters a lot.
+
 #### Single file mode
 Less4j expects one or two arguments. First argument contains path to input less file. Second argument is optional and contains path to css file to be generated. If it is missing, less4j will print the result into standard output.
 
@@ -23,6 +26,8 @@ Usage: less4j [options] [list of files]
  - -h, --help:        Print help screen.
                       Default: false
  - -sm, --sourceMap:  Turn on source map generation.
+                      Default: false
+ - -x, --compress:    Turn on css output compression.
                       Default: false
  - -m, --multiMode:   Turn on multi less files mode.
                       Default: false
