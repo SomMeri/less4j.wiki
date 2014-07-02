@@ -11,7 +11,8 @@ Newly added less dynamic features occasionally interact with standard style shee
 ## Compiler Features
 Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master/README.md#maven) from any java project or run from [command line](Command-Line-Options). It has also two additional features to make work with less easier:
 * generate [source maps](Source-Maps),
-* be extended with [custom functions](Extending-Less-Language).
+* be extended with [custom functions](Extending-Less-Language),
+* compress css output.
 
 ## Css Compatibility
 Less compiler is expected to be compatible with standard css. We adopted some w3c css3 specification test cases in order to prove that it really is the case. These efforts are documented in [W3C CSS3 Specification Compatibility](https://github.com/SomMeri/less4j/wiki/W3C-CSS3-Specification-Compatibility) page.
