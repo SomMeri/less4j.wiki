@@ -198,15 +198,15 @@ Detached ruleset gains access by being unlocked (imported) inside a scope:
 #space {
   @zero: zero; 
   .importer1() {
-    @detached: { scope-detached: @zero @one @two; };
-    @variable: @zero @one @two;
+    @detached: { scope-detached: @zero @one @two; }; // define detached ruleset
+    @variable: @zero @one @two; // variables work the same way
     @one: one;
   }
 }
 
 .importer2() {
   @two: two; // unlocked detached ruleset CAN see this variable
-  #space > .importer1(); // 
+  #space > .importer1(); // unlock/import detached ruleset
 }
 
 .usePlace {
