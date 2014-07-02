@@ -105,7 +105,7 @@ compiled css:
       padding: 1;
     }
 
-## Detached Rulesets - Under Development
+## Detached Rulesets
 [Detached ruleset](https://github.com/SomMeri/less4j/wiki/Less-Language-Detached-Rulesets) is a group of css properties, nested rulestes, media declarations or anything else stored in a variable. You can include it into a ruleset or another structure and all its properties are going to be copied there. You can also use it as a mixin argument and pass it around as any other variable.
 
 ````
