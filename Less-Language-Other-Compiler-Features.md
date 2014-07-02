@@ -70,6 +70,9 @@ All mixin calls from inside the ruleset ignore that ruleset. The above less is c
 ### Source Maps
 Source map support is described on [another page](https://github.com/SomMeri/less4j/wiki/Source-Maps).
 
+### Output Compression
+Less4j supports simple css compression. It removes all comments, indentation, new lines and other unnecessary whitespaces. It does not utilizes all possible css compression tricks, so we recommend to use dedicated css compression if the output size matters a lot.
+
 ### Unknown Directive Support
 Less4j is strict compiler and reports errors for unknown/unexpected constructions. The only exceptions are unknown at-rules. Unknown at-rule is allowed to have comma separated list of css values and a body. At-rule without body must end with semicolon.
 
