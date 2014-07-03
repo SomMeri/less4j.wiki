@@ -200,31 +200,25 @@ ERROR 1:32 The variable "@one" was not declared.
 Detached ruleset gains access by being unlocked (imported) inside a scope:
 ````
 #space {
-  @zero: zero; 
   .importer1() {
-    @detached: { scope-detached: @zero @one @two; }; // define detached ruleset
-    @variable: @zero @one @two; // variables work the same way
-    @one: one;
+    @detached: { scope-detached: @variable; }; // define detached ruleset
   }
 }
 
 .importer2() {
-  @two: two; // unlocked detached ruleset CAN see this variable
+  @variable: value; // unlocked detached ruleset CAN see this variable
   #space > .importer1(); // unlock/import detached ruleset
 }
 
 .usePlace {
   .importer2(); // unlock/import detached ruleset second time
    @detached();
-   variable: @variable;
-   @zero: redefined;
 }
 ````
 
 compiles into:
 ````
 .usePlace {
-  scope-detached: zero one two;
-  variable: zero one two;
+  scope-detached: value;
 }
 ````
