@@ -121,7 +121,7 @@ Detached ruleset can use all variables and mixins accessible on place where it i
 
 *Declaration scope* is the one where detached ruleset body is defined. Copying  detached ruleset from one variable into another can not modify its scope. Ruleset does not gain access to new scopes just by being referenced there.
 
-Lastly, detached ruleset can gain access by being unlocked (imported) inside a scope.
+Lastly, detached ruleset can gain access to scope by being unlocked (imported) into it.
 
 #### Definition and Caller Scope Visibility
 Detached mixin sees callers variables and mixins:
