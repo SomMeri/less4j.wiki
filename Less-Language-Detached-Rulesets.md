@@ -132,9 +132,10 @@ Detached mixin sees callers variables and mixins:
 };
 
 selector {
-  @detached-ruleset();
+  // use detached ruleset
+  @detached-ruleset(); 
 
-  //define variable and mixin needed inside the detached ruleset
+  // define variable and mixin needed inside the detached ruleset
   @callerVariable: value;
   .callerMixin() {
     variable: declaration;
