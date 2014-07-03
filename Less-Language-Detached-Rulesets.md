@@ -50,7 +50,7 @@ compiles into:
 
 Detached ruleset copies all its mixins into caller:
 ````
-// detached ruleset with nested media
+// detached ruleset with a mixin
 @detached-ruleset: { 
     .mixin() {
         color:blue;
