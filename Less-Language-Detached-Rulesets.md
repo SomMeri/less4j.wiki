@@ -127,14 +127,14 @@ Lastly, detached ruleset can gain access to scope by being unlocked (imported) i
 Detached mixin sees callers variables and mixins:
 ````
 @detached-ruleset: {
-  caller-variable: @callerVariable;
-  .callerMixin();
+  caller-variable: @callerVariable; // variable is undefined here
+  .callerMixin(); // mixin is undefined here
 };
 
 selector {
   @detached-ruleset();
 
-  //define variable and mixin
+  //define variable and mixin needed inside the detached ruleset
   @callerVariable: value;
   .callerMixin() {
     variable: declaration;
