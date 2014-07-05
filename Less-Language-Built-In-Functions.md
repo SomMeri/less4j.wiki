@@ -400,7 +400,7 @@ Output:
     -1%;
 
 ###Min
-Returns the lowest value of a list of values. Arguments list can contain any expression type, however only numbers and sub-lists are considered. Strings, escapes, identifiers and other expression types are ignored. 
+Returns the lowest value found in arguments list. Arguments list can contain any expression type, however only numbers and sub-lists are considered. Strings, escapes, identifiers and other expression types are ignored. 
 
 The function extracts all numbers contained in its arguments. If the arguments list contains another list, numbers from embedded list are extracted too. Extracted numbers are converted into the same units, compared with each other and smallest one is returned as a result. 
 
@@ -418,6 +418,27 @@ Output:
 
     2mm
     1deg
+    !#error#! 
+
+###Max
+Returns the biggest value found in arguments list. Arguments list can contain any expression type, however only numbers and sub-lists are considered. Strings, escapes, identifiers and other expression types are ignored. 
+
+The function extracts all numbers contained in its arguments. If the arguments list contains another list, numbers from embedded list are extracted too. Extracted numbers are converted into the same units, compared with each other and highest one is returned as a result. 
+
+If the arguments list contains numbers with incompatible units, the function returns an error.
+
+Returns: `number`
+
+Example:
+
+    min(2mm, 1cm)
+    min(1deg 2rad, 1rad)
+    min(2cm, 2rad) //`cm` and `rad` can not be compared
+
+Output:
+
+    1cm
+    2rad
     !#error#! 
 
 # Miscellaneous Functions
