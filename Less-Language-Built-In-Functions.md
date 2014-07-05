@@ -352,7 +352,7 @@ Output:
     3.141592653589793
 
 ###pow
-Returns the value of the first argument raised to the power of the second argument. Returned value has the same dimention as the first parameter and the dimension of the second parameter is ignored.
+Returns the value of the first argument raised to the power of the second argument. Returned value has the same dimension as the first parameter and the dimension of the second parameter is ignored.
 
 Parameters:
 
@@ -378,7 +378,7 @@ Output:
     NaN%
 
 ###mod
-Returns the value of the first argument modulus second argument. Returned value has the same dimention as the first parameter, the dimension of the second parameter is ignored. The function is able to handle also negative and floating point numbers.
+Returns the value of the first argument modulus second argument. Returned value has the same dimension as the first parameter, the dimension of the second parameter is ignored. The function is able to handle also negative and floating point numbers.
 
 Parameters:
 
