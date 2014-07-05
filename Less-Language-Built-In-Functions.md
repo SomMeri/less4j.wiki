@@ -400,13 +400,11 @@ Output:
     -1%;
 
 ###Min
-Returns the lowest value of a list of values. Arguments list can contain any expression type, however only numbers and sub-lists are evaluated. The function extracts all numbers contained in its arguments. If the arguments list contains another list, numbers from embedded list are extracted too. Strings, escapes, identifiers and other expression types are ignored. 
+Returns the lowest value of a list of values. Arguments list can contain any expression type, however only numbers and sub-lists are considered. Strings, escapes, identifiers and other expression types are ignored. 
 
-Extracted numbers are converted into the same units, compared with each other and smallest one is returned as a result. If the arguments list contains numbers with incompatible units, the function returns an error.
+The function extracts all numbers contained in its arguments. If the arguments list contains another list, numbers from embedded list are extracted too. Extracted numbers are converted into the same units, compared with each other and smallest one is returned as a result. 
 
-Parameters:
-
-* `number` or 'list': any non zero number of parameters.
+If the arguments list contains numbers with incompatible units, the function returns an error.
 
 Returns: `number`
 
