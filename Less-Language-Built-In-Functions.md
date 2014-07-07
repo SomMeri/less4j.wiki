@@ -442,9 +442,7 @@ Output:
     !#error#! 
 
 ### length
-The function treats its first argument as a list and returns its length. Remaining arguments are ignored.
-
-If the first argument contains non-list (number, string, ...), the function returns 1. If it contains list, the function returns length of that list.
+The function treats its first argument as a list and returns its length. Remaining arguments are ignored. If the first argument contains non-list (number, string, ...), the function returns 1. If it contains list, the function returns length of that list.
 
 Returns: `number`
 
