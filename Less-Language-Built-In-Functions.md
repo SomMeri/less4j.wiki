@@ -591,4 +591,8 @@ TODO detailed description to all of them
  * average,
  * negation,
  * tint,
- * shade.
+ * shade,
+ * hsvhue, 
+ * hsvsaturation, 
+ * hsvvalue,
+ * luminance.
