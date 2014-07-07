@@ -491,6 +491,19 @@ Output:
     9ms
     -9m
 
+### Get-unit
+Takes number as a parameter and returns its units.
+
+Parameter:
+* `number`: a floating point number with units.
+
+Example:
+````
+get-unit(10px); //returns px
+get-unit(3); //returns an empty identifier
+get-unit(5%); //returns %
+````
+
 ### Isunit
 Returns true if a value is a number in specified units, false otherwise.
 
