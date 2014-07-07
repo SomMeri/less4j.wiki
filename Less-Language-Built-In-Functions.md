@@ -441,6 +441,26 @@ Output:
     2rad
     !#error#! 
 
+### length
+The function treats its first argument as a list and returns its length. Remaining arguments are ignored.
+
+If the first argument contains non-list (number, string, ...), the function returns 1. If it contains list, the function returns length of that list.
+
+Returns: `number`
+
+Example:
+
+    length("one") // returns 1
+    length(1 2 3) // returns 3
+    length(1 2, 3); // returns 2 - length of the first parameter "1 2"
+    length(1, 2, 3); returns 1 - length of the first parameter
+
+Output:
+
+    1cm
+    2rad
+    !#error#! 
+
 # Miscellaneous Functions
 
 ###Convert
