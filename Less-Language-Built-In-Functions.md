@@ -453,12 +453,6 @@ Example:
     length(1 2, 3); // !returns 2 - length of the first parameter "1 2"
     length(1, 2, 3); // !returns 1 - length of the first parameter "1"
 
-Output:
-
-    1cm
-    2rad
-    !#error#! 
-
 # Miscellaneous Functions
 
 ###Convert
