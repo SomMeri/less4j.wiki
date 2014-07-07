@@ -752,6 +752,7 @@ List available of boolean functions:
 * isstring,
 * ispixel,
 * ispercentage,
+* isurl,
 * isem.
 
 Example:
