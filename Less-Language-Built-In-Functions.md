@@ -491,6 +491,23 @@ Output:
     9ms
     -9m
 
+### Isunit
+Returns true if a value is a number in specified units, false otherwise.
+
+Parameters:
+
+* `number` - a value or variable being evaluated.
+* `identifier` or `string` or `escaped value` - a unit identifier (optionaly quoted) to test for.
+
+Returns: `true` if value is a number in specified units, false otherwise.
+
+Example:
+````
+isunit(32px, px) // returns true
+isunit(32px, "px") // returns true
+isunit(32, px) // returns false
+````
+
 ### Color
 Converts a string or escaped value into a color. The input must contain either valid color name or color in 
 hexadecimal representation. 
