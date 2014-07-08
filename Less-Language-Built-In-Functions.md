@@ -625,11 +625,11 @@ div {
 }
 ````
 
-It looks like this:
+Generated background image has red color on the left, green at 30% of its width and ends with a blue color:
 
 ![gradient](https://lh3.googleusercontent.com/-VZFXtRDvnHE/U7xHpFoSrXI/AAAAAAAAAYU/9bHrxgEGllo/s2048/gradient-example.png)
 
-and contains following svg-gradient:
+It contains following svg-gradient:
 ````xml
 <?xml version="1.0" ?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none">
