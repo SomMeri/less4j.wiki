@@ -599,8 +599,10 @@ The default function `default()` can be used only inside mixin guards. It is doc
 ### svg-gradient
 Svg-gradient function generates multi-stop svg gradients. It must have at least three parameters. First parameter specifies gradient type and direction and remaining parameters list colors and their positions. The position of first and last specified color are optional, remaining colors must have positions specified.
 
+The direction must be one of `to bottom`, `to right`, `to bottom right`, `to top right`, `ellipse` or `ellipse at center`. The direction can be specified as both escaped value and space separated list.
+
 Parameters:
-* `to bottom`, `to right`, `to bottom right`, `to top right`, `ellipse` or `ellipse at center`: direction
+* `escaped value` or `list of identifiers`: direction
 * `color [percentage]` pair: first color and its relative position (position is optional)
 * (optional) `color percent` pair: second color and its relative position
 * ...
