@@ -595,6 +595,10 @@ Extracts i-th member of a list. TODO detailed description
 The default function `default()` can be used only inside mixin guards. It is documented on [mixins page](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#default-function).
 
 # Color functions
+
+### svg-gradient
+Svg-gradient function generates multi-stop svg gradients. It must have at least three parameters. First parameter specifies gradient type and direction. Remaining parameters contain color position.
+
 TODO detailed description to all of them
 
  * rgb,
