@@ -622,6 +622,7 @@ url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgeG1sbnM9Imh0d
 ````
 
 It looks like this:
+
 ![gradient](https://lh3.googleusercontent.com/-VZFXtRDvnHE/U7xHpFoSrXI/AAAAAAAAAYU/9bHrxgEGllo/s2048/gradient-example.png)
 
 and contains following svg-gradient:
