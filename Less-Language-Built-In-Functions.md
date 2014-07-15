@@ -627,9 +627,9 @@ The direction must be one of `to bottom`, `to right`, `to bottom right`, `to top
 Parameters:
 * `escaped value` or `list of identifiers`: direction
 * `color [percentage]` pair: first color and its relative position (position is optional)
-* (optional) `color percent` pair: second color and its relative position
+* `color percent` pair: (optional) second color and its relative position
 * ...
-* (optional) `color percent` pair: n-th color and its relative position
+* `color percent` pair: (optional) n-th color and its relative position
 * `color [percentage]` pair: last color and its relative position (position is optional)
 
 Returns: `url` with base64 encoded svg gradient.
