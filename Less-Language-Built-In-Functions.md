@@ -80,7 +80,7 @@ Parameters:
 *  `target`: target sequence to be modified,
 *  `pattern`: regular expression to be replaced inside the target string,
 *  `replacement`: replacement string,
-*  `flags`: javascrit regexp flags.
+*  `flags`: (optional) javascrit regexp flags.
 
 Returns: `string` or `escaped value` or `` - the same type as input string
  
