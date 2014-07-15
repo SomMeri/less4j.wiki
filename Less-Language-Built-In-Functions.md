@@ -84,6 +84,18 @@ Parameters:
 
 Returns: `string` or `escaped value` or `` - the same type as input string
  
+Example:
+````
+replace-first: replace("test a a a ", "a", "b");
+replace-all: replace("test a a a ", "a", "b", 'g');
+````      
+
+results in:
+````
+replace-first: "test b a a ";
+replace-all: "test b b b ";
+````
+
 # Math
 
 ###Percentage
