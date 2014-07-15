@@ -72,6 +72,17 @@ compiles into:
 </code></pre>
 
 Note: the function always returns double quoted string. However, the first argument of the format function can use any type of quotes and can represent also escaped value.
+
+###Replace
+The replace function `replace(target, pattern, replacement, [flags])` uses javascript regexp syntax to replace the regular expression `pattern` inside a `target`. The function accepts strings, escaped values and identifiers as its arguments.
+
+Parameters:
+*  `target`: target sequence to be modified,
+*  `pattern`: regular expression to be replaced inside the target string,
+*  `replacement`: replacement string,
+*  `flags`: javascrit regexp flags.
+
+Returns: `string` or `escaped value` or `` - the same type as input string
  
 # Math
 
