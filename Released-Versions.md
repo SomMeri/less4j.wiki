@@ -1,3 +1,14 @@
+## less4j-1.8.0
+* enabled re-iteration of string interpolation,
+* added hsvhue, hsvsaturation, hsvvalue, luminance color functions,
+* added min, max, length functions,
+* added isurl, isunit, get-unit functions,
+* added replace and svg-gradient functions.
+
+Notes: 
+* 1: extend still has some known open issues, however those are open also in less.js.
+* 2: re-iteration of string interpolation might be changed in the future depending on https://github.com/less/less.js/issues/2094
+
 ## less4j-1.7.0
 * detached rulesets are now implemented,
 * optional minification of generated css,
