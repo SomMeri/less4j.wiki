@@ -1,3 +1,7 @@
+## less4j-1.8.1
+* fragments handling to data-uri function,
+* support for ANTLR 3.5.
+
 ## less4j-1.8.0
 * enabled re-iteration of string interpolation,
 * added hsvhue, hsvsaturation, hsvvalue, luminance color functions,
