@@ -1,5 +1,5 @@
 ## less4j-1.8.2
-Bugfix release, no new features. Semicolon should not be required after last mixin call.
+* Bugfix: last mixin call does not have to be followed by semicolon.
 
 ## less4j-1.8.1
 * fragments handling to data-uri function,
