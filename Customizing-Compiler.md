@@ -6,7 +6,7 @@ Three important methods:
 * `String getContent` - importing of css and less,
 * `byte[] getBytes()` - used from data-uri function - it encodes file content into base64.
 
-The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and so is import as reference. Your custom LessSource should implement it `equals` and `hashCode`.
+The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and to compile libraries imported as reference. Your custom LessSource should implement `equals` and `hashCode`.
 
 Then you just have to use `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface to compile your sources.
 
