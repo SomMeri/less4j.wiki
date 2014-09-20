@@ -28,10 +28,73 @@ A common need is to add non-relative search paths for import statements. Search 
 #### Implementation
 Create new LessSource type which would search for files in both current directory and in custom non-relative paths. The easiest way to do it is to override build-in [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225).
 
-Either constructor or `relativeSource` method of the custom less source will contain something like this:
+Custom less source declaration and constructors are the same as those of `FileSource`:
+````java
+public class CustomLessSource extends LessSource.FileSource {
+
+  // custom paths to be searched if the current directory does not contain 
+  // file we are looking for
+  private final List<String> customPaths; 
+
+  /* Skipped for simplicity - all FileSource constructors except one 
+   * are copied here and added customPaths parameter */
+  public CustomLessSource(List<String> customPaths, FileSource parent, File inputFile, String charsetName) {
+    super(parent, inputFile, charsetName);
+    this.customPaths = customPaths;
+  }
+
+}
 ````
-this.inputFile = new File(parent.inputFile.getParentFile(), filename);
-if (!inputFile.exists()) {
-  this.inputFile = new File(CUSTOM_PATH, filename);
+
+Either constructor or `relativeSource` method of the custom less source will contain something like this:
+````java
+public class CustomLessSource extends LessSource.FileSource {
+
+  private final List<String> customPaths;
+
+  public CustomLessSource(List<String> customPaths, File inputFile) {
+    super(inputFile);
+    this.customPaths = customPaths;
+  }
+  
+  public CustomLessSource(List<String> customPaths, File inputFile, String charsetName) {
+    super(inputFile, charsetName);
+    this.customPaths = customPaths;
+  }
+
+  public CustomLessSource(List<String> customPaths, FileSource parent, String filename, String charsetName) {
+    super(parent, filename, charsetName);
+    this.customPaths = customPaths;
+  }
+
+  public CustomLessSource(List<String> customPaths, FileSource parent, File inputFile, String charsetName) {
+    super(parent, inputFile, charsetName);
+    this.customPaths = customPaths;
+  }
+
+  public CustomLessSource(List<String> customPaths, CustomLessSource parent, String filename) {
+    super(parent, filename);
+    this.customPaths = customPaths;
+  }
+
+  protected File createRelativeFile(String filename) {
+    File thisFile = getInputFile();
+    if (thisFile==null)
+      return null;
+    
+    File thisDirectory = thisFile.getParentFile();
+    File inputFile = new File(thisDirectory, filename);
+    Iterator<String> cpIterator = customPaths.iterator();
+    while (!inputFile.exists() && cpIterator.hasNext()) {
+      inputFile = new File(cpIterator.next(), filename);
+    }
+    
+    return inputFile;
+  }
+  
+  @Override
+  public FileSource relativeSource(String filename) {
+    return new CustomLessSource(customPaths, this, createRelativeFile(filename), null);
+  }
 }
 ````
