@@ -8,12 +8,7 @@ Three important methods:
 
 The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and to compile libraries imported as reference. The `equals` should return `true` if and only if two less source objects point to the same underlying less resource.
 
-Then you just have to use `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface to compile your sources.
-
-### Example - Customize Import Directory
-A common need is to specify a directory where LESS can find the files that we would like to import using. To achieve this, create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
-
-Using custom less source:
+Custom less source is used `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface:
 ````java
 //create demo less file and compiler
 File inputLessFile = createFile("sampleInput.less", "* { margin: 1 1 1 1; }");
@@ -25,6 +20,9 @@ CompilationResult compilationResult = compiler.compile(new CustomFileSource(inpu
 //print compiled css
 System.out.println(compilationResult.getCss());
 ````
+
+### Example - Customize Import Directory
+A common need is to specify a directory where LESS can find the files that we would like to import using. To achieve this, create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
 
 Either constructor or `relativeSource` method of the custom less source will contain something like this:
 ````
