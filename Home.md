@@ -14,6 +14,16 @@ Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master
 * be extended with [custom functions](Extending-Less-Language),
 * compress css output.
 
+The compiler can be customized in three different ways:
+* custom [less source](https://github.com/SomMeri/less4j/wiki/Customizing-Compiler) implementation can be used to 
+ * read sheets from unsupported places (database, other directories),
+ * set import file sources or search path by code,
+ * generate less files on the fly,
+ * ... .
+* [custom functions](https://github.com/SomMeri/less4j/wiki/Extending-Less-Language) are new functions written in java and available inside less files,
+* [embedded script](https://github.com/SomMeri/less4j/wiki/Extending-Less-Language#embedded-and-escaped-scripts) is code written directly inside less files and compiled by any JVM compatible compiler.     
+
+**Featured plugin**: [less4-javascript](https://github.com/SomMeri/less4j-javascript) plugin which adds embedded/escaped JavaScript support to less4j. 
 ## Css Compatibility
 Less compiler is expected to be compatible with standard css. We adopted some w3c css3 specification test cases in order to prove that it really is the case. These efforts are documented in [W3C CSS3 Specification Compatibility](https://github.com/SomMeri/less4j/wiki/W3C-CSS3-Specification-Compatibility) page.
 
