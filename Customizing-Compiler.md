@@ -1,5 +1,5 @@
 ## Less Source
-Less4j uses `LessSource` to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
+Less4j uses `LessSource` interface to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
 
 Three important methods:
 * `relativeSource` - get  referenced source,
