@@ -6,9 +6,9 @@ Three important methods:
 * `String getContent` - importing of css and less,
 * `byte[] getBytes()` - used from data-uri function - it encodes file content into base64.
 
-Then you just have to use `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface to compile your sources.
+The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and so is import as reference. Your custom LessSource should implement it `equals` and `hashCode`.
 
-*Note*:  The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and so is import as reference. Your custom LessSource should implement it `equals` and `hashCode`.
+Then you just have to use `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface to compile your sources.
 
 ### Example - Customize Import Directory
 A common need is to specify a directory where LESS can find the files that we would like to import using. To achieve this, create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
