@@ -34,8 +34,10 @@ public class CustomLessSource extends LessSource.FileSource {
 
   private final List<String> customPaths;
 
-  /* Skipped remaining constructors for better readability. They are the similar to those in 
-   * FileSource. The only difference is in first customPaths parameter. */
+  /* Skipped remaining constructors for better 
+   * readability. They are the similar to those in 
+   * FileSource. The only difference is in first 
+   * customPaths parameter. */
   public CustomLessSource(List<String> customPaths, FileSource parent, File inputFile, String charsetName) {
     super(parent, inputFile, charsetName);
     this.customPaths = customPaths;
