@@ -28,7 +28,7 @@ A common need is to add non-relative search paths for import statements. Search 
 #### Implementation
 Create new LessSource type which would search for files in both current directory and in custom non-relative paths. The easiest way to do it is to override build-in [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225).
 
-Custom less source differ from the `FileSource` in only one method:
+Custom less source overrides the `relativeSource` method. Overridden method searches for relative file in all `searchPaths`:
 ````java
 public class CustomLessSource extends LessSource.FileSource {
 
