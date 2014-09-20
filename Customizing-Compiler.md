@@ -25,7 +25,8 @@ System.out.println(compilationResult.getCss());
 ### Example - Customize Import Directory
 A common need is to add non-relative search paths for import statements. Search path is a directory with less files we would like to import e.g., functionality similar to less.js --include-path option.
 
-Create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
+#### Implementations
+Create new LessSource type which would search for files in both current directory and in custom non-relative paths. The easiest way to do it is to override [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225).
 
 Either constructor or `relativeSource` method of the custom less source will contain something like this:
 ````
