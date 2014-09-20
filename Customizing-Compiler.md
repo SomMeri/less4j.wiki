@@ -32,30 +32,30 @@ Custom less source differ from the `FileSource` in only one method:
 ````java
 public class CustomLessSource extends LessSource.FileSource {
 
-  private final List<String> customPaths;
+  private final List<String> searchPaths;
 
   /* Skipped remaining constructors for better 
    * readability. They are the similar to those in 
    * FileSource. The only difference is in first 
-   * customPaths parameter. */
-  public CustomLessSource(List<String> customPaths, FileSource parent, File inputFile, String charsetName) {
+   * searchPaths parameter. */
+  public CustomLessSource(List<String> searchPaths, FileSource parent, File inputFile, String charsetName) {
     super(parent, inputFile, charsetName);
-    this.customPaths = customPaths;
+    this.searchPaths= searchPaths;
   }
 
   /** 
-   * Find referenced file in current path or 
-   * custom path. Create new instance of 
+   * Find referenced file in current path or one of
+   * search paths. Create new instance of 
    * CustomLessSource. */
   @Override
   public FileSource relativeSource(String filename) {
     // use createRelativeFile method to find referenced file
-    return new CustomLessSource(customPaths, this, createRelativeFile(filename), null);
+    return new CustomLessSource(searchPaths, this, createRelativeFile(filename), null);
   }
 
   /**
    * Looks for relative in current directory. If not 
-   * found searches through all customPaths directories.  */
+   * found searches through all searchPaths directories.  */
   protected File createRelativeFile(String filename) {
     File thisFile = getInputFile();
     if (thisFile==null)
@@ -63,7 +63,7 @@ public class CustomLessSource extends LessSource.FileSource {
     
     File thisDirectory = thisFile.getParentFile();
     File inputFile = new File(thisDirectory, filename);
-    Iterator<String> cpIterator = customPaths.iterator();
+    Iterator<String> cpIterator = searchPaths.iterator();
     while (!inputFile.exists() && cpIterator.hasNext()) {
       inputFile = new File(cpIterator.next(), filename);
     }
