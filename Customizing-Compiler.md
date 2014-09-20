@@ -2,7 +2,7 @@
 Less4j uses `LessSource` interface to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
 
 Three important methods:
-* `relativeSource(relativePath)` - get less source referenced by `relativePath`,
+* `relativeSource(relativePath)` - get less source referenced by `relativePath` parameter,
 * `String getContent()` - importing of css and less,
 * `byte[] getBytes()` - returns file content in binary form.
 
@@ -25,7 +25,7 @@ System.out.println(compilationResult.getCss());
 ### Example - Customize Import Directory
 A common need is to add non-relative search paths for import statements. Search path is a directory with less files we would like to import e.g., functionality similar to less.js --include-path option.
 
-To achieve this, create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
+Create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
 
 Either constructor or `relativeSource` method of the custom less source will contain something like this:
 ````
