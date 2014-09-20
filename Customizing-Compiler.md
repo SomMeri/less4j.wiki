@@ -43,11 +43,15 @@ public class CustomLessSource extends LessSource.FileSource {
     this.customPaths = customPaths;
   }
 
+  /*  */
   @Override
   public FileSource relativeSource(String filename) {
+    // use createRelativeFile method to find referenced file
     return new CustomLessSource(customPaths, this, createRelativeFile(filename), null);
   }
 
+  /* Looks for relative in current directory. If not 
+   * found searches through all customPaths directories.  */
   protected File createRelativeFile(String filename) {
     File thisFile = getInputFile();
     if (thisFile==null)
