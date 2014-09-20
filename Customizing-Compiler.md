@@ -1,3 +1,4 @@
+## Less Source
 Less4j uses `LessSource` to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
 
 Three important methods:
@@ -9,7 +10,7 @@ Then you just have to use `CompilationResult compile(LessSource inputFile)` meth
 
 *Note*:  import-once feature uses `LessSource.equals` to check for multiple imports of the same file. If you are using it, your custom LessSource should implement it `equals` and `hashCode`.
 
-## Example - Customize Import Directory
+### Example - Customize Import Directory
 A common need is to specify a directory where LESS can find the files that we would like to import using. To achieve this, create new LessSource type (maybe from [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225)) which would search for files in both current directory and in custom non-relative paths. 
 
 Using custom less source:
