@@ -8,7 +8,7 @@ Three important methods:
 
 The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and to compile libraries imported as reference. The `equals` should return `true` if and only if two less source objects point to the same underlying less resource.
 
-Custom less source is used `CompilationResult compile(LessSource inputFile)` method of `LessCompiler` interface:
+Custom less source is used via `LessCompiler.compile(LessSource inputFile)` method:
 ````java
 //create demo less file and compiler
 File inputLessFile = createFile("sampleInput.less", "* { margin: 1 1 1 1; }");
