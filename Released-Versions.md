@@ -1,3 +1,8 @@
+## less4j-1.8.3
+* switched default encoding to utf-8,
+* less file source has new constructor to make it more extensible,
+* relative file source now inherits charset of its parent.
+
 ## less4j-1.8.2
 * Bugfix: last mixin call does not have to be followed by semicolon.
 
