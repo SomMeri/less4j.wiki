@@ -1,6 +1,6 @@
 ## less4j-1.8.4
 * support for `/deep/` combinator,
-* allowed `$` and `.` in expression identifiers (e.g. `$theme.headerBackgroundImage`),
+* allowed `$` and `.` in expression identifiers (e.g. `$aa.bb`),
 * allowed empty variables,
 * source files without mappable symbols are now added into source map files list. 
 
