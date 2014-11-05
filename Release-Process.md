@@ -17,6 +17,8 @@ Finish release in maven central:
 * Close the artifact.
 * Release the artifact.
 
+Note: if anything goes wrong, refer to [this](http://blog.iqandreas.com/git/how-to-move-tags/) for new tag fixing.
+
 ## 4. Tag Wiki
 * Download wiki `git clone https://github.com/SomMeri/less4j.wiki.git`.
 * Tag wiki `git tag less4j-<version>`.
