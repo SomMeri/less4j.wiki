@@ -1,3 +1,9 @@
+## less4j-1.8.4
+* support for `/deep/` combinator,
+* allowed `$` and `.` in expression identifiers (e.g. `$theme.headerBackgroundImage`),
+* allowed empty variables,
+* source files without mappable symbols are now added into source map files list. 
+
 ## less4j-1.8.3
 * switched default encoding to utf-8,
 * relative file source now inherits charset of its parent,
