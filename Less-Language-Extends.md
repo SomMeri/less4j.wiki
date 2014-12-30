@@ -10,10 +10,10 @@ pre:hover:extend(div pre) {
 Every page element that matches the `pre:hover` selector gains all declarations assigned to `div pre` selector. In that sense, extend brings inheritance into css.
 
 ## Syntax Overview
-The extend is either attached to a selector or placed into a ruleset. It looks like a pseudoclass with selector parameter optionally followed by the keyword `all`: 
+The extend is either attached to a selector or placed into a ruleset. It looks like a pseudoclass with one or more comma separated selector parameters. Each selector can be followed by optionally keyword `all`: 
 * `:extend(selector)` 
 * `:extend(selector all)`
-
+* `:extend(selector1 all, selector2)` 
 
 ### Attached to Selector
 Extend attached to a selector looks like an ordinary pseudoclass with selector as a parameter. A selector can contain multiple extend clauses, but it must end after the last one. 
@@ -382,3 +382,5 @@ compiles into:
 ```
 
 ## Combinations - TODO
+
+
