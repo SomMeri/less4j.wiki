@@ -1,3 +1,12 @@
+## less4j-1.8.5
+* underscore (`_`) is now allowed inside selectors, mixin names, etc,
+* `!important` can be used inside variable declarations,
+* extend supports multiple selectors as arguments,
+* the `transparent` css color name is interpreted as color, 
+* fixed import inline of css files,
+* fixed error returned by import inline on unavailable file,
+* fixed extend of rulesets nested inside media and supports imported by reference.
+
 ## less4j-1.8.4
 * support for `/deep/` combinator,
 * allowed `$` and `.` in expression identifiers (e.g. `$aa.bb`),
