@@ -149,7 +149,7 @@ compiles into:
 ```
 
 ## Optional
-The `optional` option is used if file to be imported may not exist. The compilation removes the import statement and does not generate `file does not exist` error message. The option is ignored if the file to be imported exists.
+The `optional` option is used if file to be imported may not exist. If that is the case, compilation removes the import statement and does not generate `file does not exist` error message. The option is ignored if the file to be imported exists.
 
 Main file:
 ```
