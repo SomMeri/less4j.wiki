@@ -31,6 +31,7 @@ Less supports following options:
 * `css` - treat the file as a CSS file, no matter what the file extension,
 * `reference` - use a Less file but do not output it,
 * `inline` - include the source file in the output but do not process it,
+* `optional` - ignore and do not generate error if file does not exist,
 * `once` - only include the file once (this is default behavior),
 * `multiple` - include the file multiple time.
 
@@ -144,6 +145,24 @@ compiles into:
 }
 .use-mixin {
   color: blue;
+}
+```
+
+## Optional
+The `optional` option is used if file to be imported may not exist. The compilation removes the import statement and does not generate `file does not exist` error message. The option is ignored if the file to be imported exists.
+
+Main file:
+```
+@import (options) "does-not-exist.less";
+.grass {
+  color: green;
+}
+```
+
+compiles into:
+```
+.grass {
+  color: green;
 }
 ```
 
