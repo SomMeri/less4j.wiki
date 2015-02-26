@@ -522,7 +522,7 @@ In addition, operators: '&gt;', '&gt;=', '=&lt;' and  '&lt;' comparison ignores 
 <pre><code>.mixin(@var) when (@var&lt;10%) {
 &nbsp;&nbsp;declare: percents;
 }
-.mixin(@var) when (@var<5px) {
+.mixin(@var) when (@var&lt;5px) {
 &nbsp;&nbsp;declare: pixels;
 }
 #tryNumber {
