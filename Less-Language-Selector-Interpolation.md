@@ -51,16 +51,17 @@ compiles into:
 </code></pre>
 
 ## Colors
-Named colors are converted into their hex values:
+Named colors keep their original form, but shorthand colors are converted into their hex values:
 <pre><code>@hexColor: #ff00ff;
+@shorthandColor: #f0f;
 @namedColor: green;
-Color @{hexColor} @{namedColor} {
+Color @{hexColor} @{namedColor} @{shorthandColor} {
   margin: 2 2 2 2;
 }
 </code></pre>
 
 compiles into:
-<pre><code>Color #ff00ff #008000 {
+<pre><code>Color #ff00ff green #ff00ff {
   margin: 2 2 2 2;
 }
 </code></pre>
