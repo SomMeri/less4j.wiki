@@ -57,7 +57,7 @@ Compiled result:
 </code></pre>
 
 ## Named and Shorthand Colors
-Shorthand colors are converted into their hex codes before being printed. Names keep their original form.
+Shorthand colors are converted into their hex codes before being printed. Named colors keep their original form.
 
 <pre><code>#nonString {
   @namedColor: green; 
