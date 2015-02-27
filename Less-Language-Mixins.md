@@ -747,6 +747,7 @@ Less has multiple built-in boolean functions able to determine value type. Use t
 List available of boolean functions:
 
 * iscolor,
+* isruleset,
 * iskeyword,
 * isnumber,
 * isstring,
