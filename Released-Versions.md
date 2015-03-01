@@ -1,3 +1,18 @@
+## less4j-1.8.6 (not released yet)
+* Improved error reporting. It shows line of code that caused the error and its surrounding lines.
+* Import supports `optional` option.
+* Added `isruleset` function. It returns true if parameter contains detached ruleset.
+* Data-uri function does not default to base64 on svg files, they are treated as text.
+* Equality ignores difference in color notation e.g. lima = #008800 = #080.
+* Color that was not manipulated keeps its form when printed into output.
+* The `%s` option of format function now allows colors.
+* Format function keeps quote types of its format parameter.
+* (bugfix) Import supports multiple options.
+* (bugfix) Data-uri function generates large data warning from length of encoded data.
+* (bugfix) Color names (red, blue) are allowed as names of indirectly referenced variables.
+* (bugfix) Parser failed when some special variable names were followed by space.
+* Less.js compatibility: Allows pointless comma `,` on the end of selector.
+
 ## less4j-1.8.5
 * underscore (`_`) is now allowed inside selectors, mixin names, etc,
 * `!important` can be used inside variable declarations,
