@@ -1,4 +1,4 @@
-## less4j-1.8.6 (not released yet)
+## less4j-1.8.6
 * Improved error reporting. Errors and warnings now display three lines of code which caused the problem.
 * Import has new `optional` option.
 * Added `isruleset` function. It returns true if parameter contains detached ruleset.
