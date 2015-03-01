@@ -5,7 +5,7 @@
 * Data-uri function does not default to base64 on svg files. Svg files are now are treated same way as other text files.
 * Equality ignores difference in color notation e.g. `lima` is equal to `#008800` and to `#080`.
 * Color that was not manipulated keeps its form when printed into output.
-* The `%s` option of format function now allows colors.
+* The `%s` option of format function allows also colors.
 * Format function keeps quote types of its format parameter.
 * (bugfix) Import supports multiple options.
 * (bugfix) Data-uri function generates large data warning from length of encoded data.
