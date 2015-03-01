@@ -1,6 +1,6 @@
 ## less4j-1.8.6 (not released yet)
-* Improved error reporting. It shows line of code that caused the error and its surrounding lines.
-* Import supports `optional` option.
+* Improved error reporting. Errors and warnings now display three lines of code which caused the problem.
+* Import has new `optional` option.
 * Added `isruleset` function. It returns true if parameter contains detached ruleset.
 * Data-uri function does not default to base64 on svg files, they are treated as text.
 * Equality ignores difference in color notation e.g. lima = #008800 = #080.
