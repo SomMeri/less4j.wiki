@@ -2,8 +2,8 @@
 * Improved error reporting. Errors and warnings now display three lines of code which caused the problem.
 * Import has new `optional` option.
 * Added `isruleset` function. It returns true if parameter contains detached ruleset.
-* Data-uri function does not default to base64 on svg files, they are treated as text.
-* Equality ignores difference in color notation e.g. lima = #008800 = #080.
+* Data-uri function does not default to base64 on svg files. Svg files are now are treated same way as other text files.
+* Equality ignores difference in color notation e.g. `lima` is equal to `#008800` and to `#080`.
 * Color that was not manipulated keeps its form when printed into output.
 * The `%s` option of format function now allows colors.
 * Format function keeps quote types of its format parameter.
