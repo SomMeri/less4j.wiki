@@ -7,10 +7,10 @@
 * Color that was not manipulated keeps its form when printed into output.
 * The `%s` option of format function allows also colors.
 * Format function keeps quote types of its format parameter.
-* (bugfix) Import supports multiple options.
-* (bugfix) Data-uri function generates large data warning from length of encoded data.
-* (bugfix) Color names (red, blue) are allowed as names of indirectly referenced variables.
-* (bugfix) Parser failed when some special variable names were followed by space.
+* Import supports multiple options.
+* Data-uri function generates large data warning from length of encoded data.
+* Color names (red, blue) are allowed as names of indirectly referenced variables.
+* Fixed parser failure on some special variable names followed by space.
 * Less.js compatibility: Allows pointless comma `,` on the end of selector.
 
 ## less4j-1.8.5
