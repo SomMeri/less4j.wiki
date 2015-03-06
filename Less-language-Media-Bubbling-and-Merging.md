@@ -1,8 +1,6 @@
-Conditional directives e.g. css `@at-rules` are used to define rules valid only on certain media types (`@media`), only if the browser implements certain features (`@supports`) or only if the page is located on specified url (`@document`). 
+Conditional directives e.g. css @at-rules are used to define rules valid only on certain media types (@media), only if the browser implements certain features (@supports) or only if the page is located on specified url (`@document`). 
 
-conditions under which their content applies.
-
-Css @media rule is used to define rulesets valid only on certain media types, for example only when printing document or on small screen. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
+For example, Css @media rule can be to define rulesets valid only when printing document or on small screen and ignored otherwise. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
 
 Less @media rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types.
 
