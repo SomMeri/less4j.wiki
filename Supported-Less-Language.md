@@ -226,11 +226,11 @@ Of course, style guards can be used in combination with mixins, nested rulesets 
 ## Directives Bubbling
 Css conditional directives @media, @supports and @document define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
 
-According to css specification, directives must be placed on style sheet top level or inside other directives. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
+According to css specification, directives must be placed on style sheet top level or inside other directives. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of directives and inside each one.
 
-Less @media rule can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
+Directives in less can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). They will "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
-In practice, media rule nested into rulesets "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
+Compiler interprets nested directives as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
 
 Simple example:
 
