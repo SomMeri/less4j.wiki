@@ -30,7 +30,7 @@ Nested directive will bubble on to of style sheet during the compilation and:
 * all encountered selectors will be copied into directives,
 * media nested directly into each other will merge their media queries.
 
-## Bubbling Through Selectors
+### Basic Bubbling
 As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are going to be applied to the same html elements as normally, but only if the conditions specified by directives are satisfied.
 
 Example input:
@@ -58,7 +58,8 @@ compiles into:
 }
 ````
 
-Nested directive can contain rulesets. This less file:
+### Ruleset Nested in Directive
+Nested directive can contain rulesets. The directive will bubble on top and selectors will be joined as usually. Following less:
 ````less
 #a {
   @media screen { 
@@ -82,6 +83,7 @@ compiles into:
 }
 ````
 
+### Directive Inside Directive
 Directives bubbling keeps their relative order. Following less: 
 ````less
 #a {
