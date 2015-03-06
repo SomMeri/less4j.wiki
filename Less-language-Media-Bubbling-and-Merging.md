@@ -1,4 +1,4 @@
-Conditional directives e.g. css at-rules are used to define rules valid only if specific conditions are met. The most common is media which is used to define rulesets valid only on some screen or media types. For example, it can define rulesets to be used only when printing document or on small screen and ignored otherwise. Css defines three conditional directives: @media, @supports and @document. 
+Conditional directives e.g. css at-rules are used to define rules valid only if specific conditions are met. Css defines three conditional directives: @media, @supports and @document. The most common is media which is used to define rulesets valid only on some media types. For example, it can make marts of stylesheet ignored unless the document is shown on small screen or when it is printed.
 
 Conditional directives must be placed on style sheet top level or inside other conditional directives. They are not allowed inside the rulesets. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
 
