@@ -26,10 +26,9 @@ With nested directives:
 }
 ````
 
-
-Nested media rules bubble on to of style sheet and:
-* copy all encountered selectors into their own bodies,
-* merge their own media queries with all media queries encountered on the way up.
+Nested directive will bubble on to of style sheet during the compilation and:
+* all encountered selectors will be copied into directives,
+* media nested directly into each other will merge their media queries.
 
 ## Bubbling Through Selectors
 As media rule "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
