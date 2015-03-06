@@ -223,10 +223,12 @@ compiles into:
 
 Of course, style guards can be used in combination with mixins, nested rulesets and all other less language features. There is only one limitation: only single selector styles can have guards.
 
-## Media Bubbling and Merging
-Css @media rule is used to define rulesets valid only on certain media types, for example only when printing document or on small screen. According to css specification, @media rule must be placed on style sheet top level. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
+## Directives Bubbling
+Css conditional directives @media, @supports and @document define a condition under which css rules inside them apply. For example, they allow you to define a part of stylesheet that applies only when printing document or on small screen. According to css specification, directives must be placed on style sheet top level or inside other directives. 
 
-Less @media rule can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Media-Bubbling-and-Merging). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
+So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of media and inside each different media type.
+
+Less @media rule can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
 
 In practice, media rule nested into rulesets "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
@@ -284,6 +286,9 @@ compiled css:
         margin: 2;
       }
     }
+
+## Media Merging
+TODO 
 
 ## Import
 Less [import statements](https://github.com/SomMeri/less4j/wiki/Less-Language-Import) are able to import both css and less style sheets. However, imported css and less files are treated differently. While the compiler does not modify css import statements and outputs them as they were written, less import statements are processed. All mixins, namespaces, variables and anything else defined in imported less files are available to be used in importing sheet.
