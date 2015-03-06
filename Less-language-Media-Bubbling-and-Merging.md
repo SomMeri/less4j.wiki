@@ -58,7 +58,7 @@ compiles into:
 }
 ````
 
-It is also possible to nest rulesets inside the directive:
+Nested directive can contain rulesets. This less file:
 ````less
 #a {
   @media screen { 
@@ -70,7 +70,7 @@ It is also possible to nest rulesets inside the directive:
 }
 ````
 
-nested rulesets are combined as usually: 
+compiles into: 
 ````less
 #a {
   color: blue;
@@ -78,6 +78,36 @@ nested rulesets are combined as usually:
 @media screen {
   #a nested {
     color: green;
+  }
+}
+````
+
+If nested directive can also contain other directives. 
+````less
+#a {
+  @media screen { 
+    nested {
+      @supports (transform-origin: 5% 5%) {
+        color: green;
+        transform-origin: 5% 5%;
+      }
+    }
+  }
+  color: blue;
+}
+````
+
+compiles into:
+````less
+#a {
+  color: blue;
+}
+@media screen {
+  @supports (transform-origin: 5% 5%) {
+    #a nested {
+      color: green;
+      transform-origin: 5% 5%;
+    }
   }
 }
 ````
