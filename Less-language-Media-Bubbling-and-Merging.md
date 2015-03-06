@@ -2,7 +2,7 @@ Conditional directives e.g. css at-rules are used to define rules valid only if 
 
 Conditional directives must be placed on style sheet top level or inside other conditional directives. They are not allowed inside the rulesets. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of directives and inside each one.
 
-Example: the selector must be maintained on two places:
+Example of selector that must be maintained on two places:
 ````less
 .complicated .selector { //place 1
   margin: 4 4 4 4;
