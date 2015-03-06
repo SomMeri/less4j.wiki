@@ -2,13 +2,13 @@ Conditional directives e.g. css at-rules are used to define rules valid only if 
 
 Conditional directives must be placed on style sheet top level or inside other conditional directives. They are not allowed inside the rulesets. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of directives and inside each one.
 
-Example: the `.complicated .selector` selector must be maintained on two places:
-````
-.complicated .selector {
+Example: the selector must be maintained on two places:
+````less
+.complicated .selector { //place 1
   margin: 4 4 4 4;
 }
 @media print {
-  .complicated .selector {
+  .complicated .selector {//place 2
     margin: 0 0 0 0;
   }
 }
@@ -17,7 +17,7 @@ Example: the `.complicated .selector` selector must be maintained on two places:
 Conditional directives in Less rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types.
 
 With nested directives:
-````
+````less
 .complicated .selector {
   margin: 4 4 4 4;
   @media print {
