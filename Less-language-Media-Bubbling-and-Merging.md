@@ -82,7 +82,7 @@ compiles into:
 }
 ````
 
-If nested directive can also contain other directives. 
+Directives bubbling keeps their relative order. Following less: 
 ````less
 #a {
   @media screen { 
