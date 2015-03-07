@@ -137,6 +137,35 @@ The default function is assumed to have the same value for all matched namespace
 }
 ````
 
+## Parametrized Mixins as Namespaces
+Mixins with with mandatory parameters can not be used as a namespaces. Mixins can be used as namespaces only if all their parameters are optional. Following less:
+````less
+#namespace(@variable) { // mandatory parameter - can not be used as namespace
+  .mixin() { mandatory: parameter;  }
+}
+@go: true;
+#namespace(...) when (@go){ // ok
+  .mixin() { works: works;  }
+}
+#namespace(@variable: default) when (@go){ // ok - parameter is optional
+  .mixin() { optional: optional;  }
+}
+#namespace(...) when not(@go){  // false guard - can not be used as namespace
+  .mixin() { guard: false;  }
+}
+.use {
+  #namespace > .mixin();
+}
+````
+
+compiles into:
+````
+.use {
+  works: works;
+  optional: optional;
+}
+````
+
 ## Scoping
 The last thing we need to deal with is scoping. You have to understand two things in order to properly use namespaces:
  - Which variables and mixins are available inside the namespace.
