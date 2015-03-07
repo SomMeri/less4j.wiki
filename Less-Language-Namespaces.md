@@ -138,7 +138,9 @@ The default function is assumed to have the same value for all matched namespace
 ````
 
 ## Parametrized Mixins as Namespaces
-Mixins with with mandatory parameters can not be used as a namespaces. Mixins can be used as namespaces only if all their parameters are optional. Following less:
+Mixins with with mandatory parameters can not be used as a namespaces. Mixins can be used as namespaces only if all their parameters are optional. 
+
+Next less demonstrates parametrized and guarded mixins used as namespaces:
 ````less
 #namespace(@variable) { // mandatory parameter - can not be used as namespace
   .mixin() { mandatory: parameter;  }
