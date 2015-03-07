@@ -237,7 +237,7 @@ Directives in less can be [nested into rulesets, mixins or any other less struct
       }
     }
 
-Compiler converts nested directives into equivalent css conditional structure. The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
+Compiler converts nested directives into equivalent css conditional structure. Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives. 
 
 Compiled css:
 
