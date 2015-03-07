@@ -14,7 +14,7 @@ Example of selector that must be maintained on two places:
 }
 ````
 
-Conditional directives in Less rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types.
+Conditional directives in Less rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as nested exceptions and converts them into equivalent css. Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives.
 
 With nested directives - compiles into the above css:
 ````less
