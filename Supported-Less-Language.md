@@ -228,9 +228,7 @@ Css specification states that conditional directives @media, @supports and @docu
 
 Directives in less can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). They will "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media are going to be applied to the same html elements as normally, but only if their media queries are satisfied.
 
-Compiler interprets nested directives as "make exception for this kind of media". The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
-
-Simple example:
+@media directive inside ruleset:
 
     .wish-list { 
       padding: 4;
@@ -239,7 +237,9 @@ Simple example:
       }
     }
 
-compiled css:
+Compiler converts nested directives into equivalent css conditional structure. The advantage is simple: you do not have to maintain the same rulesets and selectors structures inside multiple media types. 
+
+Compiled css:
 
     // wish list styles on desktop or anything else that is not mobile are not affected
     .wish-list { 
