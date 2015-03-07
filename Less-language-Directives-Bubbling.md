@@ -1,10 +1,6 @@
-Css conditional directives @media, @supports and @document define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
+Css conditional directives [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document) define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
 
-
-
-Conditional directives e.g. css at-rules are used to define rules valid only if specific conditions are met. Css defines three conditional directives: @media, @supports and @document. The most common is media which is used to define rulesets valid only on some media types. For example, it can make marts of stylesheet ignored unless the document is shown on small screen or when it is printed.
-
-According to css specification, conditional directives must be placed on style sheet top level or inside other conditional directives. They are not allowed inside the rulesets. So, if you use complicated selectors structures, you have to maintain them on multiple places: outside of directives and inside each one.
+Css specification states that conditional directives @media, @supports and @document must be placed on style sheet top level or inside other directives. Therefore, if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one.
 
 Example of selector that must be maintained on two places:
 ````less
