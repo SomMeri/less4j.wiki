@@ -117,6 +117,26 @@ compiles into:
       height: 10px;
     }
 
+## Guards on Namespaces
+A namespace can have a guard. Guards are conditions specified after selector and use the same syntax as [mixin guards](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards). The style will used only if guard condition returns true.
+
+Following two namespaced mixins are matched exactly the same way:
+````less
+#sp_1() when (default()) {
+  .mixin() { /* */ }
+}
+#sp_1()  {
+  .mixin() when (default()) { /* */ }
+}
+````
+
+The default function is assumed to have the same value for all matched namespaces. The mixin is never evaluated, one guard is guaranteed to be false:
+````less
+#sp_1() when (default()) {
+  .mixin() when not(default()) { /* */ }
+}
+````
+
 ## Scoping
 The last thing we need to deal with is scoping. You have to understand two things in order to properly use namespaces:
  - Which variables and mixins are available inside the namespace.
@@ -270,4 +290,3 @@ SyntaxError: .nested is undefined in test.less on line 7, column 3:
 7   #abc2 > .dependency();
 8 }
 ````
-
