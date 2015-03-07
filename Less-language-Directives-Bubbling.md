@@ -26,10 +26,6 @@ With nested directives - compiles into the above css:
 }
 ````
 
-Nested directive will bubble on to of style sheet during the compilation and:
-* all encountered selectors will be copied into directives,
-* media nested directly into each other will merge their media queries.
-
 ### Basic Bubbling
 As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are going to be applied to the same html elements as normally, but only if the conditions specified by directives are satisfied.
 
