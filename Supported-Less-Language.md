@@ -230,7 +230,7 @@ Css specification states that directives like @font-face, @media or @supports mu
 
     .wish-list { 
       padding: 4;
-      @font-face {
+      @font-face { 
         src: made-up-url;
       }
     }
