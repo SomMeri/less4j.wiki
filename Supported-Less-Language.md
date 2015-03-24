@@ -240,7 +240,7 @@ Nested directives are "bubbled up" on top of stylesheet during compilation. Cond
       }
     }
 
-Both font-face and media directives are removed from `.wish-list` ruleset and placed on top of stylesheet behind it. In addition, the `.wish-list` selector is copied inside the media directive. 
+Both font-face and media directives are removed from `.wish-list` ruleset and placed on top of stylesheet behind it. The `.wish-list` selector is also copied inside the media directive. 
 
 Compiled css:
 
@@ -257,6 +257,8 @@ Compiled css:
     @font-face { // selectors were not into the font-face clause
       src: made-up-url;
     }
+
+Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives.
 
 ## Media Merging
 [Media merging](https://github.com/SomMeri/less4j/wiki/Less-language-Media-Merging) happens when the compiler encounters media nested directly into another media. Whatever is written inside nested media is applied only if both inner and outer media queries are satisfied. It is very similar to rulesets nesting: outer media is compiled as usually, nested media make no difference to it. Inner media queries are combined with outer media queries. 
