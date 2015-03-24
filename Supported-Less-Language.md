@@ -226,6 +226,25 @@ Of course, style guards can be used in combination with mixins, nested rulesets 
 ## Directives Bubbling
 Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Therefore, all less style sheet directives float or "bubble up" on top during compilation.
 
+@font-face directives will bubble up:
+
+    .wish-list { 
+      padding: 4;
+      @font-face {
+        src: made-up-url;
+      }
+    }
+
+Compiled css:
+
+    .wish-list { 
+      padding: 4;
+    }
+    @font-face { // font face bubbled up unchanged
+      src: made-up-url;
+    }
+
+
 That complicates especially maintenance of conditional directives e.g. @media, @document and @supports, because selectors structures are forced to be on multiple places: outside of directives and inside each one.
 
 Conditional directives in less can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). They will "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
