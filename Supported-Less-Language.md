@@ -224,7 +224,11 @@ compiles into:
 Of course, style guards can be used in combination with mixins, nested rulesets and all other less language features. There is only one limitation: only single selector styles can have guards.
 
 ## Directives Bubbling
-Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Therefore, all less style sheet directives float or "bubble up" on top during compilation.
+Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Less allows them [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling) and they will float or "bubble" up on top during compilation.
+
+The bubbling algorithm depends on whether the directive is conditional or no. 
+
+e.g. @media, @document and @supports 
 
 @font-face directives will bubble up:
 
