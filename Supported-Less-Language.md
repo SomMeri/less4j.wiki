@@ -229,34 +229,38 @@ Css specification states that directives like `@font-face`, `@media` or `@suppor
 Nested directives are "bubbled up" on top of stylesheet during compilation. Conditional directives e.g., `@media`, `@documents` and `@supports` also collect all selectors encountered on the way up and copy them inside them-self. Non-conditional directives are bubbled up without changes. 
 
 @media and @font-face directives inside ruleset:
-
-    .wish-list { 
-      padding: 4;
-      @media mobile { // mobile version uses smaller padding
-        padding: 2;
-      }
-      @font-face {
-        src: made-up-url;
-      }
-    }
+````less
+.wish-list { 
+  padding: 4;
+  @media mobile { // mobile version uses smaller padding
+    padding: 2;
+  }
+  @font-face {
+    src: made-up-url;
+  }
+}
+````
 
 Both font-face and media directives are removed from `.wish-list` ruleset and placed on top of stylesheet behind it. The `.wish-list` selector is also copied inside the media directive. 
 
 Compiled css:
-
-    // wish list styles on desktop or anything else that is not mobile are not affected
-    .wish-list { 
-      padding: 4;
-    }
-    // wish list styles on mobile use special styles
-    @media mobile { 
-      .wish-list { // selectors encountered on the way up have been copied into the media clause
-        padding: 2;
-      }
-    }
-    @font-face { // selectors were not into the font-face clause
-      src: made-up-url;
-    }
+````css
+// wish list styles on desktop or anything else that is not mobile are not affected
+.wish-list { 
+  padding: 4;
+}
+// wish list styles on mobile use special styles
+@media mobile {
+  // selectors encountered on the way up have been 
+  // copied into the media clause 
+  .wish-list { 
+    padding: 2;
+  }
+}
+@font-face { // selectors were not into the font-face clause
+  src: made-up-url;
+}
+````
 
 Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives.
 
