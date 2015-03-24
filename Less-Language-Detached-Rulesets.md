@@ -111,7 +111,7 @@ compiles into:
 
 Detached ruleset as default parameter:
 ````
-.mixin(@parameter: {default: default;}) { // syntax error: detached ruleset as default value
+.mixin(@parameter: {default: default;}) {
   @parameter();
 }
 ````
