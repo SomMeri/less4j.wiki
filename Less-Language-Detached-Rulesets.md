@@ -109,7 +109,7 @@ compiles into:
 }
 ````
 
-Note: detached ruleset can not be used as parameter default. This limitation is present only in less.js, less4j supports it. Following is NOT allowed in less.js:
+Detached ruleset as default parameter:
 ````
 .mixin(@parameter: {default: default;}) { // syntax error: detached ruleset as default value
   @parameter();
