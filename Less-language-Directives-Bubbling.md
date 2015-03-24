@@ -2,6 +2,10 @@ Css conditional directives [@media](https://developer.mozilla.org/en-US/docs/Web
 
 Css specification states that conditional directives @media, @supports and @document must be placed on style sheet top level or inside other directives. Therefore, if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one.
 
+Non-conditional directives such as @font-face or @keyframes bubble up too, however, they do not collect selectors on the way up.
+
+
+
 Example of selector that must be maintained on two places:
 ````less
 .complicated .selector { //place 1
