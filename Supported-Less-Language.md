@@ -228,7 +228,7 @@ Css specification states that directives like `@font-face`, `@media` or `@suppor
 
 Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or not. There are three conditional directives `@media`, `@documents` and `@supports`, anything else is considered non-conditional:
 * Non-conditional directives are bubbled up without changes. 
-* Conditional directives collect all selectors encountered on the way up and copy them inside itself. 
+* Conditional directives collect all selectors encountered on the way up and copy them inside them-self. 
 
 @media and @font-face directives inside ruleset:
 
