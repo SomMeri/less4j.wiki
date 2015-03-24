@@ -226,9 +226,11 @@ Of course, style guards can be used in combination with mixins, nested rulesets 
 ## Directives Bubbling
 Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Less allows them to be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling), so you can define font inside the mixin that is using it.
 
- and compilation process "bubble" up on top during compilation.
+Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or no. Conditional directives e.g. @media @documents and @supports collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
 
-The bubbling algorithm depends on whether the directive is conditional or no. 
+
+
+
 
 e.g. @media, @document and @supports 
 
