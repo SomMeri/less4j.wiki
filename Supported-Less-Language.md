@@ -224,9 +224,13 @@ compiles into:
 Of course, style guards can be used in combination with mixins, nested rulesets and all other less language features. There is only one limitation: only single selector styles can have guards.
 
 ## Directives Bubbling
-Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Less allows them to be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling), so you can define font inside the mixin that is using it.
+Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Less allows them to be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling), so you can:
+* define font inside the mixin that is using it,
+* use conditional directives @media @documents and @supports without having to maintain selectors structures on multiple places: outside of directives and inside each one.
 
-Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or no. Conditional directives e.g. @media @documents and @supports collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
+Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or not. Non-conditional directives, for example @font-face or @keyframes, are bubbled up without changes.
+
+Conditional directives e.g. @media @documents and @supports collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
 
 
 
