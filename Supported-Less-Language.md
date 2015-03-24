@@ -240,7 +240,9 @@ Nested directives are "bubbled up" on top of stylesheet during compilation. The 
       }
     }
 
-Compiler converts nested directives into equivalent css conditional structure. Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives. Font-face is not conditional directive and will bubble up without changes.
+Both font-face and media directives are removed from `.wish-list` ruleset and placed on top of stylesheet behind it.
+
+Compiler interprets nested media as 'if' condition and it copies selectrs equivalent css conditional structure. Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives. Font-face is not conditional directive and will bubble up without changes.
 
 Compiled css:
 
