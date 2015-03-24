@@ -226,42 +226,9 @@ Of course, style guards can be used in combination with mixins, nested rulesets 
 ## Directives Bubbling
 Css specification states that directives like @font-face, @media or @supports must be placed on style sheet top level or inside other directives. Less allows them to be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling).
 
-That has two advantages:
-* you can define font inside the mixin that is using it,
-* use conditional directives @media @documents and @supports without having to maintain selectors structures on multiple places: outside of directives and inside each one.
-
-Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or not. Non-conditional directives, for example @font-face or @keyframes, are bubbled up without changes.
-
-Conditional directives e.g. @media @documents and @supports collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
-
-
-
-
-
-e.g. @media, @document and @supports 
-
-@font-face directives will bubble up:
-
-    .wish-list { 
-      padding: 4;
-      @font-face { 
-        src: made-up-url;
-      }
-    }
-
-Compiled css:
-
-    .wish-list { 
-      padding: 4;
-    }
-    @font-face { // font face bubbled up unchanged
-      src: made-up-url;
-    }
-
-
-That complicates especially maintenance of conditional directives e.g. @media, @document and @supports, because selectors structures are forced to be on multiple places: outside of directives and inside each one.
-
-Conditional directives in less can be [nested into rulesets, mixins or any other less structures](https://github.com/SomMeri/less4j/wiki/Less-language-Directives-Bubbling). They will "bubble" on top of style sheet, collects all selectors encountered on the way up and copy them inside itself. As a result, all declarations written inside nested media will be applied to the same html elements as normally, but only if their media queries are satisfied.
+Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling algorithm depends on whether the directive is conditional or not:
+* Non-conditional directives, for example @font-face or @keyframes, are bubbled up without changes. Therefore, you can define font inside the mixin that is using it.
+* Conditional directives e.g. @media @documents and @supports collects all selectors encountered on the way up and copy them inside itself. Therefore, you do not have to maintain multiple selectors structures: outside of directives and inside each one.
 
 @media and @font-face directives inside ruleset:
 
