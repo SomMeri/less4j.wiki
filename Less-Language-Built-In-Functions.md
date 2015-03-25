@@ -620,17 +620,21 @@ The default function `default()` can be used only inside mixin guards. It is doc
 # Color functions
 
 ### svg-gradient
-Svg-gradient function generates multi-stop svg gradients. It must have at least three parameters. First parameter specifies gradient type and direction and remaining parameters list colors and their positions. The position of first and last specified color are optional, remaining colors must have positions specified.
+Svg-gradient function generates multi-stop svg gradients. First parameter specifies gradient type and direction and remaining parameters list colors and their positions. The position of first and last specified color are optional, remaining colors must have positions specified.
 
 The direction must be one of `to bottom`, `to right`, `to bottom right`, `to top right`, `ellipse` or `ellipse at center`. The direction can be specified as both escaped value and space separated list of words.
 
-Parameters:
+Parameters variant 1:
 * `escaped value` or `list of identifiers`: direction
 * `color [percentage]` pair: first color and its relative position (position is optional)
 * `color percent` pair: (optional) second color and its relative position
 * ...
 * `color percent` pair: (optional) n-th color and its relative position
 * `color [percentage]` pair: last color and its relative position (position is optional)
+
+Parameters variant 2:
+* `escaped value` or `list of identifiers`: direction
+* `list` pair: all colors and their positions
 
 Returns: `url` with base64 encoded svg gradient.
 
@@ -641,7 +645,16 @@ div {
 }
 ````
 
-results in:
+equivalent example:
+````
+div {
+  @list: red, green 30%, blue;
+  background-image: svg-gradient(to right, @list);
+}
+````
+
+
+both results in:
 ````
 div {
   background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxIDEiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmMDAwMCIvPjxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMDA4MDAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDAwMGZmIi8+PC9saW5lYXJHcmFkaWVudD48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSJ1cmwoI2dyYWRpZW50KSIgLz48L3N2Zz4=')
