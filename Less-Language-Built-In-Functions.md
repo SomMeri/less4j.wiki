@@ -626,9 +626,13 @@ The direction must be one of `to bottom`, `to right`, `to bottom right`, `to top
 * escaped value e.g. `~"to bottom"`, 
 * space separated list of words e.g. `to bottom`.
 
-The function accepts variable number of arguments. If there are only two of them, the second argument must be a list of color stops. If there are three or more arguments, then each color stop is passed TODO
+The direction must be followed by two or more color stops. They can be supplied either inside a list or you can specify each color stops in separate argument. 
 
-Parameters variant 1:
+Parameters - colors stops in list:
+* `escaped value` or `list of identifiers`: direction
+* `list` pair: all colors and their positions in list
+
+Parameters - each color stop is in separate parameter:
 * `escaped value` or `list of identifiers`: direction
 * `color [percentage]` pair: first color and its relative position (position is optional)
 * `color percent` pair: (optional) second color and its relative position
@@ -636,24 +640,20 @@ Parameters variant 1:
 * `color percent` pair: (optional) n-th color and its relative position
 * `color [percentage]` pair: last color and its relative position (position is optional)
 
-Parameters variant 2:
-* `escaped value` or `list of identifiers`: direction
-* `list` pair: all colors and their positions in list
-
 Returns: `url` with base64 encoded svg gradient.
 
-Example:
-````
-div {
-  background-image: svg-gradient(to right, red, green 30%, blue);
-}
-````
-
-equivalent example:
+Example - colors stops in list:
 ````
 div {
   @list: red, green 30%, blue;
   background-image: svg-gradient(to right, @list);
+}
+````
+
+equivalent  - each color stop is in separate parameter:
+````
+div {
+  background-image: svg-gradient(to right, red, green 30%, blue);
 }
 ````
 
