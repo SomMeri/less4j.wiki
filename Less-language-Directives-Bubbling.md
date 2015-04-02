@@ -51,7 +51,7 @@ Example of selector that must be maintained on two places:
 }
 ````
 
-Conditional directives in Less can be nested and compiler converts them into equivalent css. As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are going to be applied to the same html elements as normally, but only if the conditions specified by directives are satisfied. Therefore, you do not have to maintain the same rulesets and selectors structures inside multiple directives.
+Conditional directives in Less can be nested and compiler converts them into equivalent css. As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are applied to the same html elements as normally, but only if the conditions specified by directives are satisfied. 
 
 Following less compiles into above css:
 ````less
