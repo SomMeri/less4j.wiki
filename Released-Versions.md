@@ -1,5 +1,5 @@
 ## less4j-1.9.1
-* Relative mode added to darken, lighten, saturate, desaturate, fadein and fadeout functions.
+* Darken, lighten, saturate, desaturate, fadein and fadeout functions can work in both absolute and relative modes.
 * Svg-gradient accepts list of colors as parameter.
 * Non-breaking space unicode character  (U+00A0) is treated as whitespace.
 * Detached rulesets used as mixin argument defaults do not generate warning.
