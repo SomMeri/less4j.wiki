@@ -37,7 +37,9 @@ compiles into:
 ## Conditional Directives
 Conditional directives e.g., [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document), define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
 
-They have to be placed on top of stylesheet too, so if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one. Example of selector that must be maintained on two places:
+They have to be placed on top of stylesheet too, so if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one. 
+
+Example of selector that must be maintained on two places:
 ````less
 .complicated .selector { //place 1
   margin: 4 4 4 4;
@@ -49,9 +51,9 @@ They have to be placed on top of stylesheet too, so if the stylesheet contains c
 }
 ````
 
-Conditional directives in Less rule can be nested into rulesets, mixins or any other less structures. Compiler interprets nested media as nested exceptions and converts them into equivalent css. Therefore you do not have to maintain the same rulesets and selectors structures inside multiple directives.
+Conditional directives in Less can be nested and compiler converts them into equivalent css. As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are going to be applied to the same html elements as normally, but only if the conditions specified by directives are satisfied. Therefore, you do not have to maintain the same rulesets and selectors structures inside multiple directives.
 
-With nested directives - compiles into the above css:
+Following less compiles into above css:
 ````less
 .complicated .selector {
   margin: 4 4 4 4;
