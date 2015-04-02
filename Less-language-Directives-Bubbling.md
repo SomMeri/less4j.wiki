@@ -1,8 +1,8 @@
 Css stylesheet directives like @font-face, @media or @supports must normally be placed on style sheet top level or inside other directives. Less allows them also to be nested into rulesets, mixins or any other less structure.
 
 Css contains two kinds of directives:
-* conditional directives e.g. [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document],
-* non-conditional directives e.g. anything else.
+* conditional directives e.g., [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document),
+* non-conditional directives e.g., anything else.
 
 Both conditional and non-conditional directives "bubble up" on top of stylesheet during compilation, however they do it in two different ways.
 
