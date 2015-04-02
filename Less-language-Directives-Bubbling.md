@@ -6,9 +6,10 @@ Css contains two kinds of directives:
 
 Both conditional and non-conditional directives "bubble up" on top of stylesheet during compilation, however they do it in two different ways.
 
+## Non-Conditional Directives
+
 ## Conditional Directives
 
-## Non-Conditional Directives
 
 Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling is different 
 
