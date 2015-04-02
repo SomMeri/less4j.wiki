@@ -1,5 +1,5 @@
 ## less4j-1.10.0
-* Enabled directives bubbling for all css directives.
+* Enabled bubbling for all css directives (at-rules).
 * Namespaces now allow guards. 
 * Mixins with parameters are not used as namespaces.
 * Darken, lighten, saturate, desaturate, fadein and fadeout functions can work in both absolute and relative modes.
