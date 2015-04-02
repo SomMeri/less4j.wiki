@@ -88,7 +88,7 @@ compiles into:
 }
 ````
 
-#### Directive Inside Directive
+## Directive Inside Directive
 Directives bubbling keeps their relative order. Following less: 
 ````less
 #a {
