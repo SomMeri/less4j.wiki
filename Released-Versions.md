@@ -1,7 +1,12 @@
-## less4j-1.9.1
+## less4j-1.10.0
+* Enabled directives bubbling for all css directives.
+* Namespaces now allow guards. 
+* Mixins with parameters are not used as namespaces.
 * Darken, lighten, saturate, desaturate, fadein and fadeout functions can work in both absolute and relative modes.
 * Svg-gradient accepts list of colors as parameter.
+* Fixed scope issues that caused mixins looping to fail.
 * Non-breaking space unicode character  (U+00A0) is treated as whitespace.
+* Declaration values now allow slash, so ie hack `0\9` is now possible.
 * Detached rulesets used as mixin argument defaults do not generate warning.
 
 ## less4j-1.9.0
