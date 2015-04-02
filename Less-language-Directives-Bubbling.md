@@ -35,9 +35,9 @@ compiles into:
 ````
 
 ## Conditional Directives
-ia), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document) define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
+Conditional directives e.g., [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document), define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
 
-Css specification states that conditional directives @media, @supports and @document must be placed on style sheet top level or inside other directives. Therefore, if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one.
+Since they have to be placed on top of stylesheet, if the stylesheet contains complicated selectors structures, they have to be maintained on multiple places: outside of directives and inside each one.
 
 Example of selector that must be maintained on two places:
 ````less
