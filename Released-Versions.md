@@ -1,3 +1,9 @@
+## less4j-1.9.1
+* Relative mode added to darken, lighten, saturate, desaturate, fadein and fadeout functions.
+* Svg-gradient accepts list of colors as parameter.
+* Non-breaking space unicode character  (U+00A0) is treated as whitespace.
+* Detached rulesets used as mixin argument defaults do not generate warning.
+
 ## less4j-1.9.0
 * Improved error reporting. Errors and warnings now display three lines of code which caused the problem.
 * Import has new `optional` option.
