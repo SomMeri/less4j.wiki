@@ -6,6 +6,10 @@ Css contains two kinds of directives:
 
 Both conditional and non-conditional directives "bubble up" on top of stylesheet during compilation, however they do it in two different ways.
 
+## Conditional Directives
+
+## Non-Conditional Directives
+
 Nested directives are "bubbled up" on top of stylesheet during compilation. The bubbling is different 
 
 Css conditional directives [@media](https://developer.mozilla.org/en-US/docs/Web/CSS/@media), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports) and [@document](https://developer.mozilla.org/en-US/docs/Web/CSS/@document) define a condition under which css rules inside them apply. They are useful when you need changes in layout or colors for printing, small screen or device type. 
