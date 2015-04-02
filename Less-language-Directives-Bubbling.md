@@ -63,34 +63,6 @@ Following less compiles into above css:
 }
 ````
 
-#### Basic Bubbling
-As directive "bubble" on top of style sheet, it collects all encountered selectors and copies them into its own body. As a result, all declarations written inside it are going to be applied to the same html elements as normally, but only if the conditions specified by directives are satisfied.
-
-Example input:
-````less
-#a {
-  color: blue;
-  padding: 2 2 2 2;
-  // printed document should be rendered differently - it should not be colored
-  @media print { 
-    color: black;
-  }
-}
-````
-
-compiles into:
-````less
-#a {
-  color: blue;
-  padding: 2 2 2 2;
-}
-@media print { // all is good except the color
-  #a {
-    color: black;
-  }
-}
-````
-
 #### Ruleset Nested in Directive
 Nested directive can contain rulesets. The directive will bubble on top and selectors will be joined as usually. Following less:
 ````less
