@@ -7,6 +7,32 @@ Css contains two kinds of directives:
 Both conditional and non-conditional directives "bubble up" on top of stylesheet during compilation, however they do it in two different ways.
 
 ## Non-Conditional Directives
+Non-conditional directives such as `font-face` or `keyframes` are removed from rulesets they are in and 
+
+Example input:
+````less
+#a {
+  color: blue;
+  // printed document should be rendered differently - it should not be colored
+  @font-face {
+    src: made-up-url;
+  }
+  padding: 2 2 2 2;
+}
+````
+
+compiles into:
+````less
+#a {
+  color: blue;
+}
+@font-face {
+  src: made-up-url;
+}
+#a {
+  padding: 2 2 2 2;
+}
+````
 
 ## Conditional Directives
 
