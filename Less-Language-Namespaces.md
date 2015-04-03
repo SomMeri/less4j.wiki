@@ -118,22 +118,22 @@ compiles into:
     }
 
 ## Guards on Namespaces
-A namespace can have a guard. Guards are conditions specified after selector and use the same syntax as [mixin guards](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards). The style will used only if guard condition returns true.
-
-Following two namespaced mixins are matched exactly the same way:
+If namespace have a [guard](https://github.com/SomMeri/less4j/wiki/Less-Language-Mixins#guards), mixins defined by it are used only if guard condition returns true. Namespace guard is evaluated exactly the same way as guard on mixin, so next two mixins work the same way:
 ````less
-#sp_1() when (default()) {
+#sp_1 when (default()) {
   .mixin() { /* */ }
 }
-#sp_1()  {
+#sp_1  {
   .mixin() when (default()) { /* */ }
 }
 ````
 
-The default function is assumed to have the same value for all matched namespaces. The mixin is never evaluated, one guard is guaranteed to be false:
+The default function is assumed to have the same value for all nested namespaces and mixin. Following mixin is never evaluated, one of its guards is guaranteed to be false
 ````less
-#sp_1() when (default()) {
-  .mixin() when not(default()) { /* */ }
+#sp_1 when (default()) {
+  #sp_2 when (default()) {
+    .mixin() when not(default()) { /* */ }
+  }
 }
 ````
 
