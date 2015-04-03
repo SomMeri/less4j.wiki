@@ -13,7 +13,6 @@ Example input:
 ````less
 #a {
   color: blue;
-  // printed document should be rendered differently - it should not be colored
   @font-face {
     src: made-up-url;
   }
