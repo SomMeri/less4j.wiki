@@ -1,3 +1,7 @@
+## less4j-1.11.0
+* Fixed OutOfMemory error when compiling heavy sources.
+* Grammar refactoring, parsing phase should be slightly faster.
+
 ## less4j-1.10.0
 * Enabled bubbling for all css directives (at-rules).
 * Namespaces can have guards. 
