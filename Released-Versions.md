@@ -1,3 +1,8 @@
+## less4j-1.12.0
+* Fixed parse error on appender `&` followed by a guard.
+* Fixed parse error on mixin reference with multiple detached rulesets.
+* When the compression is set to true, css at-rules bodies compile into one line.
+
 ## less4j-1.11.0
 * Fixed OutOfMemory error when compiling heavy sources.
 * Grammar refactoring, parsing phase should be slightly faster.
