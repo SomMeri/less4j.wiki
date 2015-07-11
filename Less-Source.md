@@ -1,6 +1,6 @@
 Less4j uses `LessSource` interface to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
 
-## Available Implementations
+## Default Implementations
 Less4j provides following `LessSource` implementations:
 * `FileSource` - loads less sheets from filesystem. Import statements are assumed to be relative to that file.
 * `MultiPathFileSource` - loads less sheets from filesystem. It is useful if you need to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
