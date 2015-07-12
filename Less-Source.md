@@ -1,4 +1,4 @@
-Less4j uses `LessSource` interface to fetch imported files. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
+Less4j uses `LessSource` interface to fetch imported sheets. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
 
 ## Default Implementations
 Less4j provides following `LessSource` implementations:
