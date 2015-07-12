@@ -15,12 +15,16 @@ Compiling less sheets specified by its url:
 * `URLSource` - loads data from URL. It supports http, https, jar, ftp, gopher and mail protocols (e.g. all protocols supported by java.lang.URL). Import statement are assumed to be relative to that url.  
 
 ### Writing Own Less Source
-Three important methods:
+Every LessSource implementation must override three methods: 
 * `relativeSource(relativePath)` - get less source referenced by `relativePath` parameter,
-* `String getContent()` - importing of css and less,
-* `byte[] getBytes()` - returns file content in binary form.
+* `String getContent()` - return sheet as string,
+* `byte[] getBytes()` - return source content binary form.
 
-The implementation of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and to compile libraries imported as reference. The `equals` should return `true` if and only if two less source objects point to the same underlying less resource.
+Every LessSource implementation must override three methods: 
+* `URI getURI()` - less source location uri or null. If non-null, last path part must be equal to whatever getName returns. The uri is used in generated source map.
+* `String getName()` - less source name used for error reporting.
+
+The implementations of `equals` and `hashCode` matters. Import uses them to check for multiple imports of the same file and to compile libraries imported as reference. The `equals` should return `true` if and only if two less source objects point to the same underlying less resource.
 
 ### Usage
 Custom less source is used via `LessCompiler.compile(LessSource inputFile)` method:
