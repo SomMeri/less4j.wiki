@@ -1,3 +1,7 @@
+## less4j-1.13.0
+* Added less sources able to read from multiple directories e.g., equivalent of less.js --include-path.
+* Top level rulesets allow appender `&`.
+
 ## less4j-1.12.0
 * Fixed parse error on appender `&` followed by a guard.
 * Fixed parse error on mixin reference with multiple detached rulesets.
