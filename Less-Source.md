@@ -1,6 +1,8 @@
-Less4j uses `LessSource` interface to fetch imported sheets. Less4j does not care what is behind the `LessSource` interface as long as its implementation returns data or throws appropriate exceptions. 
+Less4j uses `LessSource` interface to fetch imported sheets. Its default implementations are able to load them from filesystem, url or a string. They also allow you to add search paths for import statements e.g., functionality similar to less.js --include-path option.
 
-## Default Implementations
+First section describes less source implementations available out of the box. The rest of the page explains how to write your own less source.
+
+### Default Implementations
 Less4j provides following `LessSource` implementations:
 * `FileSource` - loads less sheets from filesystem. Import statements are assumed to be relative to that file.
 * `MultiPathFileSource` - loads less sheets from filesystem. It is useful if you need to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
@@ -8,7 +10,7 @@ Less4j provides following `LessSource` implementations:
 * `MultiPathStringSource` - input less sheet is stored in a string. Allows you to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
 * `URLSource` - loads data from URL. It supports http, https, jar, ftp, gopher and mail protocols (e.g. all protocols supported by java.lang.URL). Import statement are assumed to be relative to that url.  
 
-## Writing Own Less Source
+### Writing Own Less Source
 Three important methods:
 * `relativeSource(relativePath)` - get less source referenced by `relativePath` parameter,
 * `String getContent()` - importing of css and less,
@@ -81,4 +83,3 @@ public class CustomLessSource extends LessSource.FileSource {
   
 }
 ````
-
