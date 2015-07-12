@@ -1,6 +1,6 @@
 ## less4j-1.13.0
-* Added less sources able to read from multiple directories `MultiPathFileSource` `MultiPathstringSource`. They work as equivalent of less.js --include-path option.
 * Top level rulesets allow appender `&`.
+* Added less sources able to read from multiple directories `MultiPathFileSource` `MultiPathstringSource`. They work as equivalent of less.js --include-path option.
 
 ## less4j-1.12.0
 * Fixed parse error on appender `&` followed by a guard.
