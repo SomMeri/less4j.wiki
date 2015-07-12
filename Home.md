@@ -15,7 +15,7 @@ Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master
 * compress css output.
 
 The compiler can be customized in three different ways:
-* custom [less source](https://github.com/SomMeri/less4j/wiki/Customizing-Compiler) implementation can be used to 
+* custom [less source](https://github.com/SomMeri/less4j/wiki/Less-Source) implementation can be used to 
  * read sheets from unsupported places (database, other directories),
  * set import file sources or search path by code,
  * generate less files on the fly,
