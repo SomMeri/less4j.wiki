@@ -4,10 +4,12 @@ First section describes less source implementations available out of the box. Th
 
 ### Default Implementations
 Less4j provides following less source implementations:
-* `FileSource` - loads less sheets from filesystem. Import statements are assumed to be relative to that file.
-* `MultiPathFileSource` - loads less sheets from filesystem. It is useful if you need to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
 * `StringSource` - input less sheet is stored in a string. This class is unable to load imported files. Compiler will be unable to load imported files, less `@import` statements are compiled into css `@import` statement instead of being processed. 
 * `MultiPathStringSource` - input less sheet is stored in a string. Allows you to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
+
+* `FileSource` - loads less sheets from filesystem. Import statements are assumed to be relative to that file.
+* `MultiPathFileSource` - loads less sheets from filesystem. It is useful if you need to configure additional list of paths which will be used for imports. This source is less4j equivalent of `--include-path` less.js option.
+
 * `URLSource` - loads data from URL. It supports http, https, jar, ftp, gopher and mail protocols (e.g. all protocols supported by java.lang.URL). Import statement are assumed to be relative to that url.  
 
 ### Writing Own Less Source
