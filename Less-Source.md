@@ -1,4 +1,4 @@
-Less4j uses `LessSource` interface to fetch imported sheets. Its default implementations are able to load them from filesystem, url or a string. They also allow you to add search paths for import statements e.g., functionality similar to less.js --include-path option.
+Less4j uses `LessSource` interface to fetch imported sheets, images to be inlined or other referenced data. Its default implementations are able to load them from filesystem, url or a string. They also allow you to add search paths for import statements e.g., functionality similar to less.js --include-path option.
 
 First section describes less source implementations available out of the box. The rest of the page explains how to write your own less source.
 
@@ -41,10 +41,7 @@ System.out.println(compilationResult.getCss());
 ````
 
 ### Example - Customize Import Directory
-A common need is to add non-relative search paths for import statements. Search path is a directory with less files we would like to import e.g., functionality similar to less.js --include-path option.
-
-#### Implementation
-Create new LessSource type which would search for files in both current directory and in custom non-relative paths. The easiest way to do it is to override build-in [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225).
+This section shows custom LessSource type to search for sheets in both current directory and in single custom non-relative paths. The easiest way to do it is to override build-in [FileSource](https://github.com/SomMeri/less4j/blob/ba582b29fccaaac780b8b6f4175367ff7ff0e999/src/main/java/com/github/sommeri/less4j/LessSource.java#L225).
 
 Custom less source overrides the `relativeSource` method. Overridden method searches for relative file in all `searchPaths`:
 ````java
