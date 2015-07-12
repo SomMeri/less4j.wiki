@@ -20,7 +20,7 @@ Every LessSource implementation must override three methods:
 * `String getContent()` - return sheet as string,
 * `byte[] getBytes()` - return source content binary form.
 
-Every LessSource implementation must override three methods: 
+LessSource implementation may customize two methods: 
 * `URI getURI()` - less source location uri or null. If non-null, last path part must be equal to whatever getName returns. The uri is used in generated source map.
 * `String getName()` - less source name used for error reporting.
 
