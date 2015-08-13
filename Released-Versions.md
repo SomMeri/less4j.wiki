@@ -1,3 +1,8 @@
+## less4j-1.14.0
+* Fixed handling of alpha in color blending functions.
+* Added thread interrupted check so thread running the compiler can be stopped.
+* Added timeouted less compiler which stops compilation if it runs too long. Use it to prevent infinite consumption of resources.
+
 ## less4j-1.13.0
 * Top level rulesets allow appender `&`.
 * Added less sources able to read from multiple directories `MultiPathFileSource` `MultiPathstringSource`. They work as equivalent of less.js --include-path option.
