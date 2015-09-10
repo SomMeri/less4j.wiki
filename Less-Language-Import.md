@@ -169,7 +169,7 @@ compiles into:
 ## Multiplicity
 The `once` and `multiple` options specify how many times can be the same file imported. 
 
-An import having `once` option will not import file that was already imported. It does not matter which import statement has been used to import previous file copy nor whether previous import used media queries or not. It ignores also previous import statement location does matter. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
+An import having `once` option will not import file that was already imported. Second import will be ignored even if the previous one had media queries around it or was located in different scope. The only thing being compared is file name. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 @import (once) 'lib1.css' handheld; // imported
 @import (once) 'lib1.css'; // ignored
@@ -183,7 +183,7 @@ An import having `once` option will not import file that was already imported. I
 </code></pre></td></tr>
 </table>
 
-An import with `@multiple` option imports the file whether it was already included or not. Example: <table class="code-example" cellpadding="0">
+An import with `multiple` option imports the file whether it was already included or not. All import once statements inside it will be treated as if they were encountered for the first time. Example: <table class="code-example" cellpadding="0">
 <tr><td><pre class="less-example"><code>// LESS input
 @import (multiple) 'lib1.css' handheld; // imported
 @import (multiple) 'lib1.css'; // imported
