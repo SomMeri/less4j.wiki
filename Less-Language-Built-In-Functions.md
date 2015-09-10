@@ -611,6 +611,56 @@ url("data:text/html,%3Ch1%3EThis%20page%20is%20100%25%20Awesome.%3C%2Fh1%3E%0A")
 url('data:text/html;base64,PGgxPlRoaXMgcGFnZSBpcyAxMDAlIEF3ZXNvbWUuPC9oMT4K');
 ````
 
+### Image-size
+The image-size function reads an image file and determines its width and height in pixels. It returns space separated list with two numbers. First element represents width and second represents length. 
+
+Supported image formats: bmp, gif, jpeg, png, wbmp.
+
+Parameter:
+* `string`: relative path to image
+
+Example:
+````
+image-size('../data/image.jpg'); 
+````
+
+compiles into:
+````
+10px 20px
+````
+
+### Image-width
+The image-width function reads an image file and determines its width in pixels. Supported image formats: bmp, gif, jpeg, png, wbmp.
+
+Parameter:
+* `string`: relative path to image
+
+Example:
+````
+image-width('../data/image.jpg'); 
+````
+
+compiles into:
+````
+10px
+````
+
+### Image-length
+The image-width function reads an image file and determines its length in pixels. Supported image formats: bmp, gif, jpeg, png, wbmp.
+
+Parameter:
+* `string`: relative path to image
+
+Example:
+````
+image-length('../data/image.jpg'); 
+````
+
+compiles into:
+````
+20px
+````
+
 ### Extract
 Extracts i-th member of a list. TODO detailed description
 
