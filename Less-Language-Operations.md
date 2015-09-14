@@ -14,10 +14,10 @@ Example of impossible conversion: px to cm or rad to %.
 Multiplication and division do not convert numbers. It would not be meaningful in most cases - a length multiplied by a length gives an area and css does not support specifying areas. Less will operate on numbers as they are and assign explicitly stated unit type to the result.
 
 Example - conversion:
-* Input: `property: 2 - 3cm`
-* Output: `property: -1cm`
 * Input: `property: 2cm + 10mm`
 * Output: `property: 3cm`
+* Input: `property: 2 - 3cm - 5mm`
+* Output: `property: -1.5cm`
 
 Example - incompatible units:
 * Input: `property: 2 + 5px - 3cm`
