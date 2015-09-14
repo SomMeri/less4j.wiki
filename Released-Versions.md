@@ -1,3 +1,13 @@
+## less4j-1.15.0 - In Progress - Not Released Yet
+* Added all three image-size functions: image-size, image-width, image-length.
+* Added new angle dimension turn. One turn is equal to 360 degrees.
+* Guards convert numbers into the same units before comparing them. If impossible, guard returns false.
+* Add `+` and subtract `-` now convert numbers into the same units before adding/subtracting them. If impossible, numbers are treated as values only and result is assigned leftmost explicit type.
+* Imported files are cached. If sheet imports the same file multiple times, the file will be read and parsed only once.
+* Fixed contrast function - light and dark arguments can be supplied in any order.
+* Fixed parse error - less4j now allows space between `~` and `"` in escaped value.
+* Fixed compile error - math operation (+, -) between string and number would return an error instead of being compiled into space separated list.
+
 ## less4j-1.14.0
 * Fixed handling of alpha in color blending functions.
 * Added thread interrupted check so thread running the compiler can be stopped.
