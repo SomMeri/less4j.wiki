@@ -545,6 +545,31 @@ result:
 }
 </code></pre>
 
+Example - incompatible units: 
+````less
+.mixin() when (10mm > 1deg) {
+  wont-print: guard is false;
+}
+.mixin() when (10mm < 1deg) {
+  wont-print: guard is false;
+}
+.mixin() when (10mm = 1deg) {
+  wont-print: guard is false;
+}
+.mixin() {
+  whatever: whatever;
+}
+#incompatible {
+  .mixin();
+}
+````
+
+result:
+````
+#incompatible {
+  whatever: whatever;
+}
+````
 ### The 'true' Keyword
 Less contains the keyword 'true'. True is case sensitive and is the only non-boolean value that evaluates as true:
 <pre><code>.mixin(@var) when (true) {
