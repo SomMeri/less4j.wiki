@@ -516,9 +516,9 @@ result:
 </code></pre>
 
 ### Comparison Operators
-Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare either numbers, strings, colors or identifiers. It is unable to compare lists. Remaining four operators work only with numbers.
+Less language contains five comparison operators: `&gt;`, `&gt;=`, `=`, `=&lt;` and  `&lt;`. The equality comparator can compare either numbers, strings, colors or identifiers. It is unable to compare lists. Remaining four operators work only with numbers.
 
-In addition, operators: '&gt;', '&gt;=', '=&lt;' and  '&lt;' comparison ignores suffixes and types. Only the number part is important:
+In addition, operators: `&gt;`, `&gt;=`, `=&lt;` and  `&lt;` comparison ignores suffixes and types. Only the number part is important:
 <pre><code>.mixin(@var) when (@var&lt;10%) {
 &nbsp;&nbsp;declare: percents;
 }
