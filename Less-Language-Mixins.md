@@ -518,30 +518,32 @@ result:
 ### Comparison Operators
 Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare numbers, strings, colors and identifiers. It is unable to compare lists. Remaining four operators work only with numbers.
 
-Inequality operators '&gt;', '&gt;=', '=&lt;' and  '&lt;' treat units as meaningful. Left and right side are converted into the same unit before being compared. If it is not possible, for example if left side is in `px` and right side is in `%`, then the operator returns false.
+All operators treat numbers units as meaningful. Left and right side are converted into the same unit before being compared. If it is not possible, for example if left side is in `px` and right side is in `%`, then the operator returns false. Number without explicit type can be compared to anything.
 
-Example - number without explicit type can be compared to anything.: 
+Example - comparing numbers: 
 <pre><code>.mixin(@var) when (@var&lt;10%) {
-&nbsp;&nbsp;declare: percents;
+&nbsp;&nbsp;declare: @var is less then 10%;
 }
-.mixin(@var) when (@var&lt;5px) {
-&nbsp;&nbsp;declare: pixels;
+.mixin(@var) when (@var&lt;5cm) {
+&nbsp;&nbsp;declare: @var is less then 5cm;
 }
-#tryNumber {
+#no-unit {
 &nbsp;&nbsp;.mixin(4);
+}
+#conversion {
+&nbsp;&nbsp;.mixin(40mm);
 }
 </code></pre>
 
 result:
-<pre><code>#tryNumber {
-&nbsp;&nbsp;declare: percents;
-&nbsp;&nbsp;declare: pixels;
+<pre><code>demo #no-unit {
+&nbsp;&nbsp;declare: 4 is less then 10%;
+&nbsp;&nbsp;declare: 4 is less then 5cm;
+}
+#demo #conversion {
+&nbsp;&nbsp;declare: 40mm is less then 5cm;
 }
 </code></pre>
-
-Operator '=' behaves differently. It compares also dimensions and they must match perfectly. In addition, a number without explicit dimension can be compared to the one with the dimension.
-
-Note (todo): we are not sure whether this behavior is intentional. The next less.js release is a bugfix one, so we will retest guards after once it is out.
 
 ### The 'true' Keyword
 Less contains the keyword 'true'. True is case sensitive and is the only non-boolean value that evaluates as true:
