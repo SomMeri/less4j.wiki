@@ -3,6 +3,7 @@
 * Added new angle dimension turn. One turn is equal to 360 degrees.
 * Guards convert numbers into the same units before comparing them. If impossible, guard returns false.
 * Add `+` and subtract `-` now convert numbers into the same units before adding/subtracting them. If impossible, numbers are treated as values only and result is assigned leftmost explicit type.
+* File imported as `multiple` treats all nested imports as if they would encountered first time. First import `once` stored inside such file is evaluated regardless of what parent files already imported.
 * Imported files are cached. If sheet imports the same file multiple times, the file will be read and parsed only once.
 * Fixed contrast function - light and dark arguments can be supplied in any order.
 * Fixed parse error - less4j now allows space between `~` and `"` in escaped value.
