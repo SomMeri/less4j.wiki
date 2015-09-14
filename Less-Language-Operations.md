@@ -7,17 +7,27 @@ Less language supports four arithmetical operations plus '+', minus '-', multipl
 Only operations on numbers and colors are supported. Operations on strings, identifiers or anything else are not. 
 
 ## Units
-Numbers in CSS can have specified units: `21px 14cm 4.56%`. Less does not convert between different units, it takes numbers as they are. The result of mathematical operation is assigned leftmost explicitly stated unit type.
+Numbers in CSS can have specified units: `21px 14cm 4.56%`. If it is possible, mathematical operations take units into account and convert numbers before adding, subtracting or comparing them. If the conversion is impossible or not meaningful, the numbers are taken as they are. The result has leftmost explicitly stated unit type.
 
-Note: this will be changed in 1.4.0 less.js release. 
+Example of impossible conversion: px to cm or rad to %.
 
-Example:
+Multiplication and division do not convert numbers. It would not be meaningful in most cases - a length multiplied by a length gives an area and css does not support specifying areas. Less will operate on numbers as they are and assign explicitly stated unit type to the result.
+
+Example - conversion:
+* Input: `property: 2 - 3cm`
+* Output: `property: -1cm`
+* Input: `property: 2cm + 10mm`
+* Output: `property: 3cm`
+
+Example - incompatible units:
 * Input: `property: 2 + 5px - 3cm`
 * Output: `property: 4px`
-
-Example:
 * Input: `property: (2 + 5px) - 3%`
 * Output: `property: 4px`
+
+Example - not meaningful:
+* Input: `property: 2cm * 3mm`
+* Output: `property: 6cm`
 
 ## Colors
 Colors are split into their red, green, blue and alpha dimensions. The operation is applied to each color dimension separately. E.g., if the user added two colors, then the green dimension of the result is equal to sum of green dimensions of input colors. The same goes for red and blue dimensions.
