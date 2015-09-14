@@ -518,7 +518,7 @@ result:
 ### Comparison Operators
 Less language contains five comparison operators: '&gt;', '&gt;=', '=', '=&lt;' and  '&lt;'. The equality comparator can compare numbers, strings, colors and identifiers. It is unable to compare lists. Remaining four operators work only with numbers.
 
-All operators treat numbers units as meaningful. Left and right side are converted into the same unit before being compared. If it is not possible, for example if left side is in `px` and right side is in `%`, then the operator returns false. Number without explicit type can be compared to anything.
+Units are meaningful. All operators convert numbers into the same unit before comparing them. If it is not possible, for example if left side is in `px` and right side is in `%`, then the operator returns false. Number without explicit type can be compared to anything.
 
 Example - comparing numbers: 
 <pre><code>.mixin(@var) when (@var&lt;10%) {
@@ -536,11 +536,11 @@ Example - comparing numbers:
 </code></pre>
 
 result:
-<pre><code>demo #no-unit {
+<pre><code>#no-unit {
 &nbsp;&nbsp;declare: 4 is less then 10%;
 &nbsp;&nbsp;declare: 4 is less then 5cm;
 }
-#demo #conversion {
+#conversion {
 &nbsp;&nbsp;declare: 40mm is less then 5cm;
 }
 </code></pre>
