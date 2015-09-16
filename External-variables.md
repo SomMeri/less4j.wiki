@@ -1,1 +1,1 @@
-It is possible to pro The compiler is able to set additional variables. A  
+It is possible to programmatically set additional variables. A 
