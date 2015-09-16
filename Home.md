@@ -10,6 +10,7 @@ Newly added less dynamic features occasionally interact with standard style shee
 
 ## Compiler Features
 Less4j compiler can run [embedded](https://github.com/SomMeri/less4j/blob/master/README.md#maven) from any java project or run from [command line](Command-Line-Options). It has also some additional features to make work with less easier:
+* add less variables [from java](External-variables),
 * generate [source maps](Source-Maps),
 * be extended with [custom functions](Extending-Less-Language),
 * compress css output.
