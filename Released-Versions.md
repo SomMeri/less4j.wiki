@@ -1,4 +1,5 @@
 ## less4j-1.15.0 - In Progress - Not Released Yet
+* It is possible to programatically configure additional variables.
 * Added all three image-size functions: image-size, image-width, image-length.
 * Added new angle dimension turn. One turn is equal to 360 degrees.
 * Guards convert numbers into the same units before comparing them. If impossible, guard returns false.
