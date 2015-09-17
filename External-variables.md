@@ -21,5 +21,12 @@ CompilationResult compilationResult = compiler.compile(less, configuration);
 
 //print compiled css
 System.out.println(compilationResult.getCss());
+````
 
+prints:
+````
+div {
+  detached: ruleset;
+  color: green;
+}
 ````
