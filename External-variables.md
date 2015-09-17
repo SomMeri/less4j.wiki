@@ -34,7 +34,7 @@ div {
 }
 ````
 
-**Example 1 - add variables in bulk**
+**Example 2 - add variables in bulk**
 ````java
 // define less sheet
 StringSource less = new StringSource("" +
