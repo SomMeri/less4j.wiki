@@ -1,5 +1,9 @@
 Less4j makes it possible to configure additional variables from java. Additional variables are added into global scope e.g. they behave as if they would be written at the end of compiled sheet.
 
+Configuration object has two methods able to add variables:
+* `addExternalVariable(String name, String value)`
+* `addExternalVariable(Map<String, String> variables)`
+
 ````java
 // define less sheet
 StringSource less = new StringSource("" +
