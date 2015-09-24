@@ -297,6 +297,7 @@ compiles into:
 This section describes how to deal with mixins parameters. It is split into multiple sub-sections:
  - explicite parameters,
  - named parameters,
+ - list expansion in mixin call,
  - special collector parameter,
  - default all arguments variable.
 
