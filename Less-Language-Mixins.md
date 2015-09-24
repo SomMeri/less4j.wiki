@@ -388,6 +388,58 @@ Output:
 }
 </code></pre>
 
+### List Expansion In Mixin Call
+A mixin reference can expand a list content into individual mixin arguments. Each list member will fill one parameter:
+````less
+.mixin(@a, @b, @c, @d) { //define mixin
+  parameter-a: @a;
+  parameter-b: @b;
+  parameter-c: @c;
+  parameter-d: @d;
+}
+
+.ruleset {
+  // values inside @list will expand into arguments b, c, d
+  .mixin(value-of-a, @list...); 
+  @list: 1, 2, 3;
+}
+````
+
+Compiles into:
+````css
+.ruleset {
+  parameter-a: value-of-a;
+  parameter-b: 1;
+  parameter-c: 2;
+  parameter-d: 3;
+}
+````
+
+Tip: list expansion can be used for comfortable mixin looping:
+````less
+.loop() { the: end; }
+.loop(@head, @tail...) {
+  value: @head;
+  .loop(@tail...);
+}
+
+.class {
+  @values : 1 2 3 4;
+  .loop(@values...);
+}
+````
+
+compiles into:
+````css
+.class {
+  value: 1;
+  value: 2;
+  value: 3;
+  value: 4;
+  the: end;
+}
+````
+
 ### Collector Parameter
 Collector parameter collects all unmatched unnamed parameters. It must be used as a last mixin parameter. A mixin with a collector parameter accepts arbitrary big number of parameters and ignores named parameters. Collector parameter is denoted using three dots `...` and can be either named or unnamed:
 
