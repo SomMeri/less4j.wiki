@@ -12,7 +12,7 @@
 * Fixed contrast function - light and dark arguments can be supplied in any order.
 * Fixed parse error - less4j now allows space between `~` and `"` in escaped value.
 * Fixed compile error - math operation (+, -) between string and number would return an error instead of being compiled into space separated list.
-* Fix null pointer exception on important empty declaration.
+* Fixed null pointer exception on important empty declaration.
 
 ## less4j-1.14.0
 * Fixed handling of alpha in color blending functions.
