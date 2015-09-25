@@ -9,6 +9,7 @@
 * File imported as `multiple` treats all nested imports as if they would encountered first time. First import `once` stored inside such file is evaluated regardless of what parent files already imported.
 * Imported files are cached. If sheet imports the same file multiple times, the file will be read and parsed only once.
 * Forced error if namespace uses undefined variable.
+* Amount parameter of tint and shade functions are optional and default to 50%.
 * Fixed contrast function - light and dark arguments can be supplied in any order.
 * Fixed parse error - less4j now allows space between `~` and `"` in escaped value.
 * Fixed compile error - math operation (+, -) between string and number would return an error instead of being compiled into space separated list.
