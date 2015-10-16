@@ -1,5 +1,5 @@
 ## 0. Caveats
-Antlr3 does not work properly on Java 8 - it throws `error(10):  internal error: Can't get property indirectDelegates using method get/isIndirectDelegates from org.antlr.tool.Grammar instance : java.lang.NullPointerException` error.
+Antlr3 does not work properly on Java 8 - it throws `error(10):  internal error: Can't get property indirectDelegates using method ...` error.
 
 ## 1. Release Tests
 * Run release tests. Less4j can not be released if they do not pass. Release tests are located in [release tests](https://github.com/SomMeri/less4j-release-tests) repository. [they do not work right now due to less.js rhino bug - needs to be fixed]
