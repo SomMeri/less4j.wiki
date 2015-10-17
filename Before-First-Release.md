@@ -1,7 +1,12 @@
 ## 1. Compilation
 Default java linked by `JAVA_HOME` variable must be 7. Antlr3 does not work properly on Java 8 - it throws `error(10):  internal error: Can't get property indirectDelegates using method ...` error. 
 
-## 2. Maven Version
+## 2. Pgp 
+* Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
+* Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [sonatype](https://oss.sonatype.org/index.html). Log in, click on username in upper right corner and choose profile to find them out.
+* If you generated new key, upload it to [MIT PGP Public Key Server](https://pgp.mit.edu/).
+
+## 3. Maven Version
 Release process works with maven 3.3.3, e.g. `mvn --version` returns:
 ````sh
 Apache Maven 3.3.3 (7994120775791599e205a5524ec3e0dfe41d4a06; 2015-04-22T13:57:37+02:00)
@@ -12,7 +17,20 @@ Default locale: en_US, platform encoding: Cp1252
 OS name: "windows 7", version: "6.1", arch: "amd64", family: "windows"
 ````
 
-## 3. Pgp 
-* Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
-* Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [sonatype](https://oss.sonatype.org/index.html). Log in, click on username in upper right corner and choose profile to find them out.
-* If you generated new key, upload it to [MIT PGP Public Key Server](https://pgp.mit.edu/).
+## 4. Maven Configuration
+Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
+* Log in. 
+* Click on username in upper right corner and then profile.
+* Change `Summary` into `User Token` option in the main combo-box. 
+* Click `Access User Token`.
+* Submit your sonatype username and password.
+* The server will generate random looking username and password:
+````
+<server>
+  <id>${server name}</id>
+  <username>du8998SS+-w</username>
+  <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
+</server>
+````
+
+Create `settings.xml` file in `${user.home}/.m2/settings.xml`. 
