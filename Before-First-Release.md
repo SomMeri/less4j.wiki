@@ -32,7 +32,7 @@ Generate new access token in [maven central (sonatype)](https://oss.sonatype.org
 * Click on username in upper right corner and then profile.
 * Change `Summary` into `User Token` option in the main combo-box. 
 * Click `Access User Token`.
-* Submit your sonatype username and password.
+* Submit your sonatype username and password again.
 * The server will generate random looking username and password a.ka. access token. It looks somewhat like this:
 ````xml
 <server>
