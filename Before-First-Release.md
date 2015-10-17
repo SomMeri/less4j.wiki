@@ -96,3 +96,6 @@ Full `settings.xml`:
   </profiles>
 </settings>
 ````
+
+## 6. Release Artifact
+Continue at [Release Process](https://github.com/SomMeri/less4j/wiki/Release-Process) page.
