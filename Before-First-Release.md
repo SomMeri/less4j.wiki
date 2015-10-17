@@ -3,7 +3,7 @@ Default java linked by `JAVA_HOME` variable must be 7. Antlr3 does not work prop
 
 ## 2. Pgp 
 * Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
-* Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [sonatype](https://oss.sonatype.org/index.html). Log in, click on username in upper right corner and choose profile to find them out.
+* Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [maven central (sonatype)](https://oss.sonatype.org/index.html). Log in, click on username in upper right corner and choose profile to find them out.
 * If you generated new key, upload it to [MIT PGP Public Key Server](https://pgp.mit.edu/).
 
 ## 3. Maven Version
@@ -17,7 +17,7 @@ Default locale: en_US, platform encoding: Cp1252
 OS name: "windows 7", version: "6.1", arch: "amd64", family: "windows"
 ````
 
-## 4. Maven Configuration
+## 4. Sonatype Access Token
 Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
 * Log in. 
 * Click on username in upper right corner and then profile.
@@ -33,6 +33,7 @@ Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
 </server>
 ````
 
+## 5. Maven Configuration
 Configure maven to use newly generated access token:
 * Create `settings.xml` file in `${user.home}/.m2/settings.xml`. 
 * Add new `sonatype-nexus-snapshots` server into servers section and configure new access token as its username and password:
@@ -52,4 +53,37 @@ Configure maven to use newly generated access token:
       <username>du8998SS+-w</username>
       <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
     </server>
+````
+
+Full `settings.xml`:
+````xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <pluginGroups>
+  </pluginGroups>
+
+  <proxies>
+  </proxies>
+
+  <servers>
+    <server>
+      <id>sonatype-nexus-snapshots</id>
+      <name>Sonatype Nexus snapshot repository</name>
+      <username>du8998SS+-w</username>
+      <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
+    </server>
+    <server>
+      <id>sonatype-nexus-staging</id>
+      <name>Sonatype Nexus release repository</name>
+      <username>du8998SS+-w</username>
+      <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
+    </server>
+  </servers>
+  <mirrors>
+  </mirrors>
+  <profiles>
+  </profiles>
+</settings>
 ````
