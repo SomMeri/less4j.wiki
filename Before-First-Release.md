@@ -15,3 +15,4 @@ OS name: "windows 7", version: "6.1", arch: "amd64", family: "windows"
 ## 3. Pgp 
 * Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
 * Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [sonatype](https://oss.sonatype.org/index.html). Log in, click on username in upper right corner and choose profile to find them out.
+* If you generated new key, upload it to [MIT PGP Public Key Server](https://pgp.mit.edu/).
