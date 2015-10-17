@@ -17,8 +17,8 @@ Default locale: en_US, platform encoding: Cp1252
 OS name: "windows 7", version: "6.1", arch: "amd64", family: "windows"
 ````
 
-## 4. Sonatype Access Token
-Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
+## 4. Maven Central Access Token
+Generate new access token in [maven central (sonatype)](https://oss.sonatype.org/index.html):
 * Log in. 
 * Click on username in upper right corner and then profile.
 * Change `Summary` into `User Token` option in the main combo-box. 
