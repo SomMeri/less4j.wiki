@@ -1,4 +1,4 @@
-Steps needed to be done before releasing first time from new computer are described on [Before First Release](https://github.com/SomMeri/less4j/wiki/Before-First-Release)
+Steps needed to be done before releasing first time from new computer are described on [Before First Release](https://github.com/SomMeri/less4j/wiki/Before-First-Release) page.
 
 ## 1. Release Tests
 * Run release tests. Less4j can not be released if they do not pass. Release tests are located in [release tests](https://github.com/SomMeri/less4j-release-tests) repository. [they do not work right now due to less.js rhino bug - needs to be fixed]
