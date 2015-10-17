@@ -24,8 +24,8 @@ Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
 * Change `Summary` into `User Token` option in the main combo-box. 
 * Click `Access User Token`.
 * Submit your sonatype username and password.
-* The server will generate random looking username and password:
-````
+* The server will generate random looking username and password a.ka. access token. It looks somewhat like this:
+````xml
 <server>
   <id>${server name}</id>
   <username>du8998SS+-w</username>
@@ -33,4 +33,23 @@ Generate new access token in [sonatype](https://oss.sonatype.org/index.html):
 </server>
 ````
 
-Create `settings.xml` file in `${user.home}/.m2/settings.xml`. 
+Configure maven to use newly generated access token:
+* Create `settings.xml` file in `${user.home}/.m2/settings.xml`. 
+* Add new `sonatype-nexus-snapshots` server into servers section and configure new access token as its username and password:
+````xml
+    <server>
+      <id>sonatype-nexus-snapshots</id>
+      <name>Sonatype Nexus snapshot repository</name>
+      <username>du8998SS+-w</username>
+      <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
+    </server>
+````
+* Add new `sonatype-nexus-staging` server into servers section and configure new access token as its username and password:
+````xml
+    <server>
+      <id>sonatype-nexus-staging</id>
+      <name>Sonatype Nexus release repository</name>
+      <username>du8998SS+-w</username>
+      <password>hrm+-ioioi3344344kkkKKKKjgggg</password>
+    </server>
+````
