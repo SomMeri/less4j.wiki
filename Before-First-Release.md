@@ -1,5 +1,8 @@
 ## 1. Compilation
-Java linked by `JAVA_HOME` variable must be 7.x jdk. My `echo %java_home%` returns `c:\Program Files\Java\jdk1.7.0_79\`.
+Java linked by `JAVA_HOME` must be 7.x jdk. My `echo %java_home%` returns:
+````
+c:\Program Files\Java\jdk1.7.0_79\
+````
 
 Reason: Antlr3 does not work properly on Java 8 and returns an error. It does not affect generation, but maven would refuse to release it.
 
