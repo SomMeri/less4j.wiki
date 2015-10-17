@@ -10,9 +10,9 @@ Reason: Antlr3 does not work properly on Java 8 and returns an error. It does no
 ## 2. Pgp 
 * Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
 * Either generate new key or add old one to keys list. The name and email must match first name, last name and email in [maven central (sonatype)](https://oss.sonatype.org/index.html). How to find them:
-** Log in. 
-** Click on username in upper right corner.
-** Choose profile.
+ * Log in. 
+ * Click on username in upper right corner.
+ * Choose profile.
 * If you generated new key, upload it to [MIT PGP Public Key Server](https://pgp.mit.edu/).
 
 ## 3. Maven Version
