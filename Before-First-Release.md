@@ -11,3 +11,7 @@ Java home: c:\Program Files\Java\jdk1.7.0_79\jre
 Default locale: en_US, platform encoding: Cp1252
 OS name: "windows 7", version: "6.1", arch: "amd64", family: "windows"
 ````
+
+## 3. Pgp 
+* Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
+* Either generate new key or add old one to keys list. The name and email must match first name, last Name and email in [sonatype](https://oss.sonatype.org/index.html). 
