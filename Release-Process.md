@@ -11,7 +11,7 @@ Steps needed to be done before releasing first time from new computer are descri
 ## 3. Maven Central Release
 Create, tag and upload jar:
 * `mvn clean release:prepare -Dusername=<Github Username> -Dpassword=<Github Password>`
-* `mvn release:perform -Dgpg.passphrase=<pgp passphrase>`
+* `mvn release:perform -Darguments=-Dgpg.passphrase=<pgp passphrase>`
 
 Finish release in maven central: 
 * Log into Sonatype Nexus: https://oss.sonatype.org/index.html.
