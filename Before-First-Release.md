@@ -1,5 +1,7 @@
 ## 1. Compilation
-Default java linked by `JAVA_HOME` variable must be 7. Antlr3 does not work properly on Java 8 - it throws `error(10):  internal error: Can't get property indirectDelegates using method ...` error. 
+Java linked by `JAVA_HOME` variable must be 7. 
+
+Antlr3 does not work properly on Java 8 - it throws `error(10):  internal error: Can't get property indirectDelegates using method ...` error. 
 
 ## 2. Pgp 
 * Install gpg. My current gpg version is `gpg (GnuPG) 1.4.19`.
