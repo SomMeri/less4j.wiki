@@ -1,6 +1,7 @@
 ## 1. Compilation
-Java linked by `JAVA_HOME` must be 7.x jdk. My `echo %java_home%` returns:
+Java linked by `JAVA_HOME` must be 7.x jdk:
 ````
+> echo %java_home%
 c:\Program Files\Java\jdk1.7.0_79\
 ````
 
