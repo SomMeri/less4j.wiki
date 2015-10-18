@@ -1,4 +1,4 @@
-## less4j-1.15.0 (In Progress - Not Released Yet)
+## less4j-1.15.0
 **Compatible with less.js 2.5.1** 
 * Support mixin argument expansion - elipsis.
 * It is possible to programatically configure additional variables.
