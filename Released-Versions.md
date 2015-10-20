@@ -1,3 +1,10 @@
+## less4j-1.15.1
+**Compatible with less.js 2.5.1** 
+* Both `<=` and `=<` are now accepted as lower or equal operators.
+* Space between media and its condition is not required anymore.
+* Space separated list can contain comments.
+* Allowed space around selector attribute operator.
+
 ## less4j-1.15.0
 **Compatible with less.js 2.5.1** 
 * Support mixin argument expansion - elipsis.
