@@ -1,3 +1,7 @@
+## less4j-1.15.2
+**Compatible with less.js 2.5.3** 
+* Additional space before appender in nested selectors fixed.
+
 ## less4j-1.15.1
 **Compatible with less.js 2.5.1** 
 * Both `<=` and `=<` are now accepted as lower or equal operators.
