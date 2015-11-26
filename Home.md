@@ -25,6 +25,8 @@ The compiler can be customized in three different ways:
 * [embedded script](https://github.com/SomMeri/less4j/wiki/Extending-Less-Language#embedded-and-escaped-scripts) is code written directly inside less files and compiled by any JVM compatible compiler.     
 
 **Featured plugin**: [less4-javascript](https://github.com/SomMeri/less4j-javascript) plugin which adds embedded/escaped JavaScript support to less4j. 
+
+Additional performance feature: If you compile multiple large sheets that import and reuse same less sheets, you can reuse compiler cache between runs. Use with caution, may cause faults if imported data change between consecutive runs. This feature is available only when compiler runs embedded inside java project.
 ## Css Compatibility
 Less compiler is expected to be compatible with standard css. We adopted some w3c css3 specification test cases in order to prove that it really is the case. These efforts are documented in [W3C CSS3 Specification Compatibility](https://github.com/SomMeri/less4j/wiki/W3C-CSS3-Specification-Compatibility) page.
 
