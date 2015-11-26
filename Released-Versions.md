@@ -1,3 +1,9 @@
+## less4j-1.15.3 - Will Be Released Soon
+**Compatible with less.js 2.5.3** 
+* Performance improvements.
+* Added source jar generation.
+* Externalizing AST cache, so that it can be reused across compile calls.
+
 ## less4j-1.15.2
 **Compatible with less.js 2.5.3** 
 * Additional space before appender in nested selectors fixed.
