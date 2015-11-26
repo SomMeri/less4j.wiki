@@ -1,4 +1,4 @@
-## less4j-1.15.3 - Will Be Released Soon
+## less4j-1.15.3
 **Compatible with less.js 2.5.3** 
 * Performance improvements.
 * Added source jar generation.
