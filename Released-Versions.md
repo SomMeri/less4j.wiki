@@ -1,4 +1,4 @@
-## less4j-1.15.3
+## less4j-1.15.4
 **Compatible with less.js 2.5.3** 
 * Bug fix: allowed detached as `@keyframes` member.
 
