@@ -647,11 +647,14 @@ Guards also support parenthesis and logical operators `not`, `and` and `or`. Con
 
 Less supports three boolean operators `not`, `and` and `or`:
 ````less
-.mixin(@var) when (@var<10%) and (@var<4px) {
-  declare: passed and;
+.mixin(@var) when (@var<10) and (@var>4) {
+  declare: @var is lower then 10 and higher then 4
 }
-.mixin(@var) when not (@var>10%) and not (@var>4px) {
-  declare: passed not;
+.mixin(@var) when not (@var>10) and not (@var<4) {
+  declare: @var is NOT higher then 10 and NOT lower then 4
+}
+.mixin(@var) when (@var>10) or not (@var<4) {
+  declare: @var is either higher then 10 or NOT lower then 4
 }
 #tryNumber {
   .mixin(5);
@@ -661,8 +664,9 @@ Less supports three boolean operators `not`, `and` and `or`:
 result:
 ````less
 #tryNumber {
-  declare: passed and;
-  declare: passed not;
+  declare: 5 is lower then 10 and higher then 4;
+  declare: 5 is NOT higher then 10 and NOT lower then 4;
+  declare: 5 is either higher then 10 or NOT lower then 4;
 }
 ````
 
