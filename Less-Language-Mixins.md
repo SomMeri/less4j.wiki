@@ -643,9 +643,9 @@ result:
 </code></pre>
 
 ### Boolean Expressions
-Guards allow limited expression grammar. Guard condition can be negated using the 'not' keyword and guard conditions can be joined by the 'and' keyword.
+Guards also support parenthesis and logical operators `not`, `and` and `or`. Conditional statements are evaluated the same way as in javascript e.g. not statement is evaluated first, followed by `and` and `or` is evaluated last.
 
-Less supports two boolean operators 'not' and 'and':
+Less supports three boolean operators 'not', 'and' and `or`:
 <pre><code>.mixin(@var) when (@var&lt;10%) and (@var&lt;4px) {
 &nbsp;&nbsp;declare: passed and;
 }
