@@ -643,19 +643,20 @@ result:
 </code></pre>
 
 ### Boolean Expressions
-Guards also support parenthesis and logical operators `not`, `and` and `or`. Conditional statements are evaluated the same way as in javascript or java e.g. negation is evaluated first, followed by `and` and `or` is evaluated last.
+Guards also support parenthesis and logical operators `not`, `and` and `or`. Conditional statements are evaluated the same way as in javascript or java e.g. negation is evaluated first, `and` goes second and `or` is evaluated last.
 
 Less supports three boolean operators 'not', 'and' and `or`:
-<pre><code>.mixin(@var) when (@var&lt;10%) and (@var&lt;4px) {
-&nbsp;&nbsp;declare: passed and;
+````less
+.mixin(@var) when (@var<10%) and (@var<4px) {
+  declare: passed and;
 }
-.mixin(@var) when not (@var&gt;10%) and not (@var&gt;4px) {
-&nbsp;&nbsp;declare: passed not;
+.mixin(@var) when not (@var>10%) and not (@var>4px) {
+  declare: passed not;
 }
 #tryNumber {
-&nbsp;&nbsp;.mixin(5);
+  .mixin(5);
 }
-</code></pre>
+````
 
 result:
 <pre><code>#tryNumber {
