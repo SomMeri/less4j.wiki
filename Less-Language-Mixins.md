@@ -643,9 +643,9 @@ result:
 </code></pre>
 
 ### Boolean Expressions
-Guards also support parenthesis and logical operators `not`, `and` and `or`. Conditional statements are evaluated the same way as in javascript or java e.g. negation is evaluated first, `and` goes second and `or` is evaluated last.
+Guards also support parenthesis and logical operators `not`, `and` and `or`. Conditional statements are evaluated the same way as in javascript or java. E.g. unless parenthesis is used, negation is evaluated first, `and` goes second and `or` is evaluated as third. 
 
-Less supports three boolean operators 'not', 'and' and `or`:
+Less supports three boolean operators `not`, `and` and `or`:
 ````less
 .mixin(@var) when (@var<10%) and (@var<4px) {
   declare: passed and;
@@ -659,33 +659,27 @@ Less supports three boolean operators 'not', 'and' and `or`:
 ````
 
 result:
-<pre><code>#tryNumber {
-&nbsp;&nbsp;declare: passed and;
-&nbsp;&nbsp;declare: passed not;
+````less
+#tryNumber {
+  declare: passed and;
+  declare: passed not;
 }
-</code></pre>
+````
 
-<b>Important:</b> the 'and' inside the guard  takes precedence over the comma ',' between guards:
-<pre><code>.orImportance () when (true), (false) and (false) { 
-&nbsp;&nbsp;content: guard was evaluated first;
+<b>Important:</b> all three logical operators inside the guard  take precedence over the comma ',' between guards:
+````less
+.orImportance () when (true), (false) and (false) { 
+  content: guard was evaluated first;
 }
 #orImportance { .orImportance; }
-</code></pre>
+````
 
 result:
-<pre><code>#orImportance {
-&nbsp;&nbsp;content: guard was evaluated first;
+````less
+#orImportance {
+   content: guard was evaluated first;
 }
-</code></pre>
-
-Note on parentheses: additional parentheses are not allowed. Following two mixins are not syntactically correct:
-<pre><code>.mixin() when ((false) and (false)) { 
-&nbsp;&nbsp;declaration: not supported;
-}
-.mixin(@var) when ((@var&lt;10)) { 
-&nbsp;&nbsp;declaration: not supported;
-}
-</code></pre>
+````
 
 ### Default Function
 Special `default()` function can be used to create default mixins. It can be used only inside mixin guards and returns `true` only if no other mixin matches mixin call. The default function can be combined with other guard functions or logical operators (and, not). If the call matched at least one mixin whose guards are satisfied and which does not use the `default()` function, then `default()` returns false. The situation is slightly more complicated if there is no such mixin:
