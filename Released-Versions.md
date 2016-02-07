@@ -1,3 +1,11 @@
+## less4j-1.16.0
+**Compatible with less.js 2.6.0** 
+* Added or keyword into guards.
+* Allowed arbitrary nested parentheses in guards.
+* Import by reference has now general solution and should be defined and work in all contexts.
+* All references to Json and its non-standard license were removed and Less4j is now evil friendly.
+* Bug fix: detached ruleset outside of variable declaration work again.
+
 ## less4j-1.15.4
 **Compatible with less.js 2.5.3** 
 * Bug fix: allowed detached as `@keyframes` member.
