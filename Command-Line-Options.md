@@ -29,7 +29,7 @@ Usage: less4j [options] [list of files]
                       Default: false
  - -x, --compress:    Turn on css output compression.
                       Default: false
- - -iec, --ieCompatibility:   Turns off ie-compatible liminations. Currently
+ - -iec, --ieCompatibility:   Turns off and on ie-compatible limitations. Currently
                               used only inside data-uri function. If it is on,
                               data-uri wont encode images too large for ie8. Turning it
                               off is equivalent to calling less.js with
