@@ -1,3 +1,9 @@
+## less4j-1.17.0
+**Compatible with less.js 2.6.0** 
+* Added `--ieCompatibility` command line option and corresponding `ieCompatibility` configuration property. They can turn off ie8 limitation files size check inside data-uri function. It is equivalent of less.js `--no-ie-compat` option.
+* Performance optimization on import inline statements.
+* Fixed bug: infinite loop caused by top level selector with nested appender.
+
 ## less4j-1.16.0
 **Compatible with less.js 2.6.0** 
 * Added or keyword into guards.
