@@ -1,3 +1,7 @@
+## less4j-1.17.1
+**Compatible with less.js 2.6.0** 
+* Fixed bug: some color were converted into invalid 7-digit hex codes.
+
 ## less4j-1.17.0
 **Compatible with less.js 2.6.0** 
 * Added `--ieCompatibility` command line option and corresponding `ieCompatibility` configuration property. They can turn off ie8 limitation files size check inside data-uri function. It is equivalent of less.js `--no-ie-compat` option.
