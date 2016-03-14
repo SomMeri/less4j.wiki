@@ -1,3 +1,7 @@
+## less4j-1.17.2
+**Compatible with less.js 2.6.0** 
+* Fixed bug: extract used to fail on non-list argument.
+
 ## less4j-1.17.1
 **Compatible with less.js 2.6.0** 
 * Fixed bug: some color were converted into invalid 7-digit hex codes.
